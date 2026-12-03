@@ -622,7 +622,7 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
   .rise-hz-dots { position: absolute; left: var(--gl); right: var(--gr); top: -1px; display: grid; grid-template-columns: repeat(10, 1fr); }
   .rise-hz-dots i { justify-self: center; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--lane, var(--ink)); scale: 0; transition: scale .45s cubic-bezier(.3, 1.8, .5, 1); }
   .rise-hz-dots i:is(.lane-mix, .lane-musmix) { background: var(--stripes); }
-  .rise-clock { position: absolute; z-index: 4; right: var(--gr); top: var(--hzn); transform: translateY(calc(-100% - .45rem)); font: 400 .7rem/1 var(--mono); letter-spacing: .02em; color: var(--muted); opacity: .6; white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; transition: opacity .5s; }
+  .rise-clock { position: absolute; z-index: 4; right: var(--gr); top: var(--hzn); transform: translateY(calc(-100% - .9rem)); font: 400 .7rem/1 var(--mono); letter-spacing: .02em; color: var(--muted); opacity: .6; white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; transition: opacity .5s; }
   .rise:not(.at-now) .rise-clock { opacity: 0; }
   .rise[data-motion="on"] .rise-clock { animation: rise-fade 1.2s ease-out 1.4s backwards; }
   @keyframes rise-fade { from { opacity: 0; } }
