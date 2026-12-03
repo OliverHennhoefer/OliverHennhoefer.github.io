@@ -114,7 +114,7 @@ const nameWords = site.author.split(" ");
 const yearsLived = Math.floor(today - born);
 const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const nowLabel = `${monthNames[now.getUTCMonth()]} ${now.getUTCFullYear()}`;
-const bornLabel = site.birth ? `Born ${monthNames[site.birth.month - 1]} ${site.birth.year}` : `Since ${Math.floor(born)}`;
+const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth.year}` : String(Math.floor(born));
 ---
 <div class="rise at-now" style={`--span:${SPAN.toFixed(4)}`} data-motion="on">
   <div class="rise-stage">
@@ -157,7 +157,8 @@ const bornLabel = site.birth ? `Born ${monthNames[site.birth.month - 1]} ${site.
       </div>
 
       <div class="rise-outro">
-        <p class="rise-outro-big">{bornLabel}.<br />Where it all began.</p>
+        <p class="rise-outro-kicker">That's everything, back to {bornLabel}.</p>
+        <p class="rise-outro-text">I'm {site.givenName}, a PhD candidate at {site.affiliationShort} in Karlsruhe, working on conformal anomaly detection and uncertainty quantification. Away from the desk it's strength training, travel and, for many years, music. If something here sounds interesting, I'd be glad to hear from you.</p>
         <p class="rise-outro-links">
           <button type="button" data-jump="now">↑ Back to now</button>
           {navigation.map(({ href, label }) => <a href={href}>{label === "PDF" ? "CV" : label}</a>)}
@@ -612,7 +613,8 @@ const bornLabel = site.birth ? `Born ${monthNames[site.birth.month - 1]} ${site.
 
   /* Closing note below birth */
   .rise-outro { position: absolute; left: var(--gl); right: var(--gr); bottom: 0; height: var(--pre); padding: 2.2rem 0 6rem; }
-  .rise-outro-big { font: 300 clamp(2rem, 4.6vw, 3.8rem)/1.05 var(--serif); letter-spacing: -.035em; margin: 0 0 1.4rem; }
+  .rise-outro-kicker { margin: 0 0 .6rem; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .rise-outro-text { max-width: 36rem; margin: 0 0 1.2rem; font: 400 clamp(1.05rem, 1.5vw, 1.25rem)/1.55 var(--serif); }
   .rise-outro-links { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0; }
   .rise-outro-links { gap: .5rem 1.4rem; }
   .rise-outro-links :is(a, button) { padding: 0; border: 0; background: none; color: var(--ink); font: 400 1rem/1.4 var(--sans); text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: .25em; cursor: pointer; }
