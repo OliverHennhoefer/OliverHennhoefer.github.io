@@ -71,7 +71,7 @@ const thesis = {
   creativeWorkStatus: "In progress",
   author: { "@id": ids.person },
   sourceOrganization: { "@id": ids.university },
-  about: ["Conformal inference", "Anomaly detection", "Uncertainty quantification"],
+  about: ["Unsupervised learning", "Conformal inference", "Anomaly detection", "Uncertainty quantification"],
 };
 
 const isMe = (name: string) => name.trim().split(" ").slice(1).join(" ") === site.familyName;
