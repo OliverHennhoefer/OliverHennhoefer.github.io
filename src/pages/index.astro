@@ -1,33 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Icon from "../components/Icon.astro";
-import LifeChart from "../components/LifeChart.astro";
+import LifeRise from "../components/LifeRise.astro";
 import { site } from "../site";
-const profiles = [
-  { href: `mailto:${site.email}`, label: "Email", icon: "email" },
-  { href: site.socials.linkedin, label: "LinkedIn", icon: "linkedin" },
-  { href: site.socials.scholar, label: "Google Scholar", icon: "scholar" },
-  { href: site.socials.alphaxiv, label: "alphaXiv", icon: "alphaxiv" },
-  { href: site.socials.github, label: "GitHub", icon: "github" },
-  { href: site.socials.x, label: "X", icon: "x" },
-] as const;
 ---
-<BaseLayout title={site.homeTitle} canonical="/" full>
-  <section class="index-row index-intro" aria-labelledby="intro-heading">
-    <div class="intro-body">
-      <div>
-        <div class="nameplate">
-          <h1 id="intro-heading">Oliver Hennhöfer</h1>
-          <p class="lede">Unsupervised Learning &amp; Uncertainty Quantification</p>
-        </div>
-        <p class="role-line">PhD candidate &amp; Research Associate · {site.affiliation}</p>
-        <ul class="profiles" aria-label="Contact and profiles">
-          {profiles.map(({ href, label, icon }) => <li><a href={href}><Icon name={icon} />{label}</a></li>)}
-        </ul>
-      </div>
-      <img class="portrait" src="/portrait-480.jpg" srcset="/portrait-480.jpg 480w, /portrait.jpg 1200w" sizes="(max-width: 760px) 6.5rem, 18rem" width="480" height="480" alt={`Portrait of ${site.author}`} fetchpriority="high" />
-    </div>
-  </section>
-
-  <LifeChart />
+<BaseLayout title={site.homeTitle} canonical="/" bare>
+  <LifeRise />
 </BaseLayout>

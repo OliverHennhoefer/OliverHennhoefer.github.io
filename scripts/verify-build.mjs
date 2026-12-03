@@ -7,7 +7,7 @@ const origin = 'https://oliverhennhoefer.github.io';
 // These documentation sites are deployed by their own repositories.
 const siblingSites = new Set(['/nonconform/', '/online-fdr/', '/aberrant/']);
 // Pages kept out of search results: no canonical, not in the sitemap.
-const noindexRoutes = new Set(['/404.html', '/impressum/']);
+const noindexRoutes = new Set(['/404.html', '/impressum/', '/classic/']);
 const walk = async (directory) => (await Promise.all((await readdir(directory, { withFileTypes: true }))
   .map((entry) => entry.isDirectory() ? walk(join(directory, entry.name)) : join(directory, entry.name)))).flat();
 const files = await walk(root);
@@ -107,11 +107,12 @@ assert(llms.includes('Hennhoefer') && llms.includes(`${origin}/cv/`), 'llms.txt 
 for (const page of ['/career/', '/software/', '/publications/', '/skills/']) {
   assert(sitemapUrls.includes(page), `Sitemap must list ${page}`);
 }
-const timeline = home.match(/<section class="lc"[\s\S]*?<\/section>/)?.[0];
+const timeline = home.match(/<div class="rise[ "][\s\S]*?<section class="sr-only"/)?.[0];
 assert(timeline, 'Home page must include the timeline');
-const plotted = [...timeline.matchAll(/class="lc-(?:bar|pub|flag)[^"]*"[^>]*data-s="([^"]+)"/g)].map(([, at]) => Number(at));
+const plotted = [...timeline.matchAll(/data-s="([^"]+)"/g)].map(([, at]) => Number(at));
 assert(plotted.length > 10 && plotted.every((at) => at > 1900 && at < 2200), 'Timeline marks need valid dates');
-const flags = [...timeline.matchAll(/<img[^>]*class="lc-flag"[^>]*src="([^"]+)"/g)].map(([, src]) => src);
+const flags = [...timeline.matchAll(/<img[^>]*src="(\/flags\/[^"]+)"/g)].map(([, src]) => src);
+assert(flags.length > 0, 'Timeline needs its trips');
 for (const src of flags) await destination(src);
 assert(home.length < 400_000, 'Home page must stay light');
 console.log(`Verified ${htmlFiles.length} pages: headings, internal links, anchors, metadata, structured data, sitemap, robots, llms.txt, home timeline, and math CSS isolation.`);

@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
 import { ids, person, profileLinks, researchGraph, university, website } from "../seo";
-import { site } from "../site";
+import { navigation, site } from "../site";
 
 type Props = {
   title?: string;
@@ -13,9 +13,11 @@ type Props = {
   noindex?: boolean;
   wide?: boolean;
   full?: boolean;
+  /** No page header or footer: the page brings its own navigation (the immersive home page). */
+  bare?: boolean;
 };
 const { title = site.title, description = site.description, canonical = Astro.url.pathname,
-  type = "website", publishDate, updatedDate, noindex = false, wide = false, full = false } = Astro.props;
+  type = "website", publishDate, updatedDate, noindex = false, wide = false, full = false, bare = false } = Astro.props;
 const pageTitle = title === site.homeTitle || title.startsWith(site.title) ? title : `${title} — ${site.title}`;
 const canonicalUrl = new URL(canonical, site.url).toString();
 const isProfile = canonical === "/" || canonical === "/cv/";
@@ -40,7 +42,6 @@ const structuredData = {
     } : isProfile ? { mainEntity: { "@id": person["@id"] }, about: { "@id": person["@id"] } } : {}),
   }, ...(isProfile ? researchGraph : [])],
 };
-const navigation = [{ href: "/career/", label: "Career" }, { href: "/software/", label: "Software" }, { href: "/publications/", label: "Publications" }, { href: "/skills/", label: "Skills" }, { href: "/cv/", label: "PDF" }];
 const isCurrent = (href: string) => !href.includes("#") && Astro.url.pathname.startsWith(href);
 ---
 <!doctype html>
@@ -88,16 +89,16 @@ const isCurrent = (href: string) => !href.includes("#") && Astro.url.pathname.st
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
+    {!bare && <header class="site-header">
       <a class="site-name" href="/">Personal Website</a>
       <nav aria-label="Main navigation">
         {navigation.map(({ href, label }) => <a href={href} aria-current={isCurrent(href) ? "page" : undefined}>{label}</a>)}
       </nav>
-    </header>
-    <main id="main" class:list={{ "reader-wide": wide, "page-full": full }} tabindex="-1"><slot /></main>
-    <footer class="site-footer">
+    </header>}
+    <main id="main" class:list={{ "reader-wide": wide, "page-full": full, "page-bare": bare }} tabindex="-1"><slot /></main>
+    {!bare && <footer class="site-footer">
       <span>Oliver Hennhöfer · Karlsruhe, Germany</span>
       <div><a href={`mailto:${site.email}`}>{site.email}</a><a href={site.impressumPath}>Impressum</a></div>
-    </footer>
+    </footer>}
   </body>
 </html>
