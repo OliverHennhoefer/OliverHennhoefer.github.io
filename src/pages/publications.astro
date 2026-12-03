@@ -9,7 +9,7 @@ const authorParts = (authors: string) => authors.split(",").map((name) => name.t
 const years = [...new Set(publications.map((publication) => publication.year))].sort((a, b) => b - a);
 const firstAuthor = publications.filter((publication) => authorParts(publication.authors)[0] === surname).length;
 ---
-<BaseLayout title="Publications" description="Publications of Oliver Hennhöfer (Hennhoefer) on conformal anomaly detection, uncertainty quantification and related work, by year." canonical="/publications/" full>
+<BaseLayout title="Publications" description="Publications of Oliver Hennhöfer (Hennhoefer) on unsupervised learning, uncertainty quantification and related work, by year." canonical="/publications/" full>
   <PageIntro title="Publications" lede="Papers, preprints and talks, newest first." />
   <section class="index-row" aria-labelledby="publications-heading">
     <h2 id="publications-heading">By year</h2>

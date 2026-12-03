@@ -3,7 +3,7 @@ export const site = {
   /** Home page <title> (browser tab and search result headline). */
   homeTitle: "Oliver Hennhöfer",
   description:
-    "Oliver Hennhöfer (Hennhoefer) is a PhD candidate at HKA Karlsruhe working on conformal anomaly detection, unsupervised learning and uncertainty quantification.",
+    "Oliver Hennhöfer (Hennhoefer) is a PhD candidate at HKA Karlsruhe working on unsupervised learning and uncertainty quantification.",
   url: "https://oliverhennhoefer.github.io",
   author: "Oliver Hennhöfer",
   givenName: "Oliver",
