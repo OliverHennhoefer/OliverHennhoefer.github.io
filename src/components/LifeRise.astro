@@ -110,9 +110,7 @@ const profiles = [
   { href: site.socials.github, label: "GitHub", icon: "github" },
   { href: site.socials.x, label: "X", icon: "x" },
 ] as const;
-const yearsLived = Math.floor(today - born);
 const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const nowLabel = `${monthNames[now.getUTCMonth()]} ${now.getUTCFullYear()}`;
 const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth.year}` : String(Math.floor(born));
 ---
 <div class="rise at-now" style={`--span:${SPAN.toFixed(4)}`} data-motion="on">
@@ -176,17 +174,16 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
 
     <div class="rise-ro">
       <section class="rise-intro" aria-labelledby="intro-heading">
-        <img class="rise-portrait" src="/portrait-480.jpg" srcset="/portrait-480.jpg 480w, /portrait.jpg 1200w" sizes="(max-width: 760px) 3.6rem, 6rem" width="480" height="480" alt={`Portrait of ${site.author}`} fetchpriority="high" />
+        <img class="rise-portrait" src="/portrait-480.jpg" srcset="/portrait-480.jpg 480w, /portrait.jpg 1200w" sizes="(max-width: 760px) 4.6rem, 8rem" width="480" height="480" alt={`Portrait of ${site.author}`} fetchpriority="high" />
         <div>
-          <p class="rise-kicker">Now · {nowLabel} · age {yearsLived}</p>
-          <p class="rise-lede">Unsupervised Learning &amp; Uncertainty Quantification</p>
-          <p class="rise-role">PhD candidate &amp; Research Associate · {site.affiliation}</p>
+          <p class="rise-lede">Unsupervised Learning<br /> Uncertainty Quantification</p>
+          <p class="rise-role">PhD candidate &amp; Research Associate<br /> {site.affiliation}</p>
           <ul class="rise-profiles" aria-label="Contact and profiles">
             {profiles.map(({ href, label, icon }, n) => <li style={`--n:${n}`}><a href={href} aria-label={label} title={label}><Icon name={icon} size={16} /></a></li>)}
           </ul>
-          <p class="rise-cue" aria-hidden="true"><i></i><span>Scroll back in time</span></p>
         </div>
       </section>
+      <p class="rise-cue" aria-hidden="true"><span>Scroll back in time</span><i></i></p>
       <div class="rise-year">
         <span class="rise-num" aria-hidden="true">{now.getUTCFullYear()}</span>
         <span class="rise-meta" aria-hidden="true"><b>Now</b><span></span></span>
@@ -196,7 +193,7 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
     <div class="rise-heads">
       {lanes.map((lane) => {
         const Tag = lane.href ? "a" : "span";
-        return <Tag class={`rise-head lane-${lane.key}`} href={lane.href}><i></i><span class="full">{lane.name}</span>{lane.short && <span class="short">{lane.short}</span>}</Tag>;
+        return <Tag class={`rise-head lane-${lane.key}`} href={lane.href}><span class="full">{lane.name}</span>{lane.short && <span class="short">{lane.short}</span>}</Tag>;
       })}
     </div>
 
@@ -574,22 +571,21 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
   @keyframes rise-flutter { from { transform: rotate(-9deg); } to { transform: rotate(9deg) translateY(-2px); } }
 
   /* Opening screen (at now): name on the horizon, intro above it. It hands over to the year numeral once you scroll back. */
-  .rise-intro { position: absolute; bottom: 1.8rem; left: 0; display: flex; gap: 1.1rem; align-items: flex-start; max-width: 52%; pointer-events: auto; transition: opacity .5s, transform .5s; }
-  .rise-kicker { margin: .1rem 0 .3rem; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  .rise-lede { font: 400 clamp(1.2rem, 2.3vw, 2rem)/1.2 var(--serif); letter-spacing: -.01em; margin: 0 0 .35rem; }
+  .rise-intro { position: absolute; bottom: 1.8rem; left: 0; display: flex; gap: 1.4rem; align-items: center; max-width: 52%; pointer-events: auto; transition: opacity .5s, transform .5s; }
+  .rise-lede { font: 400 clamp(1.2rem, 2.3vw, 2rem)/1.15 var(--serif); letter-spacing: -.01em; margin: .1rem 0 .45rem; }
   .rise-role { color: var(--muted); font-size: .88rem; margin: 0 0 .7rem; }
   .rise-profiles { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: 0; }
   .rise-profiles li { margin: 0; }
   .rise-profiles a { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); background: var(--paper); transition: background .2s, color .2s, transform .3s cubic-bezier(.3, 1.8, .5, 1); }
   .rise-profiles a:hover { background: var(--ink); color: var(--paper); transform: translateY(-3px) rotate(-6deg); }
-  .rise-portrait { width: 6rem; height: 6rem; object-fit: cover; border-radius: 50%; filter: grayscale(1); flex: none; }
+  .rise-portrait { width: 8rem; height: 8rem; object-fit: cover; border-radius: 50%; filter: grayscale(1); flex: none; }
   .rise-year { position: relative; }
   .rise-num, .rise-meta { transition: opacity .5s, transform .5s; }
   .rise:not(.at-now) .rise-intro, .rise:not(.at-now) .rise-cue { opacity: 0; transform: translateY(-14px); pointer-events: none; }
   .rise.at-now .rise-num, .rise.at-now .rise-meta { opacity: 0; transform: translateY(14px); }
-  .rise-cue { display: flex; align-items: center; gap: .55rem; color: var(--muted); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; margin: 0; white-space: nowrap; margin-top: .9rem; }
-  .rise-cue i { width: 1px; height: 1.3rem; background: linear-gradient(var(--ink), transparent); transform-origin: top; }
-  .rise[data-motion="on"] .rise-kicker, .rise[data-motion="on"] .rise-lede, .rise[data-motion="on"] .rise-role { animation: rise-up .9s ease-out .7s both; }
+  .rise-cue { position: absolute; left: 77%; top: 50%; translate: -50% -50%; display: flex; flex-direction: column; align-items: center; gap: .7rem; color: var(--muted); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; margin: 0; white-space: nowrap; transition: opacity .5s, transform .5s; }
+  .rise-cue i { width: 1px; height: 2.4rem; background: linear-gradient(var(--ink), transparent); transform-origin: top; }
+  .rise[data-motion="on"] .rise-lede, .rise[data-motion="on"] .rise-role { animation: rise-up .9s ease-out .7s both; }
   .rise[data-motion="on"] .rise-lede { animation-delay: .8s; }
   .rise[data-motion="on"] .rise-role { animation-delay: .9s; }
   .rise[data-motion="on"] .rise-profiles li { animation: rise-pop .6s cubic-bezier(.3, 1.8, .5, 1) calc(1.05s + var(--n) * 70ms) both; }
@@ -641,8 +637,7 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
   /* Lane names at the roots */
   .rise-heads { position: absolute; z-index: 4; left: var(--gl); right: var(--gr); bottom: 0; display: grid; grid-template-columns: repeat(10, 1fr); padding: 2.4rem 0 .85rem; background: linear-gradient(to top, var(--paper) 45%, transparent); }
   .rise[data-motion="on"] .rise-heads { animation: rise-up .9s ease-out 1.2s both; }
-  .rise-head { display: flex; align-items: center; justify-content: center; gap: .4rem; font-size: .76rem; color: var(--muted); text-decoration: none; white-space: nowrap; min-width: 0; }
-  .rise-head i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--lane, var(--ink)); flex: none; }
+  .rise-head { display: flex; align-items: center; justify-content: center; gap: .4rem; font-size: .78rem; letter-spacing: .01em; color: color-mix(in srgb, var(--muted) 85%, var(--paper)); text-decoration: none; white-space: nowrap; min-width: 0; }
   a.rise-head:hover { color: var(--ink); }
   .rise-head .short { display: none; }
 
@@ -703,7 +698,7 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
     .dot { width: 11px; height: 11px; margin: 0 0 -5.5px -5.5px; }
     .flag { width: 20px; height: 20px; margin: 0 0 -10px -10px; left: calc(50% + var(--j) * 22%); }
     .rise-intro { max-width: none; right: 0; gap: .8rem; }
-    .rise-portrait { width: 3.6rem; height: 3.6rem; }
+    .rise-portrait { width: 4.6rem; height: 4.6rem; }
     .rise-lede { font-size: 1.02rem; }
     .rise-role { font-size: .78rem; margin-bottom: .55rem; }
     .rise-profiles a { width: 1.95rem; height: 1.95rem; }
