@@ -16,6 +16,7 @@
   --c-ind: #bf9757;
   --c-res: #6c9077;
   --c-tea: #8f7299;
+  --c-prj: #7c82b0;
   --c-mus: #b0787a;
   --c-spo: #5c9690;
   --c-dru: #8a5456;
@@ -50,6 +51,7 @@
     --c-ind: #d5b27a;
     --c-res: #93b49c;
     --c-tea: #b49cbc;
+    --c-prj: #a6abd4;
     --c-mus: #cf9a9b;
     --c-spo: #8cc0ba;
     --c-dru: #e6b9ba;
@@ -131,6 +133,7 @@ main.page-full { --content-width: var(--page-width); padding-block: 0 2rem; }
 .lane-ind { --lane: var(--c-ind); }
 .lane-res { --lane: var(--c-res); }
 .lane-tea { --lane: var(--c-tea); }
+.lane-prj { --lane: var(--c-prj); }
 .lane-mus { --lane: var(--c-mus); }
 .lane-spo { --lane: var(--c-spo); }
 .lane-ai { --lane: var(--c-ai); }

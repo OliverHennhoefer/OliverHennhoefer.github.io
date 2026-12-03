@@ -30,6 +30,13 @@ const school = [
 
 export const timelineRoles = [...cvRoles, ...school];
 
+// Funded research projects, each with its topic. A project starts showing once the site is built after its start.
+const researchRole = cvRoles.find((role) => role.lane === "Research" && !role.end)!;
+export const timelineProjects = [
+  { title: "BiFlex-Industrie", topic: "Predictive Maintenance", start: researchRole.start, end: 2027 as number | undefined, period: "Sep 2023 – Dec 2026", href: `/career/#${researchRole.id}` },
+  { title: "SimpleAgriData", topic: "Livestock Monitoring", start: 2027, end: undefined, period: "since Jan 2027", href: `/career/#${researchRole.id}` },
+].filter((project) => project.start <= new Date().getUTCFullYear() + new Date().getUTCMonth() / 12 + 0.08);
+
 // Music, sport and AI assistants outside the CV, mostly given as ages. An entry without an end is ongoing.
 // An entry's own `lane` overrides the row colour (the AI row colours each assistant).
 const at = (years: number) => (site.birth ? site.birth.year + (site.birth.month - 1) / 12 : 1995) + years;

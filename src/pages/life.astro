@@ -3,22 +3,22 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageIntro from "../components/PageIntro.astro";
 import { lifeId, timelineHobbies, timelineRoles, timelineTrips, tripId } from "../data/timeline";
 
-// The timeline rows that are not on the CV: school, music, sport, travel and the AI assistant.
+// The timeline rows that are not on the CV: school, music, sport and travel.
 // Every bar on the home page that is not a CV role, paper or package links to an entry here.
 const school = timelineRoles.filter((role) => !role.id).map((role) => ({ id: lifeId("School", role.title, role.start), title: role.title, period: role.period, lane: role.laneClass }));
 const rows = [
   { key: "school", heading: "School", entries: school },
-  ...timelineHobbies.map((hobby) => ({
-    key: hobby.row === "Music" ? "music" : hobby.row === "Sport" ? "sport" : "meat-proxy",
+  ...timelineHobbies.filter((hobby) => !hobby.last).map((hobby) => ({
+    key: hobby.row === "Music" ? "music" : "sport",
     heading: hobby.row,
     entries: hobby.entries.map((entry) => ({ id: lifeId(hobby.row, entry.title, entry.start), title: entry.title, period: entry.period, lane: `lane-${entry.lane ?? hobby.lane}` })),
   })),
 ].map((row) => ({ ...row, entries: [...row.entries].reverse() }));
-const order = ["music", "sport", "meat-proxy", "school"];
+const order = ["music", "sport", "school"];
 rows.sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key));
 const tripYears = [...new Set(timelineTrips.map((trip) => trip.year!))].sort((a, b) => b - a);
 ---
-<BaseLayout title="Life" description="Life outside the CV of Oliver Hennhöfer (Hennhoefer): music, sport, travel, school and the AI assistants he works with, newest first." canonical="/life/" full>
+<BaseLayout title="Life" description="Life outside the CV of Oliver Hennhöfer (Hennhoefer): music, sport, travel and school, newest first." canonical="/life/" full>
   <PageIntro title="Life" lede="The timeline rows that are not on the CV, newest first." />
   {rows.filter((row) => row.key !== "school").map((row) => (
     <section class="index-row" id={row.key} aria-labelledby={`${row.key}-heading`}>
