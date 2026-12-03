@@ -197,13 +197,6 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
       })}
     </div>
 
-    <div class="rise-mini" aria-hidden="true">
-      {marks.filter((mark) => mark.kind === "bar" || mark.kind === "pkg").map((mark) => (
-        <i class={mark.cls} style={`left:${(mark.lane * 10 + 2).toFixed(1)}%;bottom:${(((mark.s - T0) / SPAN) * 100).toFixed(2)}%;height:${(((mark.e - mark.s) / SPAN) * 100).toFixed(2)}%`}></i>
-      ))}
-      <b class="rise-thumb"></b>
-    </div>
-
     <div class="rise-tip" role="status" hidden></div>
   </div>
 
@@ -243,7 +236,7 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
   </section>
 
   <script is:inline type="application/json" id="rise-data" set:html={JSON.stringify(clientData).replace(/</g, "\\u003c")} />
-  <noscript><style>{`.rise{height:auto}.rise-stage{position:relative;height:auto;overflow:visible}.rise-track{position:relative;transform:none!important}.rise-fog,.rise-hz,.rise-ro,.rise-mini,.rise-pollen,.rise-heads{display:none}.rise-top{position:absolute}`}</style></noscript>
+  <noscript><style>{`.rise{height:auto}.rise-stage{position:relative;height:auto;overflow:visible}.rise-track{position:relative;transform:none!important}.rise-fog,.rise-hz,.rise-ro,.rise-pollen,.rise-heads{display:none}.rise-top{position:absolute}`}</style></noscript>
 </div>
 
 <script>
@@ -252,19 +245,17 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
   const stage = root.querySelector<HTMLElement>(".rise-stage")!;
   const track = root.querySelector<HTMLElement>(".rise-track")!;
   const data = JSON.parse(document.getElementById("rise-data")!.textContent!) as { T0: number; T1: number; today: number; born: number; span: number; marks: Row[] };
-  const { T0, T1, today, born, span } = data;
+  const { T0, T1, today, born } = data;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced) root.dataset.motion = "off";
   const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  const LANES = 10, LINE = 0.4;
+  const LANES = 10;
 
   const markEls = new Map<number, HTMLElement>();
   for (const el of track.querySelectorAll<HTMLElement>("[data-i]")) markEls.set(Number(el.dataset.i), el);
   const dots = [...root.querySelectorAll<HTMLElement>(".rise-hz-dots i")];
   const num = root.querySelector<HTMLElement>(".rise-num")!;
   const meta = root.querySelector<HTMLElement>(".rise-meta")!;
-  const thumb = root.querySelector<HTMLElement>(".rise-thumb")!;
-  const mini = root.querySelector<HTMLElement>(".rise-mini")!;
 
   /* Geometry: px per year from the stage height, so phones and desktops both show ~6 years of past. */
   let sh = 0, sw = 0, yh = 90;
@@ -337,11 +328,6 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
     });
     glow.forEach((cls, lane) => { const name = cls ? `on ${cls}` : ""; if (dots[lane].className !== name) dots[lane].className = name; });
 
-    // Overview thumb: the window of years on screen.
-    const below = (sh * (1 - LINE)) / yh, visible = sh / yh;
-    const lo = Math.max(0, (y - below - T0) / span), hi = Math.min(1, (y - below + visible - T0) / span);
-    thumb.style.bottom = `${lo * 100}%`;
-    thumb.style.height = `${Math.max(0.02, hi - lo) * 100}%`;
   };
 
   /* Wind: scroll speed bends every bar like a gust, then a damped spring lets them swing back. */
@@ -416,12 +402,6 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
     event.preventDefault();
     if (root.classList.contains("menu-open")) setMenu(false);
     jumpTo(jumps[jump.dataset.jump!] ?? T0);
-  });
-
-  /* Overview: click to jump. */
-  mini.addEventListener("click", (event) => {
-    const box = mini.getBoundingClientRect();
-    jumpTo(T0 + (1 - (event.clientY - box.top) / box.height) * span);
   });
 
   /* Details on hover with a mouse; a click or tap opens the page behind the bar. */
@@ -641,11 +621,6 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
   a.rise-head:hover { color: var(--ink); }
   .rise-head .short { display: none; }
 
-  /* Overview of the whole life on the right edge */
-  .rise-mini { position: absolute; z-index: 4; right: 1.05rem; bottom: 4.2rem; width: 1.25rem; height: calc(var(--vh) * 34); border-radius: 4px; background: color-mix(in srgb, var(--panel) 85%, transparent); cursor: pointer; }
-  .rise-mini i { position: absolute; width: 6%; min-height: 1px; background: var(--lane); border-radius: 1px; }
-  .rise-mini i:is(.lane-mix, .lane-musmix) { background: var(--stripes); }
-  .rise-thumb { position: absolute; left: -3px; right: -3px; border: 1.5px solid var(--ink); border-radius: 4px; pointer-events: none; }
 
   /* Tooltip */
   .rise-tip { position: absolute; z-index: 6; max-width: 17rem; display: grid; gap: .15rem; padding: .55rem .75rem; border-radius: 8px; background: var(--ink); color: var(--paper); font-size: .8rem; line-height: 1.35; pointer-events: none; box-shadow: 0 10px 30px -10px rgb(0 0 0 / .35); }
@@ -711,7 +686,6 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
     .rise-head { writing-mode: vertical-rl; transform: rotate(180deg); justify-content: flex-start; font-size: .66rem; gap: .3rem; }
     .rise-head .full { display: none; }
     .rise-head .short, .rise-head:not(:has(.short)) .full { display: inline; }
-    .rise-mini { display: none; }
     .rise-clock { font-size: .62rem; }
     .rise-top { padding-top: .8rem; }
     .rise-actions { gap: 1.1rem; }
