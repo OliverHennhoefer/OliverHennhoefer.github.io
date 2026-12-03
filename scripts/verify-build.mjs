@@ -107,7 +107,7 @@ assert(llms.includes('Hennhoefer') && llms.includes(`${origin}/cv/`), 'llms.txt 
 for (const page of ['/career/', '/software/', '/publications/', '/skills/']) {
   assert(sitemapUrls.includes(page), `Sitemap must list ${page}`);
 }
-const timeline = home.match(/<div class="rise"[\s\S]*?<section class="sr-only"/)?.[0];
+const timeline = home.match(/<div class="rise[ "][\s\S]*?<section class="sr-only"/)?.[0];
 assert(timeline, 'Home page must include the timeline');
 const plotted = [...timeline.matchAll(/data-s="([^"]+)"/g)].map(([, at]) => Number(at));
 assert(plotted.length > 10 && plotted.every((at) => at > 1900 && at < 2200), 'Timeline marks need valid dates');

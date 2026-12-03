@@ -98,3 +98,8 @@ export const timelineTrips = trips.filter((trip) => trip.year).map((trip, _, dat
 export const timelinePlatforms = [
   { name: "off-key", role: projects.find((project) => project.name === "off-key")?.role ?? "", start: 2025 + 8 / 365, since: "Jan 2025" },
 ];
+
+// Anchors on the /life/ page, so every timeline bar outside the CV has somewhere to go.
+const slug = (text: string) => text.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+export const lifeId = (row: string, title: string, start: number) => `life-${slug(row)}-${slug(title)}-${Math.floor(start)}`;
+export const tripId = (trip: { year?: number; flag: string }) => `trip-${trip.year}-${trip.flag}`;

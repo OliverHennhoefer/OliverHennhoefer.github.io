@@ -1,7 +1,7 @@
 ---
 import Icon from "./Icon.astro";
 import { navigation, site } from "../site";
-import { birth, timelineHobbies, timelinePackages, timelinePlatforms, timelinePublications, timelineRoles, timelineTrips } from "../data/timeline";
+import { birth, lifeId, tripId, timelineHobbies, timelinePackages, timelinePlatforms, timelinePublications, timelineRoles, timelineTrips } from "../data/timeline";
 
 // The immersive home page: a life drawn as vertical bars that grow upward. The page scroll
 // drives a "now" horizon through the years from birth to today. Below the horizon is the
@@ -15,7 +15,6 @@ const T0 = born - 0.25;
 const T1 = today + 0.08;
 const SPAN = T1 - T0;
 const rel = (t: number) => (t - T0).toFixed(4);
-const short = (title: string) => title.split(",")[0];
 // Deterministic jitter so the build output is stable.
 const jitter = (i: number, salt = 1) => ((Math.sin(i * 12.9898 * salt + 78.233) * 43758.5453) % 1 + 1) % 1;
 
@@ -26,48 +25,57 @@ const lanes: Lane[] = [
   { name: "Research", key: "res", href: "/career/" },
   { name: "Teaching", key: "tea", href: "/career/" },
   { name: "Papers", key: "pap", href: "/publications/" },
-  { name: "Perspectives", key: "trv" },
-  { name: "Music", key: "mus" },
-  { name: "Sport", key: "spo" },
+  { name: "Perspectives", key: "trv", href: "/life/#perspectives" },
+  { name: "Music", key: "mus", href: "/life/#music" },
+  { name: "Sport", key: "spo", href: "/life/#sport" },
   { name: "Software", key: "sw", href: "/software/" },
-  { name: "Meat-proxy for", short: "Meat-proxy", key: "ai" },
+  { name: "Meat-proxy for", short: "Meat-proxy", key: "ai", href: "/life/#meat-proxy" },
 ];
 const laneOf = (key: string) => lanes.findIndex((lane) => lane.key === key);
 
 type Mark = {
   lane: number; kind: "bar" | "dot" | "flag" | "pkg"; s: number; e: number;
-  t: string; short: string; sub: string; p: string; cls: string;
+  t: string; short: string; sub: string; p: string; cls: string; org?: string; first?: boolean;
   href?: string; k?: number; co?: boolean; flag?: string; fill?: boolean; dev?: boolean;
   ticks?: number[];
 };
 const marks: Mark[] = [];
 
 const careerLanes = { Education: 0, Industry: 1, Research: 2, Teaching: 3 } as const;
+// Bars carry their own labels: a short title (the part after the comma when the first part repeats) and the employer.
+const roleShort = (title: string) => {
+  const [head, tail] = title.split(", ");
+  return tail && timelineRoles.filter((role) => role.title.split(", ")[0] === head).length > 1 ? tail : head;
+};
+const orgShort: Record<string, string> = {
+  "Karlsruhe University of Applied Sciences": "HKA", "INIT Group": "INIT", "Disy Informationssysteme": "Disy",
+  "1&1 IONOS": "1&1 IONOS", "Modus Consult Gericke": "Modus Consult",
+};
 for (const role of timelineRoles) {
   marks.push({
     lane: careerLanes[role.lane], kind: "bar", s: role.start, e: role.end ?? T1,
-    t: role.title, short: short(role.title), sub: role.orgName, p: role.end ? role.period : `${role.period === "ongoing" ? "since " + Math.floor(role.start) : role.period}`,
-    cls: role.laneClass, href: role.id ? `/career/#${role.id}` : "/career/",
+    t: role.title, short: roleShort(role.title), org: orgShort[role.orgName], sub: role.orgName, p: role.end ? role.period : `${role.period === "ongoing" ? "since " + Math.floor(role.start) : role.period}`,
+    cls: role.laneClass, href: role.id ? `/career/#${role.id}` : `/life/#${lifeId("School", role.title, role.start)}`,
   });
 }
 for (const hobby of timelineHobbies) {
   const lane = hobby.row === "Music" ? laneOf("mus") : hobby.row === "Sport" ? laneOf("spo") : laneOf("ai");
   for (const entry of hobby.entries) {
-    marks.push({ lane, kind: "bar", s: entry.start, e: entry.end ?? T1, t: entry.title, short: entry.title, sub: hobby.row, p: entry.period, cls: `lane-${entry.lane ?? hobby.lane}` });
+    marks.push({ lane, kind: "bar", s: entry.start, e: entry.end ?? T1, t: entry.title, short: entry.title, sub: hobby.row, p: entry.period, cls: `lane-${entry.lane ?? hobby.lane}`, href: `/life/#${lifeId(hobby.row, entry.title, entry.start)}` });
   }
 }
 for (const publication of timelinePublications) {
   marks.push({
     lane: laneOf("pap"), kind: "dot", s: publication.at, e: publication.at, t: publication.title, short: publication.venueShort,
-    sub: publication.venueShort, p: `${publication.year}${publication.first ? " · first author" : " · co-author"}`, cls: "lane-pap", href: publication.url, co: !publication.first,
+    sub: publication.venueShort, p: `${publication.year}${publication.first ? " · first author" : " · co-author"}`, cls: "lane-pap", href: `/publications/#y${publication.year}`, co: !publication.first,
   });
 }
 for (const trip of timelineTrips) {
-  marks.push({ lane: laneOf("trv"), kind: "flag", s: trip.at, e: trip.at, t: trip.country, short: trip.country, sub: "Perspectives", p: trip.label, cls: "lane-trv", flag: trip.flag });
+  marks.push({ lane: laneOf("trv"), kind: "flag", s: trip.at, e: trip.at, t: trip.country, short: trip.country, sub: "Perspectives", p: trip.label, cls: "lane-trv", flag: trip.flag, href: `/life/#${tripId(trip)}` });
 }
 const sw = laneOf("sw");
 timelinePlatforms.forEach((platform) => {
-  marks.push({ lane: sw, kind: "pkg", k: 0, s: platform.start, e: T1, t: platform.name, short: platform.name, sub: platform.role, p: `in development since ${platform.since}`, cls: "lane-sw", href: "/software/", dev: true });
+  marks.push({ lane: sw, kind: "pkg", k: 0, s: platform.start, e: T1, t: platform.name, short: platform.name, sub: platform.role, p: `in development since ${platform.since}`, cls: "lane-sw", href: `/software/#${platform.name}`, dev: true, first: true });
 });
 timelinePackages.forEach((pkg, index) => {
   for (const major of pkg.majors) {
@@ -75,7 +83,7 @@ timelinePackages.forEach((pkg, index) => {
     marks.push({
       lane: sw, kind: "pkg", k: index + 1, s: major.start, e: end, t: pkg.name, short: pkg.name, sub: pkg.role,
       p: `${major.major === 0 ? "0.x" : `v${major.major}`} · ${major.count} release${major.count === 1 ? "" : "s"} · since ${major.date.slice(0, 7)}`,
-      cls: "lane-sw", href: "/software/", fill: major.major >= 1,
+      cls: "lane-sw", href: `/software/#${pkg.name}`, fill: major.major >= 1, first: major === pkg.majors[0],
       ticks: pkg.releases.filter((release) => release.at >= major.start && release.at < end).map((release) => release.at - major.start),
     });
   }
@@ -93,7 +101,7 @@ const clientData = {
   T0, T1, today, born, span: SPAN,
   marks: marks.map((mark) => [mark.lane, mark.kind[0], +mark.s.toFixed(4), +mark.e.toFixed(4), mark.short, mark.cls, mark.flag ?? "", mark.k ?? 0]),
 };
-const lifeInOrder = [...marks].sort((a, b) => a.s - b.s);
+const lifeInOrder = [...marks].sort((a, b) => b.s - a.s);
 const profiles = [
   { href: `mailto:${site.email}`, label: "Email", icon: "email" },
   { href: site.socials.linkedin, label: "LinkedIn", icon: "linkedin" },
@@ -104,8 +112,11 @@ const profiles = [
 ] as const;
 const nameWords = site.author.split(" ");
 const yearsLived = Math.floor(today - born);
+const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const nowLabel = `${monthNames[now.getUTCMonth()]} ${now.getUTCFullYear()}`;
+const bornLabel = site.birth ? `Born ${monthNames[site.birth.month - 1]} ${site.birth.year}` : `Since ${Math.floor(born)}`;
 ---
-<div class="rise" style={`--span:${SPAN.toFixed(4)}`} data-motion="on">
+<div class="rise at-now" style={`--span:${SPAN.toFixed(4)}`} data-motion="on">
   <div class="rise-stage">
     <canvas class="rise-pollen" aria-hidden="true"></canvas>
 
@@ -125,15 +136,16 @@ const yearsLived = Math.floor(today - born);
               const common = { "data-i": i, "data-s": mark.s.toFixed(3), "data-detail": [mark.t, mark.sub !== mark.t ? mark.sub : "", mark.p].join("\n"), href: mark.href, tabindex: mark.href ? -1 : undefined };
               if (mark.kind === "bar") return (
                 <Tag {...common} class={`m bar ${mark.cls}`} style={`--s:${rel(mark.s)};--d:${(mark.e - mark.s).toFixed(4)};--sdl:${swayDelay(mark, i)};--gd:${growDelay(mark, i)}`}>
-                  {mark.e - mark.s >= 0.9 && <b>{mark.short}</b>}
+                  <b><span class="t">{mark.short}</span>{mark.org && <span class="o">{mark.org}</span>}</b>
                 </Tag>
               );
               if (mark.kind === "pkg") return (
                 <Tag {...common} class:list={["m bar pkg", mark.cls, { fill: mark.fill, dev: mark.dev }]} style={`--s:${rel(mark.s)};--d:${(mark.e - mark.s).toFixed(4)};--k:${mark.k};--sdl:${swayDelay(mark, i)};--gd:${growDelay(mark, i)}`}>
                   {mark.ticks?.map((offset) => <i style={`--o:${offset.toFixed(4)}`}></i>)}
+                  {mark.first && <em>{mark.t}</em>}
                 </Tag>
               );
-              if (mark.kind === "dot") return <Tag {...common} class:list={["m dot", { co: mark.co }]} style={`--s:${rel(mark.s)};--sdl:${(-jitter(i) * 3).toFixed(2)}s;--gd:${growDelay(mark, i)}`}></Tag>;
+              if (mark.kind === "dot") return <Tag {...common} class:list={["m dot", { co: mark.co }]} style={`--s:${rel(mark.s)};--sdl:${(-jitter(i) * 3).toFixed(2)}s;--gd:${growDelay(mark, i)}`}><em>{mark.short.split(",")[0]}</em></Tag>;
               return (
                 <Tag {...common} class="m flag" style={`--s:${rel(mark.s)};--j:${i % 2 ? 1 : -1};--sdl:${(-jitter(i) * 2.4).toFixed(2)}s;--gd:${growDelay(mark, i)}`}>
                   <img src={`/flags/${mark.flag}.svg`} alt="" width="18" height="18" loading="lazy" decoding="async" />
@@ -144,22 +156,14 @@ const yearsLived = Math.floor(today - born);
         ))}
       </div>
 
-      <section class="rise-hero" aria-labelledby="intro-heading">
-        <img class="rise-portrait" src="/portrait-480.jpg" srcset="/portrait-480.jpg 480w, /portrait.jpg 1200w" sizes="(max-width: 760px) 5.5rem, 11rem" width="480" height="480" alt={`Portrait of ${site.author}`} fetchpriority="high" />
-        <div>
-          <h1 id="intro-heading" aria-label={site.author}>
-            {nameWords.map((word, w) => (
-              <span class="word" aria-hidden="true">{[...word].map((letter, l) => <span class="ltr" style={`--n:${w * 7 + l}`}>{letter}</span>)}</span>
-            ))}
-          </h1>
-          <p class="rise-lede">Unsupervised Learning &amp; Uncertainty Quantification</p>
-          <p class="rise-role">PhD candidate &amp; Research Associate · {site.affiliation}</p>
-          <ul class="rise-profiles" aria-label="Contact and profiles">
-            {profiles.map(({ href, label, icon }, n) => <li style={`--n:${n}`}><a href={href} aria-label={label} title={label}><Icon name={icon} size={17} /></a></li>)}
-          </ul>
-          <p class="rise-cue" aria-hidden="true"><span>Scroll to grow up</span><i></i></p>
-        </div>
-      </section>
+      <div class="rise-outro">
+        <p class="rise-outro-big">{bornLabel}.<br />Where it all began.</p>
+        <p class="rise-outro-links">
+          <button type="button" data-jump="now">↑ Back to now</button>
+          {navigation.map(({ href, label }) => <a href={href}>{label === "PDF" ? "CV" : label}</a>)}
+          <a href={`mailto:${site.email}`}>Say hello</a>
+        </p>
+      </div>
     </div>
 
     <div class="rise-fog" aria-hidden="true"></div>
@@ -169,14 +173,26 @@ const yearsLived = Math.floor(today - born);
     </div>
 
     <div class="rise-ro">
-      <ul class="rise-chips" aria-hidden="true">{lanes.map((_, n) => <li data-lane={n} hidden><i></i><span></span></li>)}</ul>
-      <div class="rise-year" aria-hidden="true">
-        <span class="rise-num">{Math.floor(born)}</span>
-        <span class="rise-meta"><b>born</b><span></span></span>
-      </div>
-      <div class="rise-end">
-        <span>That's {yearsLived} years so far.</span>
-        <a href="/career/">Career</a><a href="/publications/">Papers</a><a href="/software/">Software</a><a href={`mailto:${site.email}`}>Say hello</a>
+      <section class="rise-intro" aria-labelledby="intro-heading">
+        <img class="rise-portrait" src="/portrait-480.jpg" srcset="/portrait-480.jpg 480w, /portrait.jpg 1200w" sizes="(max-width: 760px) 3.6rem, 6rem" width="480" height="480" alt={`Portrait of ${site.author}`} fetchpriority="high" />
+        <div>
+          <p class="rise-kicker">Now · {nowLabel} · age {yearsLived}</p>
+          <p class="rise-lede">Unsupervised Learning &amp; Uncertainty Quantification</p>
+          <p class="rise-role">PhD candidate &amp; Research Associate · {site.affiliation}</p>
+          <ul class="rise-profiles" aria-label="Contact and profiles">
+            {profiles.map(({ href, label, icon }, n) => <li style={`--n:${n}`}><a href={href} aria-label={label} title={label}><Icon name={icon} size={16} /></a></li>)}
+          </ul>
+          <p class="rise-cue" aria-hidden="true"><i></i><span>Scroll back in time</span></p>
+        </div>
+      </section>
+      <div class="rise-year">
+        <h1 id="intro-heading" class="rise-h1" aria-label={site.author}>
+          {nameWords.map((word, w) => (
+            <span class="word" aria-hidden="true">{[...word].map((letter, l) => <span class="ltr" style={`--n:${w * 7 + l}`}>{letter}</span>)}</span>
+          ))}
+        </h1>
+        <span class="rise-num" aria-hidden="true">{now.getUTCFullYear()}</span>
+        <span class="rise-meta" aria-hidden="true"><b>Now</b><span></span></span>
       </div>
     </div>
 
@@ -200,7 +216,7 @@ const yearsLived = Math.floor(today - born);
   <header class="rise-top">
     <a class="rise-name" href="/" data-jump="birth">{site.author}</a>
     <div class="rise-actions">
-      <button type="button" class="rise-play" aria-label="Play through the years" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="p" d="M4 2.5v11l9-5.5z" /><path class="s" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg><span>Play</span></button>
+      <button type="button" class="rise-play" aria-label="Play back through the years" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="p" d="M4 2.5v11l9-5.5z" /><path class="s" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg><span>Play</span></button>
       <button type="button" class="rise-menu-btn" aria-expanded="false" aria-controls="rise-menu"><span class="lines" aria-hidden="true"><i></i><i></i></span><span class="lbl">Menu</span></button>
     </div>
   </header>
@@ -227,7 +243,7 @@ const yearsLived = Math.floor(today - born);
   </nav>
 
   <section class="sr-only" aria-label="Life timeline as a list">
-    <h2>Life in order</h2>
+    <h2>Life, newest first</h2>
     <ol>
       {lifeInOrder.map((mark) => <li>{mark.p}: {mark.t}{mark.sub && mark.sub !== mark.t ? `, ${mark.sub}` : ""} ({lanes[mark.lane].name})</li>)}
     </ol>
@@ -251,7 +267,6 @@ const yearsLived = Math.floor(today - born);
 
   const markEls = new Map<number, HTMLElement>();
   for (const el of track.querySelectorAll<HTMLElement>("[data-i]")) markEls.set(Number(el.dataset.i), el);
-  const chips = [...root.querySelectorAll<HTMLLIElement>(".rise-chips li")];
   const dots = [...root.querySelectorAll<HTMLElement>(".rise-hz-dots i")];
   const num = root.querySelector<HTMLElement>(".rise-num")!;
   const meta = root.querySelector<HTMLElement>(".rise-meta")!;
@@ -270,36 +285,40 @@ const yearsLived = Math.floor(today - born);
       if (!el.classList.contains("bar")) continue;
       const h = el.offsetHeight || 1;
       el.style.setProperty("--w", Math.min(1.8, 110 / h).toFixed(3));
+      // A label that does not fit drops the employer first, then disappears rather than being cut.
+      const label = el.querySelector<HTMLElement>("b");
+      if (label) {
+        label.classList.remove("no-org", "tight", "none");
+        const room = label.clientHeight, fits = () => [...label.children].every((child) => (child as HTMLElement).offsetHeight <= room || getComputedStyle(child).display === "none");
+        // The top of a bar is its most recent end, the first part you meet while scrolling back.
+        for (const step of ["no-org", "tight", "none"]) if (!fits()) label.classList.add(step);
+        labelLen.set(Number(el.dataset.i), Math.max(0, ...[...label.children].map((child) => (child as HTMLElement).offsetHeight)));
+      }
     }
-    if (keep > T0) scrollTo({ top: (keep - T0) * yh, behavior: "instant" as ScrollBehavior });
+    labelTop.length = 0;
+    if (keep < T1) scrollTo({ top: (T1 - keep) * yh, behavior: "instant" as ScrollBehavior });
   };
 
-  const yearAt = () => Math.min(T1, Math.max(T0, T0 + scrollY / yh));
-  let cur = T0, target = T0;
+  // Anti-chronological: the page opens at today and scrolling down walks back toward birth.
+  const yearAt = () => Math.min(T1, Math.max(T0, T1 - scrollY / yh));
+  let cur = T1, target = T1;
 
-  /* Readout: what was going on at year y, one chip per lane. */
+  /* Readout: the year on the horizon; the bars crossing it light up and carry their own names. */
   const marks = data.marks;
-  const chipKey: string[] = Array(LANES).fill("");
   const state: string[] = [];
-  const fillChip = (li: HTMLLIElement, text: string, cls: string, flags: string[]) => {
-    const span = li.querySelector("span")!;
-    li.className = cls;
-    span.textContent = text;
-    li.querySelectorAll("img").forEach((img) => img.remove());
-    for (const flag of flags) {
-      const img = document.createElement("img");
-      img.src = `/flags/${flag}.svg`; img.alt = ""; img.width = 14; img.height = 14;
-      span.before(img);
-    }
-    li.classList.remove("in"); void li.offsetWidth; li.classList.add("in");
-  };
+  // Labels of bars that cross the horizon slide down with it, so the name of whatever is going on stays readable below the line.
+  const labels = new Map<number, HTMLElement>();
+  for (const [i, el] of markEls) { const b = el.querySelector<HTMLElement>(":scope > b"); if (b) labels.set(i, b); }
+  const labelTop: number[] = [];
+  const labelLen = new Map<number, number>();
   const readout = (y: number) => {
     const shown = Math.max(born, Math.min(today, y));
     const year = Math.floor(shown), age = Math.floor(shown - born);
-    if (num.textContent !== String(year) && !counting) num.textContent = String(year);
+    if (num.textContent !== String(year)) num.textContent = String(year);
     const ended = y >= today - 0.02;
-    root.classList.toggle("ended", ended);
-    root.classList.toggle("started", scrollY > 24);
+    root.classList.toggle("at-now", scrollY < yh * 0.35);
+    const atBirth = y <= T0 + 0.3;
+    if (atBirth !== root.classList.contains("at-birth")) { root.classList.toggle("at-birth", atBirth); if (!playing) play.querySelector("span")!.textContent = atBirth ? "Replay" : "Play"; }
     const month = months[Math.min(11, Math.floor((shown % 1) * 12 + 1e-6))];
     const head = ended ? "Now" : y < born + 0.12 ? "born" : month;
     const tail = ended ? `${month.slice(0, 3)} ${year} · age ${age}` : y < born + 0.12 ? `${month} ${year}` : `age ${age}`;
@@ -307,27 +326,23 @@ const yearsLived = Math.floor(today - born);
     if (b.textContent !== head) b.textContent = head;
     if (s.textContent !== tail) s.textContent = tail;
 
-    const perLane: { text: string[]; cls: string; flags: string[] }[] = Array.from({ length: LANES }, () => ({ text: [], cls: "", flags: [] }));
-    marks.forEach(([lane, kind, s0, e0, label, cls, flag], i) => {
+    const glow: string[] = Array(LANES).fill("");
+    marks.forEach(([lane, kind, s0, e0, , cls], i) => {
       const el = markEls.get(i);
       const st = s0 > y ? "f" : e0 < y && e0 < T1 - 1e-3 && kind !== "d" && kind !== "f" ? "p" : "a";
       if (el && state[i] !== st) { el.classList.toggle("on", st === "a"); el.classList.toggle("past", st === "p"); state[i] = st; }
-      const entry = perLane[lane];
-      if (kind === "b" && s0 <= y && (y < e0 || e0 >= T1 - 1e-3)) { entry.text.push(label); entry.cls ||= cls; }
-      else if (kind === "p" && s0 <= y && !entry.text.includes(label)) { entry.text.push(label); entry.cls = "lane-sw"; }
-      else if (kind === "d" && Math.abs(y - s0) < 0.5) { entry.text.push(`New paper · ${label}`); entry.cls = "lane-pap"; }
-      else if (kind === "f" && Math.floor(s0) === Math.floor(y) && s0 <= y + 0.25) { if (!entry.text.includes(label)) entry.text.push(label); entry.flags.push(flag); entry.cls = "lane-trv"; }
+      const growing = (kind === "b" || kind === "p") && s0 <= y && (y < e0 || e0 >= T1 - 1e-3);
+      const label = labels.get(i);
+      if (label) {
+        // Never slide past the point where the whole name would no longer fit inside the bar.
+        const room = (e0 - s0) * yh - 3 - 18 - (labelLen.get(i) ?? 0);
+        const top = growing ? Math.round(Math.max(0, Math.min((e0 - y) * yh, room))) : -1;
+        if (labelTop[i] !== top) { label.style.top = top < 0 ? "" : `${top + 9}px`; labelTop[i] = top; }
+      }
+      const passing = (kind === "d" || kind === "f") && Math.abs(y - s0) < 0.18;
+      if ((growing || passing) && !glow[lane]) glow[lane] = kind === "p" ? "lane-sw" : cls;
     });
-    perLane.forEach((entry, lane) => {
-      const text = entry.text.join(lane === 8 || lane === 5 ? ", " : " + ");
-      const key = text + entry.flags.join();
-      if (key === chipKey[lane]) return;
-      chipKey[lane] = key;
-      const li = chips[lane];
-      li.hidden = !text;
-      if (text) fillChip(li, text, entry.cls, [...new Set(entry.flags)]);
-      dots[lane].className = text ? `on ${entry.cls}` : "";
-    });
+    glow.forEach((cls, lane) => { const name = cls ? `on ${cls}` : ""; if (dots[lane].className !== name) dots[lane].className = name; });
 
     // Overview thumb: the window of years on screen.
     const below = (sh * (1 - LINE)) / yh, visible = sh / yh;
@@ -335,19 +350,6 @@ const yearsLived = Math.floor(today - born);
     thumb.style.bottom = `${lo * 100}%`;
     thumb.style.height = `${Math.max(0.02, hi - lo) * 100}%`;
   };
-
-  /* Count-up landing: the year numeral spins from 1900 to the birth year. */
-  let counting = false;
-  if (!reduced && scrollY < 10) {
-    counting = true;
-    const from = 1900, to = Math.floor(born), t0 = performance.now(), dur = 1300;
-    const step = (t: number) => {
-      const p = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - p, 4);
-      num.textContent = String(Math.round(from + (to - from) * ease));
-      if (p < 1 && scrollY < 10) requestAnimationFrame(step); else { counting = false; readout(cur); }
-    };
-    requestAnimationFrame(step);
-  }
 
   /* Wind: scroll speed bends every bar like a gust, then a damped spring lets them swing back. */
   let gust = 0, gustV = 0, lastScroll = scrollY, lastT = performance.now(), scrollV = 0, shownGust = 0;
@@ -372,7 +374,7 @@ const yearsLived = Math.floor(today - born);
 
   let playing = false;
   const play = root.querySelector<HTMLButtonElement>(".rise-play")!;
-  const setPlaying = (on: boolean) => { playing = on; play.classList.toggle("playing", on); play.querySelector("span")!.textContent = on ? "Pause" : root.classList.contains("ended") ? "Replay" : "Play"; play.setAttribute("aria-label", on ? "Pause" : "Play through the years"); };
+  const setPlaying = (on: boolean) => { playing = on; play.classList.toggle("playing", on); play.querySelector("span")!.textContent = on ? "Pause" : root.classList.contains("at-birth") ? "Replay" : "Play"; play.setAttribute("aria-label", on ? "Pause" : "Play back through the years"); };
 
   const frame = (t: number) => {
     const dt = Math.min(0.05, (t - lastT) / 1000) || 0.016; lastT = t;
@@ -397,7 +399,7 @@ const yearsLived = Math.floor(today - born);
         ctx.clearRect(0, 0, sw, sh);
         for (const p of specks) {
           p.ph += dt;
-          p.y += -p.v * dt + ds * 0.35 * (p.r / 2);
+          p.y += -p.v * dt - ds * 0.35 * (p.r / 2);
           p.x += (Math.sin(p.ph * 0.8) * 6 + gust * 9) * dt * (p.r);
           if (p.y < -5) { p.y = sh + 5; p.x = Math.random() * sw; } else if (p.y > sh + 5) { p.y = -5; p.x = Math.random() * sw; }
           if (p.x < -5) p.x = sw + 5; else if (p.x > sw + 5) p.x = -5;
@@ -408,7 +410,7 @@ const yearsLived = Math.floor(today - born);
     requestAnimationFrame(frame);
   };
 
-  const jumpTo = (year: number, smooth = true) => scrollTo({ top: Math.max(0, (year - T0) * yh), behavior: smooth && !reduced ? "smooth" : ("instant" as ScrollBehavior) });
+  const jumpTo = (year: number, smooth = true) => scrollTo({ top: Math.max(0, (T1 - year) * yh), behavior: smooth && !reduced ? "smooth" : ("instant" as ScrollBehavior) });
   const jumps: Record<string, number> = { birth: T0, "18": born + 18, now: T1 };
 
   /* Hidden menu */
@@ -435,7 +437,7 @@ const yearsLived = Math.floor(today - born);
   play.hidden = false;
   play.addEventListener("click", () => {
     if (playing) return setPlaying(false);
-    if (root.classList.contains("ended")) jumpTo(T0, false);
+    if (root.classList.contains("at-birth")) jumpTo(T1, false);
     setPlaying(true);
   });
   for (const type of ["wheel", "touchstart", "keydown"]) addEventListener(type, () => { if (playing) setPlaying(false); }, { passive: true });
@@ -446,7 +448,7 @@ const yearsLived = Math.floor(today - born);
     jumpTo(T0 + (1 - (event.clientY - box.top) / box.height) * span);
   });
 
-  /* Details on hover (mouse) or first tap (touch). */
+  /* Details on hover with a mouse; a click or tap opens the page behind the bar. */
   const tip = root.querySelector<HTMLElement>(".rise-tip")!;
   let tipFor: HTMLElement | null = null, touch = false;
   const showTip = (el: HTMLElement, x: number, y: number) => {
@@ -455,7 +457,6 @@ const yearsLived = Math.floor(today - born);
     const strong = document.createElement("strong"); strong.textContent = title;
     const line = document.createElement("span"); line.textContent = rest.filter(Boolean).join(" · ");
     tip.append(strong, line);
-    if (touch && el instanceof HTMLAnchorElement) { const go = document.createElement("a"); go.href = el.href; go.textContent = "Open →"; tip.append(go); }
     tip.hidden = false;
     const box = stage.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
     tip.style.left = `${Math.max(8, Math.min(box.width - w - 8, x - box.left + 14))}px`;
@@ -473,7 +474,6 @@ const yearsLived = Math.floor(today - born);
   stage.addEventListener("click", (event) => {
     const el = (event.target as Element).closest<HTMLElement>("[data-i]");
     if (!el) { if (!(event.target as Element).closest(".rise-tip")) hideTip(); return; }
-    if (touch && tipFor !== el) { event.preventDefault(); showTip(el, event.clientX, event.clientY); }
   });
   addEventListener("scroll", () => { if (touch && tipFor) hideTip(); }, { passive: true });
 
@@ -550,9 +550,12 @@ const yearsLived = Math.floor(today - born);
   .bar.on { box-shadow: 0 0 0 1px color-mix(in srgb, var(--lane) 40%, transparent), 0 0 26px -2px color-mix(in srgb, var(--lane) 55%, transparent); }
   .bar b {
     position: absolute; inset: .55rem 0; writing-mode: vertical-rl; transform: rotate(180deg);
-    display: flex; align-items: center; justify-content: flex-start; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: .2rem; overflow: hidden; white-space: nowrap;
     font: 600 .7rem/1 var(--sans); letter-spacing: .02em; color: var(--paper);
   }
+  .bar b .o { font-weight: 400; font-size: .62rem; opacity: .8; }
+  .bar b.no-org .o, .bar b.none { display: none; }
+  .bar b.tight { font-size: .58rem; letter-spacing: 0; }
   .bar:is(.lane-mix, .lane-musmix) b { text-shadow: 0 0 3px rgb(0 0 0 / .45); color: #fff; }
 
   /* Software: one thin reed per project, 0.x hollow, major versions filled, in development dashed. */
@@ -561,6 +564,8 @@ const yearsLived = Math.floor(today - born);
   .pkg.dev { border-style: dashed; background: transparent; }
   .pkg i { position: absolute; left: -1px; right: -1px; bottom: calc(var(--o) * var(--yh)); height: 1.5px; background: var(--paper); opacity: .9; }
   .pkg:not(.fill) i { background: var(--lane); }
+  .pkg em { position: absolute; left: 100%; bottom: 3px; margin-left: 4px; writing-mode: vertical-rl; transform: rotate(180deg); font: 500 .6rem/1 var(--mono); font-style: normal; color: var(--muted); white-space: nowrap; }
+  .dot em { position: absolute; left: 100%; top: 50%; margin: -.4rem 0 0 .45rem; font: 500 .64rem/1 var(--sans); font-style: normal; color: var(--muted); white-space: nowrap; }
 
   .dot { left: 50%; width: 12px; height: 12px; margin: 0 0 -6px -6px; border-radius: 50%; background: var(--ink); border: 2px solid var(--ink); }
   .dot.co { background: var(--paper); }
@@ -577,28 +582,42 @@ const yearsLived = Math.floor(today - born);
   @keyframes rise-bob { from { transform: translateY(2px); } to { transform: translateY(-3px); } }
   @keyframes rise-flutter { from { transform: rotate(-9deg); } to { transform: rotate(9deg) translateY(-2px); } }
 
-  /* Prologue: the hero sits below birth and scrolls away as life begins. */
-  .rise-hero { position: absolute; left: var(--gl); right: var(--gr); bottom: 0; height: var(--pre); padding: 2.4rem 0 5rem; display: flex; gap: 2.4rem; align-items: flex-start; }
-  .rise-hero h1 { margin: 0 0 .9rem; font: 300 clamp(2.6rem, 7.2vw, 6.4rem)/.95 var(--serif); letter-spacing: -.045em; }
-  .rise-hero .word { display: inline-block; white-space: nowrap; margin-right: .22em; }
-  .rise-hero .ltr { display: inline-block; }
-  .rise-lede { font: 400 clamp(1.05rem, 1.8vw, 1.4rem)/1.35 var(--serif); margin: 0 0 .35rem; }
-  .rise-role { color: var(--muted); font-size: .92rem; margin: 0 0 1.1rem; }
-  .rise-profiles { list-style: none; display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; margin: 0 0 1.6rem; }
+  /* Opening screen (at now): name on the horizon, intro above it. It hands over to the year numeral once you scroll back. */
+  .rise-intro { position: absolute; top: 0; left: 0; display: flex; gap: 1.1rem; align-items: flex-start; max-width: 52%; pointer-events: auto; transition: opacity .5s, transform .5s; }
+  .rise-kicker { margin: .1rem 0 .3rem; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .rise-lede { font: 400 clamp(1.05rem, 1.6vw, 1.3rem)/1.3 var(--serif); margin: 0 0 .2rem; }
+  .rise-role { color: var(--muted); font-size: .88rem; margin: 0 0 .7rem; }
+  .rise-profiles { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: 0; }
   .rise-profiles li { margin: 0; }
-  .rise-profiles a { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); transition: background .2s, color .2s, transform .3s cubic-bezier(.3, 1.8, .5, 1); }
+  .rise-profiles a { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); background: var(--paper); transition: background .2s, color .2s, transform .3s cubic-bezier(.3, 1.8, .5, 1); }
   .rise-profiles a:hover { background: var(--ink); color: var(--paper); transform: translateY(-3px) rotate(-6deg); }
-  .rise-portrait { width: 11rem; height: 11rem; object-fit: cover; border-radius: 50%; filter: grayscale(1); flex: none; order: 2; margin-left: auto; }
-  .rise-cue { display: inline-flex; align-items: center; gap: .6rem; color: var(--muted); font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; margin: 0; transition: opacity .4s; }
-  .rise-cue i { width: 1px; height: 2.2rem; background: linear-gradient(var(--ink), transparent); transform-origin: top; }
-  .rise.started .rise-cue { opacity: 0; }
-  .rise[data-motion="on"] .rise-hero .ltr { animation: rise-letter .9s cubic-bezier(.2, 1.3, .4, 1) calc(var(--n) * 38ms + .15s) both; }
-  .rise[data-motion="on"] .rise-lede, .rise[data-motion="on"] .rise-role { animation: rise-up .9s ease-out .8s both; }
-  .rise[data-motion="on"] .rise-role { animation-delay: .95s; }
-  .rise[data-motion="on"] .rise-profiles li { animation: rise-pop .6s cubic-bezier(.3, 1.8, .5, 1) calc(1.1s + var(--n) * 70ms) both; }
+  .rise-portrait { width: 6rem; height: 6rem; object-fit: cover; border-radius: 50%; filter: grayscale(1); flex: none; }
+  .rise-year { position: relative; }
+  .rise-h1 { position: absolute; left: 0; bottom: 0; margin: 0 0 -.07em; white-space: nowrap; font: 300 clamp(2.5rem, min(6.4vw, 10.5vh), 5.6rem)/.9 var(--serif); letter-spacing: -.045em; transition: opacity .5s, transform .5s; }
+  .rise-h1 .word { display: inline-block; white-space: nowrap; margin-right: .22em; }
+  .rise-h1 .ltr { display: inline-block; }
+  .rise-num, .rise-meta { transition: opacity .5s, transform .5s; }
+  .rise:not(.at-now) .rise-intro, .rise:not(.at-now) .rise-h1, .rise:not(.at-now) .rise-cue { opacity: 0; transform: translateY(-14px); pointer-events: none; }
+  .rise.at-now .rise-num, .rise.at-now .rise-meta { opacity: 0; transform: translateY(14px); }
+  .rise-cue { display: flex; align-items: center; gap: .55rem; color: var(--muted); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; margin: 0; white-space: nowrap; margin-top: .9rem; }
+  .rise-cue i { width: 1px; height: 1.3rem; background: linear-gradient(var(--ink), transparent); transform-origin: top; }
+  .rise[data-motion="on"] .rise-h1 .ltr { animation: rise-letter .9s cubic-bezier(.2, 1.3, .4, 1) calc(var(--n) * 38ms + .15s) both; }
+  .rise[data-motion="on"] .rise-kicker, .rise[data-motion="on"] .rise-lede, .rise[data-motion="on"] .rise-role { animation: rise-up .9s ease-out .7s both; }
+  .rise[data-motion="on"] .rise-lede { animation-delay: .8s; }
+  .rise[data-motion="on"] .rise-role { animation-delay: .9s; }
+  .rise[data-motion="on"] .rise-profiles li { animation: rise-pop .6s cubic-bezier(.3, 1.8, .5, 1) calc(1.05s + var(--n) * 70ms) both; }
   .rise[data-motion="on"] .rise-portrait { animation: rise-reveal 1.3s cubic-bezier(.6, 0, .2, 1) .3s both; }
   .rise[data-motion="on"] .rise-cue { animation: rise-up .8s ease-out 1.6s both; }
   .rise[data-motion="on"] .rise-cue i { animation: rise-drip 1.8s ease-in-out 2s infinite; }
+
+  /* Closing note below birth */
+  .rise-outro { position: absolute; left: var(--gl); right: var(--gr); bottom: 0; height: var(--pre); padding: 2.2rem 0 6rem; }
+  .rise-outro-big { font: 300 clamp(2rem, 4.6vw, 3.8rem)/1.05 var(--serif); letter-spacing: -.035em; margin: 0 0 1.4rem; }
+  .rise-outro-links { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0; }
+  .rise-outro-links { gap: .5rem 1.4rem; }
+  .rise-outro-links :is(a, button) { padding: 0; border: 0; background: none; color: var(--ink); font: 400 1rem/1.4 var(--sans); text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: .25em; cursor: pointer; }
+  .rise-outro-links :is(a, button):hover { text-decoration-color: currentColor; }
+  .rise-outro-links button { font-weight: 600; text-decoration: none; }
   @keyframes rise-letter { from { opacity: 0; transform: translateY(.55em) rotate(10deg); } to { opacity: 1; transform: none; } }
   @keyframes rise-up { from { opacity: 0; transform: translateY(14px); } }
   @keyframes rise-reveal { from { clip-path: inset(100% 0 0 0 round 50%); scale: .9; } to { clip-path: inset(0 0 0 0 round 50%); scale: 1; } }
@@ -620,28 +639,16 @@ const yearsLived = Math.floor(today - born);
   @keyframes rise-breathe { 50% { box-shadow: 0 0 0 3px var(--paper), 0 0 22px 6px var(--lane); } }
 
   /* Readout above the horizon */
+  .rise-ro a { pointer-events: auto; }
   .rise-ro { position: absolute; z-index: 4; left: var(--gl); right: var(--gr); top: var(--top); height: calc(var(--hzn) - var(--top)); display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; pointer-events: none; }
   .rise-year { display: flex; align-items: flex-end; gap: 1rem; flex: none; }
   .rise-num { font: 300 clamp(4rem, min(16vw, 24vh), 12.5rem)/.74 var(--serif); letter-spacing: -.055em; font-variant-numeric: lining-nums tabular-nums; margin-bottom: -.035em; }
   .rise-meta { display: grid; gap: .1rem; padding-bottom: .55rem; font-size: .9rem; color: var(--muted); }
   .rise-meta b { font: 400 1.35rem/1.1 var(--serif); color: var(--ink); }
-  .rise[data-motion="on"] .rise-year { animation: rise-up 1s ease-out .2s both; }
-  .rise-chips { list-style: none; margin: 0; padding: 0 0 .7rem; display: flex; flex-wrap: wrap-reverse; justify-content: flex-end; align-content: flex-start; gap: .4rem; max-width: 52%; order: 2; }
-  .rise-chips li { margin: 0; display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .7rem .3rem .55rem; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--paper) 80%, transparent); backdrop-filter: blur(6px); font-size: .82rem; line-height: 1.25; transform-origin: 0 100%; }
-  .rise-chips li > i { width: .6rem; height: .6rem; border-radius: 50%; background: var(--lane, var(--ink)); flex: none; }
-  .rise-chips li:is(.lane-mix, .lane-musmix) > i { background: var(--stripes); }
-  .rise-chips li.lane-trv > i { display: none; }
-  .rise-chips li img { width: 14px; height: 14px; border-radius: 50%; margin-right: -.25rem; }
-  .rise-chips li.in { animation: rise-chip .6s cubic-bezier(.3, 1.5, .5, 1) both; }
-  @keyframes rise-chip { from { opacity: 0; transform: translateY(10px) rotate(-4deg); } }
-  .rise-end { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; align-items: baseline; font-size: .92rem; color: var(--muted); opacity: 0; transform: translateY(8px); transition: opacity .6s, transform .6s; pointer-events: none; }
-  .rise-end a { color: var(--ink); }
-  .rise.ended .rise-end { opacity: 1; transform: none; pointer-events: auto; }
-  .rise.ended .rise-end span { flex-basis: 100%; }
 
   /* Lane names at the roots */
-  .rise-heads { position: absolute; z-index: 4; left: var(--gl); right: var(--gr); bottom: 0; display: grid; grid-template-columns: repeat(10, 1fr); padding: 2.4rem 0 .85rem; background: linear-gradient(to top, var(--paper) 45%, transparent); opacity: 0; transform: translateY(1rem); transition: opacity .6s, transform .6s; pointer-events: none; }
-  .rise.started .rise-heads { opacity: 1; transform: none; pointer-events: auto; }
+  .rise-heads { position: absolute; z-index: 4; left: var(--gl); right: var(--gr); bottom: 0; display: grid; grid-template-columns: repeat(10, 1fr); padding: 2.4rem 0 .85rem; background: linear-gradient(to top, var(--paper) 45%, transparent); }
+  .rise[data-motion="on"] .rise-heads { animation: rise-up .9s ease-out 1.2s both; }
   .rise-head { display: flex; align-items: center; justify-content: center; gap: .4rem; font-size: .76rem; color: var(--muted); text-decoration: none; white-space: nowrap; min-width: 0; }
   .rise-head i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--lane, var(--ink)); flex: none; }
   a.rise-head:hover { color: var(--ink); }
@@ -663,16 +670,16 @@ const yearsLived = Math.floor(today - born);
   .rise-top { position: fixed; z-index: 12; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 1.05rem var(--gr) 0 var(--gl); pointer-events: none; }
   .rise-top > * { pointer-events: auto; }
   .rise-name { font-weight: 600; font-size: .95rem; letter-spacing: -.01em; text-decoration: none; opacity: 0; transition: opacity .5s; }
-  .rise.started .rise-name, .rise.menu-open .rise-name { opacity: 1; }
+  .rise:not(.at-now) .rise-name, .rise.menu-open .rise-name { opacity: 1; }
   .rise-actions { display: flex; gap: .5rem; }
-  .rise-actions button { display: inline-flex; align-items: center; gap: .5rem; height: 2.4rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--paper) 82%, transparent); backdrop-filter: blur(8px); color: var(--ink); font: 500 .85rem/1 var(--sans); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
-  .rise-actions button:hover { border-color: var(--ink); }
+  .rise-actions { gap: 1.4rem; }
+  .rise-actions button { display: inline-flex; align-items: center; gap: .5rem; height: 2.4rem; padding: 0; border: 0; background: none; color: var(--ink); font: 500 .88rem/1 var(--sans); cursor: pointer; }
+  .rise-actions button:hover span { text-decoration: underline; text-underline-offset: .25em; }
   .rise-play svg { width: .8rem; height: .8rem; fill: currentColor; }
   .rise-play .s, .rise-play.playing .p { display: none; }
   .rise-play.playing .s { display: inline; }
   .rise-menu-btn .lines { display: grid; gap: 4px; width: 16px; }
   .rise-menu-btn .lines i { height: 1.5px; background: currentColor; border-radius: 1px; transition: transform .35s cubic-bezier(.5, 0, .2, 1); }
-  .rise-menu-btn[aria-expanded="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
   .rise-menu-btn[aria-expanded="true"] .lines i:first-child { transform: translateY(2.75px) rotate(45deg); }
   .rise-menu-btn[aria-expanded="true"] .lines i:last-child { transform: translateY(-2.75px) rotate(-45deg); }
 
@@ -689,10 +696,10 @@ const yearsLived = Math.floor(today - born);
   .rise-menu.open .rise-menu-nav a { animation: rise-menu-in .75s cubic-bezier(.2, 1.3, .4, 1) calc(.12s + var(--n) * 60ms) both; }
   @keyframes rise-menu-in { from { transform: translateY(100%) rotate(6deg); } }
   .rise-menu-side .kicker { margin: 0 0 .5rem; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  .rise-menu-jumps, .rise-menu-profiles { list-style: none; margin: 0 0 2rem; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+  .rise-menu-jumps, .rise-menu-profiles { list-style: none; margin: 0 0 2rem; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; }
   .rise-menu-jumps li, .rise-menu-profiles li { margin: 0; }
-  .rise-menu-jumps button, .rise-menu-profiles a { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .85rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--ink); font: 400 .88rem/1 var(--sans); text-decoration: none; cursor: pointer; }
-  .rise-menu-jumps button:hover, .rise-menu-profiles a:hover { border-color: var(--ink); }
+  .rise-menu-jumps button, .rise-menu-profiles a { display: inline-flex; align-items: center; gap: .45rem; padding: 0; border: 0; background: none; color: var(--ink); font: 400 .95rem/1.4 var(--sans); text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: .25em; cursor: pointer; }
+  .rise-menu-jumps button:hover, .rise-menu-profiles a:hover { text-decoration-color: currentColor; }
   .rise-menu-foot { margin: 0; font-size: .8rem; color: var(--muted); }
 
   @media (max-width: 760px) {
@@ -702,23 +709,28 @@ const yearsLived = Math.floor(today - born);
     .rise-yl em::before { content: ""; }
     .rise-yl:not(.major) em { display: none; }
     .bar b { font-size: .6rem; inset: .45rem 0; }
+    .bar b .o, .pkg em, .dot em { display: none; }
     .dot { width: 9px; height: 9px; margin: 0 0 -4.5px -4.5px; }
     .flag { width: 14px; height: 14px; margin: 0 0 -7px -7px; left: calc(50% + var(--j) * 20%); }
-    .rise-hero { flex-direction: column; gap: 1.1rem; padding-top: 1.6rem; }
-    .rise-portrait { order: 0; margin: 0; width: 5.5rem; height: 5.5rem; }
-    .rise-ro { flex-direction: column; align-items: stretch; justify-content: space-between; gap: .6rem; }
-    .rise-chips { order: 0; max-width: none; justify-content: flex-start; flex-wrap: wrap; gap: .3rem; overflow: hidden; }
-    .rise-chips li { font-size: .72rem; padding: .2rem .55rem .2rem .45rem; gap: .35rem; }
+    .rise-intro { max-width: none; right: 0; gap: .8rem; }
+    .rise-portrait { width: 3.6rem; height: 3.6rem; }
+    .rise-lede { font-size: 1.02rem; }
+    .rise-role { font-size: .78rem; margin-bottom: .55rem; }
+    .rise-profiles a { width: 1.95rem; height: 1.95rem; }
+    .rise-h1 { font-size: clamp(2.2rem, 11vw, 3.4rem); }
+    .rise-cue { display: none; }
+    .rise-outro { padding-top: 1.6rem; }
+    .rise-ro { flex-direction: column; align-items: stretch; justify-content: flex-end; gap: .6rem; }
     .rise-num { font-size: clamp(3.6rem, 23vw, 6rem); }
     .rise-meta b { font-size: 1.1rem; }
-    .rise-end { display: none; }
     .rise-heads { padding: 1.6rem 0 .6rem; }
     .rise-head { writing-mode: vertical-rl; transform: rotate(180deg); justify-content: flex-start; font-size: .66rem; gap: .3rem; }
     .rise-head .full { display: none; }
     .rise-head .short, .rise-head:not(:has(.short)) .full { display: inline; }
     .rise-mini { display: none; }
     .rise-top { padding-top: .8rem; }
-    .rise-actions button { height: 2.2rem; padding: 0 .8rem; font-size: .8rem; }
+    .rise-actions { gap: 1.1rem; }
+    .rise-actions button { height: 2.2rem; font-size: .84rem; }
     .rise-menu-inner { grid-template-columns: 1fr; align-items: start; padding-top: 5rem; gap: 2rem; }
     .rise-menu { clip-path: circle(0 at calc(100% - 2.2rem) 1.9rem); }
     .rise-menu.open { clip-path: circle(150% at calc(100% - 2.2rem) 1.9rem); }
