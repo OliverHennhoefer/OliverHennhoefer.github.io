@@ -53,7 +53,7 @@ const orgShort: Record<string, string> = {
 for (const role of timelineRoles) {
   marks.push({
     lane: careerLanes[role.lane], kind: "bar", s: role.start, e: role.end ?? T1,
-    t: role.title, short: roleShort(role.title).replace("Geoinformation", "Geo\u00ADinformation"), org: orgShort[role.orgName], sub: role.orgName, p: role.end ? role.period : `${role.period === "ongoing" ? "since " + Math.floor(role.start) : role.period}`,
+    t: role.title, short: roleShort(role.title), org: orgShort[role.orgName], sub: role.orgName, p: role.end ? role.period : `${role.period === "ongoing" ? "since " + Math.floor(role.start) : role.period}`,
     cls: role.laneClass, href: role.id ? `/career/#${role.id}` : `/life/#${lifeId("School", role.title, role.start)}`,
   });
 }
@@ -274,16 +274,18 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
       // title that still does not fit disappears rather than being cut.
       const label = el.querySelector<HTMLElement>("b");
       if (label) {
-        label.classList.remove("no-org", "tight", "none");
+        label.classList.remove("no-org", "tight", "none", "vert");
         const org = label.querySelector(".o");
-        if (getComputedStyle(label).writingMode === "horizontal-tb") {
-          // Wide bars (desktop): the name reads normally, wrapped at the top of the bar.
+        let vertical = getComputedStyle(label).writingMode !== "horizontal-tb";
+        if (!vertical) {
+          // Wide bars (desktop): the name reads normally, wrapped at the top of the bar. When a word is
+          // wider than the bar (narrow windows), the label turns back to reading along the bar instead.
           const room = h - 16, fits = () => label.offsetHeight <= room && label.scrollWidth <= label.clientWidth + 1;
           if (!fits()) label.classList.add("tight");
-          if (org && !fits()) label.classList.add("no-org");
-          if (!fits()) label.classList.add("none");
-          labelLen.set(Number(el.dataset.i), label.offsetHeight);
-        } else {
+          if (fits()) labelLen.set(Number(el.dataset.i), label.offsetHeight);
+          else { label.classList.remove("tight"); label.classList.add("vert"); vertical = true; }
+        }
+        if (vertical) {
           const room = label.clientHeight;
           const fitsEl = (child: Element) => (child as HTMLElement).offsetHeight <= room || getComputedStyle(child).display === "none";
           const fits = () => [...label.children].every(fitsEl);
@@ -554,6 +556,14 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
     .bar:not(.pkg) b.tight { font-size: .68rem; }
     .bar:not(.pkg) b.none { display: none; }
     .bar:not(.pkg) b.tight .o { font-size: .64rem; }
+    .bar:not(.pkg) b.vert {
+      inset: .55rem 0; writing-mode: vertical-rl; transform: rotate(180deg);
+      display: flex; flex-direction: column; align-items: flex-end; justify-content: center; white-space: nowrap;
+      font: 600 .78rem/1 var(--sans); letter-spacing: .02em;
+    }
+    .bar:not(.pkg) b.vert .o { font-size: .68rem; }
+    .bar:not(.pkg) b.vert.tight { font-size: .62rem; letter-spacing: 0; }
+    .bar:not(.pkg) b.vert.none { display: none; }
   }
 
   /* Software: thin bars, one per project, packed into one slightly wider column. */

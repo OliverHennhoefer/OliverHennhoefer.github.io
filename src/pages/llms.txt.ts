@@ -16,7 +16,7 @@ export const GET: APIRoute = () => {
     `- Teaching: lecturer 2023–2026 for Unsupervised Learning and Data Science (M.Sc.) and Software Engineering and Environmental Monitoring (B.Sc.); earlier student research assistant teaching statistics with R (2018–2021)`,
     `- Research topics: ${site.knowsAbout.join(", ")}`,
     `- Previously: machine learning software engineer at INIT Group (passenger demand prediction for public transport)`,
-    `- Education: M.Sc. Geomatics and B.Sc. Geoinformation Management, ${site.affiliation}`,
+    `- Education: M.Sc. Geomatics and B.Sc. Spatial Information Management, ${site.affiliation}`,
     `- Contact: ${site.email}`,
     "",
     "## Pages",
