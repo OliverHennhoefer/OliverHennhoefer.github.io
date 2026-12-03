@@ -110,7 +110,6 @@ const profiles = [
   { href: site.socials.github, label: "GitHub", icon: "github" },
   { href: site.socials.x, label: "X", icon: "x" },
 ] as const;
-const nameWords = site.author.split(" ");
 const yearsLived = Math.floor(today - born);
 const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const nowLabel = `${monthNames[now.getUTCMonth()]} ${now.getUTCFullYear()}`;
@@ -169,6 +168,8 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
 
     <div class="rise-fog" aria-hidden="true"></div>
 
+    <time class="rise-clock" hidden></time>
+
     <div class="rise-hz" aria-hidden="true">
       <div class="rise-hz-dots">{lanes.map(() => <i></i>)}</div>
     </div>
@@ -187,11 +188,6 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
         </div>
       </section>
       <div class="rise-year">
-        <h1 id="intro-heading" class="rise-h1" aria-label={site.author}>
-          {nameWords.map((word, w) => (
-            <span class="word" aria-hidden="true">{[...word].map((letter, l) => <span class="ltr" style={`--n:${w * 7 + l}`}>{letter}</span>)}</span>
-          ))}
-        </h1>
         <span class="rise-num" aria-hidden="true">{now.getUTCFullYear()}</span>
         <span class="rise-meta" aria-hidden="true"><b>Now</b><span></span></span>
       </div>
@@ -215,9 +211,8 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
   </div>
 
   <header class="rise-top">
-    <a class="rise-name" href="/" data-jump="birth">{site.author}</a>
+    <h1 id="intro-heading" class="rise-name"><a href="/" data-jump="now">{site.author}</a></h1>
     <div class="rise-actions">
-      <button type="button" class="rise-play" aria-label="Play back through the years" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="p" d="M4 2.5v11l9-5.5z" /><path class="s" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg><span>Play</span></button>
       <button type="button" class="rise-menu-btn" aria-expanded="false" aria-controls="rise-menu"><span class="lines" aria-hidden="true"><i></i><i></i></span><span class="lbl">Menu</span></button>
     </div>
   </header>
@@ -319,7 +314,7 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
     const ended = y >= today - 0.02;
     root.classList.toggle("at-now", scrollY < yh * 0.35);
     const atBirth = y <= T0 + 0.3;
-    if (atBirth !== root.classList.contains("at-birth")) { root.classList.toggle("at-birth", atBirth); if (!playing) play.querySelector("span")!.textContent = atBirth ? "Replay" : "Play"; }
+    if (atBirth !== root.classList.contains("at-birth")) root.classList.toggle("at-birth", atBirth);
     const month = months[Math.min(11, Math.floor((shown % 1) * 12 + 1e-6))];
     const head = ended ? "Now" : y < born + 0.12 ? "born" : month;
     const tail = ended ? `${month.slice(0, 3)} ${year} · age ${age}` : y < born + 0.12 ? `${month} ${year}` : `age ${age}`;
@@ -373,16 +368,8 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
     specks = Array.from({ length: n }, () => ({ x: Math.random() * sw, y: Math.random() * sh, r: 0.6 + Math.random() * 1.5, v: 6 + Math.random() * 16, ph: Math.random() * 6.28, a: 0.12 + Math.random() * 0.3 }));
   };
 
-  let playing = false;
-  const play = root.querySelector<HTMLButtonElement>(".rise-play")!;
-  const setPlaying = (on: boolean) => { playing = on; play.classList.toggle("playing", on); play.querySelector("span")!.textContent = on ? "Pause" : root.classList.contains("at-birth") ? "Replay" : "Play"; play.setAttribute("aria-label", on ? "Pause" : "Play back through the years"); };
-
   const frame = (t: number) => {
     const dt = Math.min(0.05, (t - lastT) / 1000) || 0.016; lastT = t;
-    if (playing) {
-      scrollBy(0, yh * 1.6 * dt);
-      if (scrollY >= (T1 - T0) * yh - 1) setPlaying(false);
-    }
     target = yearAt();
     const prev = cur;
     cur = reduced ? target : cur + (target - cur) * Math.min(1, dt * 9);
@@ -421,7 +408,7 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
     menuBtn.setAttribute("aria-expanded", String(open));
     menuBtn.querySelector(".lbl")!.textContent = open ? "Close" : "Menu";
     root.classList.toggle("menu-open", open);
-    if (open) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add("open")); setPlaying(false); menu.querySelector("a")?.focus({ preventScroll: true }); }
+    if (open) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add("open")); menu.querySelector("a")?.focus({ preventScroll: true }); }
     else { menu.classList.remove("open"); setTimeout(() => { if (!menu.classList.contains("open")) menu.hidden = true; }, reduced ? 0 : 450); }
   };
   menuBtn.addEventListener("click", () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
@@ -433,15 +420,6 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
     if (root.classList.contains("menu-open")) setMenu(false);
     jumpTo(jumps[jump.dataset.jump!] ?? T0);
   });
-
-  /* Play through life; any manual input takes over again. */
-  play.hidden = false;
-  play.addEventListener("click", () => {
-    if (playing) return setPlaying(false);
-    if (root.classList.contains("at-birth")) jumpTo(T1, false);
-    setPlaying(true);
-  });
-  for (const type of ["wheel", "touchstart", "keydown"]) addEventListener(type, () => { if (playing) setPlaying(false); }, { passive: true });
 
   /* Overview: click to jump. */
   mini.addEventListener("click", (event) => {
@@ -476,6 +454,19 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
     if (!el) { if (!(event.target as Element).closest(".rise-tip")) hideTip(); return; }
   });
   addEventListener("scroll", () => { if (tipFor) hideTip(); }, { passive: true });
+
+  /* A quiet clock at the right end of the horizon: the visitor's own date and time while the horizon is today. */
+  const clock = root.querySelector<HTMLTimeElement>(".rise-clock")!;
+  const narrow = matchMedia("(max-width: 760px)").matches;
+  const clockFormat = new Intl.DateTimeFormat(undefined, { weekday: narrow ? undefined : "short", day: "numeric", month: "short", year: narrow ? undefined : "numeric", hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
+  const tick = () => {
+    const d = new Date();
+    clock.textContent = clockFormat.format(d);
+    clock.dateTime = d.toISOString();
+    setTimeout(tick, 60000 - (d.getTime() % 60000) + 50);
+  };
+  tick();
+  clock.hidden = false;
 
   /* Start */
   let lastW = 0, lastH = 0;
@@ -583,9 +574,9 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
   @keyframes rise-flutter { from { transform: rotate(-9deg); } to { transform: rotate(9deg) translateY(-2px); } }
 
   /* Opening screen (at now): name on the horizon, intro above it. It hands over to the year numeral once you scroll back. */
-  .rise-intro { position: absolute; top: 0; left: 0; display: flex; gap: 1.1rem; align-items: flex-start; max-width: 52%; pointer-events: auto; transition: opacity .5s, transform .5s; }
+  .rise-intro { position: absolute; bottom: 1.8rem; left: 0; display: flex; gap: 1.1rem; align-items: flex-start; max-width: 52%; pointer-events: auto; transition: opacity .5s, transform .5s; }
   .rise-kicker { margin: .1rem 0 .3rem; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  .rise-lede { font: 400 clamp(1.05rem, 1.6vw, 1.3rem)/1.3 var(--serif); margin: 0 0 .2rem; }
+  .rise-lede { font: 400 clamp(1.2rem, 2.3vw, 2rem)/1.2 var(--serif); letter-spacing: -.01em; margin: 0 0 .35rem; }
   .rise-role { color: var(--muted); font-size: .88rem; margin: 0 0 .7rem; }
   .rise-profiles { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: 0; }
   .rise-profiles li { margin: 0; }
@@ -593,15 +584,11 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
   .rise-profiles a:hover { background: var(--ink); color: var(--paper); transform: translateY(-3px) rotate(-6deg); }
   .rise-portrait { width: 6rem; height: 6rem; object-fit: cover; border-radius: 50%; filter: grayscale(1); flex: none; }
   .rise-year { position: relative; }
-  .rise-h1 { position: absolute; left: 0; bottom: 0; margin: 0 0 -.07em; white-space: nowrap; font: 300 clamp(2.5rem, min(6.4vw, 10.5vh), 5.6rem)/.9 var(--serif); letter-spacing: -.045em; transition: opacity .5s, transform .5s; }
-  .rise-h1 .word { display: inline-block; white-space: nowrap; margin-right: .22em; }
-  .rise-h1 .ltr { display: inline-block; }
   .rise-num, .rise-meta { transition: opacity .5s, transform .5s; }
-  .rise:not(.at-now) .rise-intro, .rise:not(.at-now) .rise-h1, .rise:not(.at-now) .rise-cue { opacity: 0; transform: translateY(-14px); pointer-events: none; }
+  .rise:not(.at-now) .rise-intro, .rise:not(.at-now) .rise-cue { opacity: 0; transform: translateY(-14px); pointer-events: none; }
   .rise.at-now .rise-num, .rise.at-now .rise-meta { opacity: 0; transform: translateY(14px); }
   .rise-cue { display: flex; align-items: center; gap: .55rem; color: var(--muted); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; margin: 0; white-space: nowrap; margin-top: .9rem; }
   .rise-cue i { width: 1px; height: 1.3rem; background: linear-gradient(var(--ink), transparent); transform-origin: top; }
-  .rise[data-motion="on"] .rise-h1 .ltr { animation: rise-letter .9s cubic-bezier(.2, 1.3, .4, 1) calc(var(--n) * 38ms + .15s) both; }
   .rise[data-motion="on"] .rise-kicker, .rise[data-motion="on"] .rise-lede, .rise[data-motion="on"] .rise-role { animation: rise-up .9s ease-out .7s both; }
   .rise[data-motion="on"] .rise-lede { animation-delay: .8s; }
   .rise[data-motion="on"] .rise-role { animation-delay: .9s; }
@@ -635,6 +622,10 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
   .rise-hz-dots { position: absolute; left: var(--gl); right: var(--gr); top: -1px; display: grid; grid-template-columns: repeat(10, 1fr); }
   .rise-hz-dots i { justify-self: center; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--lane, var(--ink)); scale: 0; transition: scale .45s cubic-bezier(.3, 1.8, .5, 1); }
   .rise-hz-dots i:is(.lane-mix, .lane-musmix) { background: var(--stripes); }
+  .rise-clock { position: absolute; z-index: 4; right: var(--gr); top: var(--hzn); transform: translateY(calc(-100% - .45rem)); font: 400 .7rem/1 var(--mono); letter-spacing: .02em; color: var(--muted); opacity: .6; white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; transition: opacity .5s; }
+  .rise:not(.at-now) .rise-clock { opacity: 0; }
+  .rise[data-motion="on"] .rise-clock { animation: rise-fade 1.2s ease-out 1.4s backwards; }
+  @keyframes rise-fade { from { opacity: 0; } }
   .rise-hz-dots i.on { scale: 1; box-shadow: 0 0 0 3px var(--paper), 0 0 14px 2px var(--lane); }
   .rise[data-motion="on"] .rise-hz-dots i.on { animation: rise-breathe 2.4s ease-in-out infinite; }
   @keyframes rise-breathe { 50% { box-shadow: 0 0 0 3px var(--paper), 0 0 22px 6px var(--lane); } }
@@ -670,15 +661,13 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
   /* Top bar: name and the hidden menu */
   .rise-top { position: fixed; z-index: 12; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 1.05rem var(--gr) 0 var(--gl); pointer-events: none; }
   .rise-top > * { pointer-events: auto; }
-  .rise-name { font-weight: 600; font-size: .95rem; letter-spacing: -.01em; text-decoration: none; opacity: 0; transition: opacity .5s; }
-  .rise:not(.at-now) .rise-name, .rise.menu-open .rise-name { opacity: 1; }
+  .rise-name { margin: 0; font: 600 .98rem/1 var(--sans); letter-spacing: -.01em; }
+  .rise-name a { color: var(--ink); text-decoration: none; }
+  .rise[data-motion="on"] .rise-name { animation: rise-up .8s ease-out .15s both; }
   .rise-actions { display: flex; gap: .5rem; }
   .rise-actions { gap: 1.4rem; }
   .rise-actions button { display: inline-flex; align-items: center; gap: .5rem; height: 2.4rem; padding: 0; border: 0; background: none; color: var(--ink); font: 500 .88rem/1 var(--sans); cursor: pointer; }
   .rise-actions button:hover span { text-decoration: underline; text-underline-offset: .25em; }
-  .rise-play svg { width: .8rem; height: .8rem; fill: currentColor; }
-  .rise-play .s, .rise-play.playing .p { display: none; }
-  .rise-play.playing .s { display: inline; }
   .rise-menu-btn .lines { display: grid; gap: 4px; width: 16px; }
   .rise-menu-btn .lines i { height: 1.5px; background: currentColor; border-radius: 1px; transition: transform .35s cubic-bezier(.5, 0, .2, 1); }
   .rise-menu-btn[aria-expanded="true"] .lines i:first-child { transform: translateY(2.75px) rotate(45deg); }
@@ -718,7 +707,6 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
     .rise-lede { font-size: 1.02rem; }
     .rise-role { font-size: .78rem; margin-bottom: .55rem; }
     .rise-profiles a { width: 1.95rem; height: 1.95rem; }
-    .rise-h1 { font-size: clamp(2.2rem, 11vw, 3.4rem); }
     .rise-cue { display: none; }
     .rise-outro { padding-top: 1.6rem; }
     .rise-ro { flex-direction: column; align-items: stretch; justify-content: flex-end; gap: .6rem; }
@@ -729,6 +717,7 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
     .rise-head .full { display: none; }
     .rise-head .short, .rise-head:not(:has(.short)) .full { display: inline; }
     .rise-mini { display: none; }
+    .rise-clock { font-size: .62rem; }
     .rise-top { padding-top: .8rem; }
     .rise-actions { gap: 1.1rem; }
     .rise-actions button { height: 2.2rem; font-size: .84rem; }
