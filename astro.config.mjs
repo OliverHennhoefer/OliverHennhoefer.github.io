@@ -9,7 +9,7 @@ export default defineConfig({
   site: "https://oliverhennhoefer.github.io",
   integrations: [mdx(), sitemap({
     // noindex pages (404, Impressum) and empty index routes stay out of the sitemap.
-    filter: (page) => !["/404", "/impressum"].some((path) => new URL(page).pathname.startsWith(path)) && new URL(page).pathname !== "/reports/",
+    filter: (page) => !["/404", "/impressum", "/classic"].some((path) => new URL(page).pathname.startsWith(path)) && new URL(page).pathname !== "/reports/",
     serialize: (item) => ({ ...item, lastmod: new Date().toISOString() }),
   })],
   markdown: {
