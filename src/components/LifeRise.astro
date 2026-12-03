@@ -53,7 +53,7 @@ const orgShort: Record<string, string> = {
 for (const role of timelineRoles) {
   marks.push({
     lane: careerLanes[role.lane], kind: "bar", s: role.start, e: role.end ?? T1,
-    t: role.title, short: roleShort(role.title), org: orgShort[role.orgName], sub: role.orgName, p: role.end ? role.period : `${role.period === "ongoing" ? "since " + Math.floor(role.start) : role.period}`,
+    t: role.title, short: roleShort(role.title).replace("Geoinformation", "Geo\u00ADinformation"), org: orgShort[role.orgName], sub: role.orgName, p: role.end ? role.period : `${role.period === "ongoing" ? "since " + Math.floor(role.start) : role.period}`,
     cls: role.laneClass, href: role.id ? `/career/#${role.id}` : `/life/#${lifeId("School", role.title, role.start)}`,
   });
 }
@@ -275,14 +275,23 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
       const label = el.querySelector<HTMLElement>("b");
       if (label) {
         label.classList.remove("no-org", "tight", "none");
-        const room = label.clientHeight;
-        const fitsEl = (child: Element) => (child as HTMLElement).offsetHeight <= room || getComputedStyle(child).display === "none";
-        const fits = () => [...label.children].every(fitsEl);
         const org = label.querySelector(".o");
-        if (org && !fitsEl(org)) { label.classList.add("tight"); if (!fitsEl(org)) { label.classList.remove("tight"); label.classList.add("no-org"); } }
-        if (!fits()) label.classList.add("tight");
-        if (!fits()) label.classList.add("none");
-        labelLen.set(Number(el.dataset.i), Math.max(0, ...[...label.children].map((child) => (child as HTMLElement).offsetHeight)));
+        if (getComputedStyle(label).writingMode === "horizontal-tb") {
+          // Wide bars (desktop): the name reads normally, wrapped at the top of the bar.
+          const room = h - 16, fits = () => label.offsetHeight <= room && label.scrollWidth <= label.clientWidth + 1;
+          if (!fits()) label.classList.add("tight");
+          if (org && !fits()) label.classList.add("no-org");
+          if (!fits()) label.classList.add("none");
+          labelLen.set(Number(el.dataset.i), label.offsetHeight);
+        } else {
+          const room = label.clientHeight;
+          const fitsEl = (child: Element) => (child as HTMLElement).offsetHeight <= room || getComputedStyle(child).display === "none";
+          const fits = () => [...label.children].every(fitsEl);
+          if (org && !fitsEl(org)) { label.classList.add("tight"); if (!fitsEl(org)) { label.classList.remove("tight"); label.classList.add("no-org"); } }
+          if (!fits()) label.classList.add("tight");
+          if (!fits()) label.classList.add("none");
+          labelLen.set(Number(el.dataset.i), Math.max(0, ...[...label.children].map((child) => (child as HTMLElement).offsetHeight)));
+        }
       }
     }
     labelTop.length = 0;
@@ -327,7 +336,7 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
         // Never slide past the point where the whole name would no longer fit inside the bar.
         const room = (e0 - s0) * yh - 3 - 18 - (labelLen.get(i) ?? 0);
         const top = growing ? Math.round(Math.max(0, Math.min((e0 - y) * yh, room))) : -1;
-        if (labelTop[i] !== top) { label.style.top = top < 0 ? "" : `${top + 9}px`; labelTop[i] = top; }
+        if (labelTop[i] !== top) { label.style.top = top < 0 ? "" : `${top + 14}px`; labelTop[i] = top; }
       }
       const passing = (kind === "d" || kind === "f") && Math.abs(y - s0) < 0.18;
       if ((growing || passing) && !glow[lane]) glow[lane] = kind === "p" ? "lane-sw" : cls;
@@ -531,6 +540,21 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
   .bar b.no-org .o, .bar b.none { display: none; }
   .bar b.tight { font-size: .62rem; letter-spacing: 0; }
   .bar:is(.lane-mix, .lane-musmix) b { text-shadow: 0 0 3px rgb(0 0 0 / .45); color: #fff; }
+  /* Desktop: wider bars with the name written normally across the top, wrapping when needed. */
+  @media (min-width: 761px) {
+    .rise { --bw: min(80%, 7.6rem); }
+    .bar:not(.pkg) { border-radius: 1.1rem; }
+    .bar:not(.pkg) b {
+      inset: .7rem .6rem auto; writing-mode: horizontal-tb; transform: none;
+      display: grid; align-content: start; justify-items: start; gap: .2rem;
+      white-space: normal; overflow-wrap: break-word; hyphens: auto; text-align: left;
+      font: 600 .82rem/1.15 var(--sans); letter-spacing: 0;
+    }
+    .bar:not(.pkg) b .o { font-size: .72rem; }
+    .bar:not(.pkg) b.tight { font-size: .68rem; }
+    .bar:not(.pkg) b.none { display: none; }
+    .bar:not(.pkg) b.tight .o { font-size: .64rem; }
+  }
 
   /* Software: thin bars, one per project, packed into one slightly wider column. */
   .pkg { --gw: min(84%, 6.6rem); --gap: 3px; --bw: calc((var(--gw) - (var(--nk) - 1) * var(--gap)) / var(--nk)); left: calc(50% - var(--gw) / 2 + var(--k) * (var(--bw) + var(--gap)) + var(--bw) / 2); }
