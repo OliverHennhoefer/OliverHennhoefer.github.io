@@ -18,7 +18,7 @@ const rel = (t: number) => (t - T0).toFixed(4);
 // Deterministic jitter so the build output is stable.
 const jitter = (i: number, salt = 1) => ((Math.sin(i * 12.9898 * salt + 78.233) * 43758.5453) % 1 + 1) % 1;
 
-type Lane = { name: string; short?: string; key: string; href?: string };
+type Lane = { name: string; short?: string; key: string; href?: string; wide?: boolean };
 const lanes: Lane[] = [
   { name: "Education", key: "edu", href: "/career/" },
   { name: "Industry", key: "ind", href: "/career/" },
@@ -28,16 +28,14 @@ const lanes: Lane[] = [
   { name: "Perspectives", key: "trv", href: "/life/#perspectives" },
   { name: "Music", key: "mus", href: "/life/#music" },
   { name: "Sport", key: "spo", href: "/life/#sport" },
-  { name: "Software", key: "sw", href: "/software/" },
-  { name: "Meat-proxy for", short: "Meat-proxy", key: "ai", href: "/life/#meat-proxy" },
+  { name: "Software", key: "sw", href: "/software/", wide: true },
 ];
 const laneOf = (key: string) => lanes.findIndex((lane) => lane.key === key);
 
 type Mark = {
   lane: number; kind: "bar" | "dot" | "flag" | "pkg"; s: number; e: number;
   t: string; short: string; sub: string; p: string; cls: string; org?: string; first?: boolean;
-  href?: string; k?: number; co?: boolean; flag?: string; fill?: boolean; dev?: boolean;
-  ticks?: number[];
+  href?: string; k?: number; co?: boolean; flag?: string; 
 };
 const marks: Mark[] = [];
 
@@ -58,8 +56,8 @@ for (const role of timelineRoles) {
     cls: role.laneClass, href: role.id ? `/career/#${role.id}` : `/life/#${lifeId("School", role.title, role.start)}`,
   });
 }
-for (const hobby of timelineHobbies) {
-  const lane = hobby.row === "Music" ? laneOf("mus") : hobby.row === "Sport" ? laneOf("spo") : laneOf("ai");
+for (const hobby of timelineHobbies.filter((entry) => !entry.last)) {
+  const lane = hobby.row === "Music" ? laneOf("mus") : laneOf("spo");
   for (const entry of hobby.entries) {
     marks.push({ lane, kind: "bar", s: entry.start, e: entry.end ?? T1, t: entry.title, short: entry.title, sub: hobby.row, p: entry.period, cls: `lane-${entry.lane ?? hobby.lane}`, href: `/life/#${lifeId(hobby.row, entry.title, entry.start)}` });
   }
@@ -73,20 +71,17 @@ for (const publication of timelinePublications) {
 for (const trip of timelineTrips) {
   marks.push({ lane: laneOf("trv"), kind: "flag", s: trip.at, e: trip.at, t: trip.country, short: trip.country, sub: "Perspectives", p: trip.label, cls: "lane-trv", flag: trip.flag, href: `/life/#${tripId(trip)}` });
 }
-const sw = laneOf("sw");
-timelinePlatforms.forEach((platform) => {
-  marks.push({ lane: sw, kind: "pkg", k: 0, s: platform.start, e: T1, t: platform.name, short: platform.name, sub: platform.role, p: `in development since ${platform.since}`, cls: "lane-sw", href: `/software/#${platform.name}`, dev: true, first: true });
-});
-timelinePackages.forEach((pkg, index) => {
-  for (const major of pkg.majors) {
-    const end = major.end ?? T1;
-    marks.push({
-      lane: sw, kind: "pkg", k: index + 1, s: major.start, e: end, t: pkg.name, short: pkg.name, sub: pkg.role,
-      p: `${major.major === 0 ? "0.x" : `v${major.major}`} · ${major.count} release${major.count === 1 ? "" : "s"} · since ${major.date.slice(0, 7)}`,
-      cls: "lane-sw", href: `/software/#${pkg.name}`, fill: major.major >= 1, first: major === pkg.majors[0],
-      ticks: pkg.releases.filter((release) => release.at >= major.start && release.at < end).map((release) => release.at - major.start),
-    });
-  }
+// Software: one plain bar per project, side by side, from its first release (or first commit) to now.
+const monthShort = (t: number) => `${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Math.floor((t % 1) * 12)]} ${Math.floor(t)}`;
+const software = [
+  ...timelinePlatforms.map((platform) => ({ name: platform.name, role: platform.role, start: platform.start })),
+  ...timelinePackages.map((pkg) => ({ name: pkg.name, role: pkg.role, start: Math.min(...pkg.releases.map((release) => release.at)) })),
+];
+software.forEach((project, k) => {
+  marks.push({
+    lane: laneOf("sw"), kind: "pkg", k, s: project.start, e: T1, t: project.name, short: project.name, sub: project.role,
+    p: `since ${monthShort(project.start)}`, cls: "lane-sw", href: `/software/#${project.name}`,
+  });
 });
 marks.forEach((mark) => { if (mark.kind === "bar" || mark.kind === "pkg") mark.e = Math.min(mark.e, T1); });
 
@@ -98,7 +93,7 @@ const growDelay = (mark: Mark, i: number) => `${(0.35 + mark.lane * 0.07 + jitte
 
 // What the client needs to fill the readout: lane, kind, start, end, short title and colour.
 const clientData = {
-  T0, T1, today, born, span: SPAN,
+  T0, T1, today, born, span: SPAN, lanes: lanes.length,
   marks: marks.map((mark) => [mark.lane, mark.kind[0], +mark.s.toFixed(4), +mark.e.toFixed(4), mark.short, mark.cls, mark.flag ?? "", mark.k ?? 0]),
 };
 const lifeInOrder = [...marks].sort((a, b) => b.s - a.s);
@@ -113,7 +108,7 @@ const profiles = [
 const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth.year}` : String(Math.floor(born));
 ---
-<div class="rise at-now" style={`--span:${SPAN.toFixed(4)}`} data-motion="on">
+<div class="rise at-now" style={`--span:${SPAN.toFixed(4)};--cols:${lanes.map((lane) => (lane.wide ? "2fr" : "1fr")).join(" ")}`} data-motion="on">
   <div class="rise-stage">
     <canvas class="rise-pollen" aria-hidden="true"></canvas>
 
@@ -124,7 +119,7 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
         ))}
       </div>
 
-      <div class="rise-lanes" aria-hidden="true">
+      <div class="rise-lanes" aria-hidden="true" style={`--nk:${software.length}`}>
         {lanes.map((_, laneIndex) => (
           <div class="rise-lane">
             {marks.map((mark, i) => {
@@ -137,9 +132,8 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
                 </Tag>
               );
               if (mark.kind === "pkg") return (
-                <Tag {...common} class:list={["m bar pkg", mark.cls, { fill: mark.fill, dev: mark.dev }]} style={`--s:${rel(mark.s)};--d:${(mark.e - mark.s).toFixed(4)};--k:${mark.k};--sdl:${swayDelay(mark, i)};--gd:${growDelay(mark, i)}`}>
-                  {mark.ticks?.map((offset) => <i style={`--o:${offset.toFixed(4)}`}></i>)}
-                  {mark.first && <em>{mark.t}</em>}
+                <Tag {...common} class={`m bar pkg ${mark.cls}`} style={`--s:${rel(mark.s)};--d:${(mark.e - mark.s).toFixed(4)};--k:${mark.k};--sdl:${swayDelay(mark, i)};--gd:${growDelay(mark, i)}`}>
+                  <b><span class="t">{mark.short}</span></b>
                 </Tag>
               );
               if (mark.kind === "dot") return <Tag {...common} class:list={["m dot", { co: mark.co }]} style={`--s:${rel(mark.s)};--sdl:${(-jitter(i) * 3).toFixed(2)}s;--gd:${growDelay(mark, i)}`}><em>{mark.short.split(",")[0]}</em></Tag>;
@@ -244,12 +238,12 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
   const root = document.querySelector<HTMLElement>(".rise")!;
   const stage = root.querySelector<HTMLElement>(".rise-stage")!;
   const track = root.querySelector<HTMLElement>(".rise-track")!;
-  const data = JSON.parse(document.getElementById("rise-data")!.textContent!) as { T0: number; T1: number; today: number; born: number; span: number; marks: Row[] };
+  const data = JSON.parse(document.getElementById("rise-data")!.textContent!) as { T0: number; T1: number; today: number; born: number; span: number; lanes: number; marks: Row[] };
   const { T0, T1, today, born } = data;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced) root.dataset.motion = "off";
   const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  const LANES = 10;
+  const LANES = data.lanes;
 
   const markEls = new Map<number, HTMLElement>();
   for (const el of track.querySelectorAll<HTMLElement>("[data-i]")) markEls.set(Number(el.dataset.i), el);
@@ -503,7 +497,7 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
   .rise-yl.major span { color: var(--muted); }
 
   /* Lanes and marks: bottom = start, height = duration. Time grows upward. */
-  .rise-lanes { position: absolute; inset: 0 var(--gr) 0 var(--gl); display: grid; grid-template-columns: repeat(10, 1fr); }
+  .rise-lanes { position: absolute; inset: 0 var(--gr) 0 var(--gl); display: grid; grid-template-columns: var(--cols); }
   .rise-lane { position: relative; }
   .m { position: absolute; bottom: calc(var(--pre) + var(--s) * var(--yh)); text-decoration: none; color: inherit; }
   .bar {
@@ -526,13 +520,9 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
   .bar b.tight { font-size: .62rem; letter-spacing: 0; }
   .bar:is(.lane-mix, .lane-musmix) b { text-shadow: 0 0 3px rgb(0 0 0 / .45); color: #fff; }
 
-  /* Software: one thin reed per project, 0.x hollow, major versions filled, in development dashed. */
-  .pkg { --bw: max(4px, 13%); left: calc((var(--k) + .5) * 20%); border: 1.5px solid var(--lane); background: color-mix(in srgb, var(--lane) 14%, var(--paper)); }
-  .pkg.fill { background: var(--lane); }
-  .pkg.dev { border-style: dashed; background: transparent; }
-  .pkg i { position: absolute; left: -1px; right: -1px; bottom: calc(var(--o) * var(--yh)); height: 1.5px; background: var(--paper); opacity: .9; }
-  .pkg:not(.fill) i { background: var(--lane); }
-  .pkg em { position: absolute; left: 100%; bottom: 3px; margin-left: 4px; writing-mode: vertical-rl; transform: rotate(180deg); font: 500 .6rem/1 var(--mono); font-style: normal; color: var(--muted); white-space: nowrap; }
+  /* Software: a double-width lane with one plain bar per project, side by side. */
+  .pkg { --bw: calc(80% / var(--nk)); left: calc((var(--k) + .5) * 100% / var(--nk)); }
+  .pkg b { font-size: .64rem; letter-spacing: 0; }
   .dot em { position: absolute; left: 100%; top: 50%; margin: -.4rem 0 0 .5rem; font: 500 .7rem/1 var(--sans); font-style: normal; color: var(--muted); white-space: nowrap; }
 
   .dot { left: 50%; width: 15px; height: 15px; margin: 0 0 -7.5px -7.5px; border-radius: 50%; background: var(--ink); border: 2px solid var(--ink); }
@@ -595,7 +585,7 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
   .rise-hz { position: absolute; left: 0; right: 0; top: var(--hzn); z-index: 3; border-top: 1px solid var(--ink); pointer-events: none; transform-origin: left; }
   .rise[data-motion="on"] .rise-hz { animation: rise-draw 1.2s cubic-bezier(.7, 0, .2, 1) .1s both; }
   @keyframes rise-draw { from { transform: scaleX(0); } }
-  .rise-hz-dots { position: absolute; left: var(--gl); right: var(--gr); top: -1px; display: grid; grid-template-columns: repeat(10, 1fr); }
+  .rise-hz-dots { position: absolute; left: var(--gl); right: var(--gr); top: -1px; display: grid; grid-template-columns: var(--cols); }
   .rise-hz-dots i { justify-self: center; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--lane, var(--ink)); scale: 0; transition: scale .45s cubic-bezier(.3, 1.8, .5, 1); }
   .rise-hz-dots i:is(.lane-mix, .lane-musmix) { background: var(--stripes); }
   .rise-clock { position: absolute; z-index: 4; right: var(--gr); top: var(--hzn); transform: translateY(calc(-100% - .9rem)); font: 400 .7rem/1 var(--mono); letter-spacing: .02em; color: var(--muted); opacity: .6; white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; transition: opacity .5s; }
@@ -615,7 +605,7 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
   .rise-meta b { font: 400 1.35rem/1.1 var(--serif); color: var(--ink); }
 
   /* Lane names at the roots */
-  .rise-heads { position: absolute; z-index: 4; left: var(--gl); right: var(--gr); bottom: 0; display: grid; grid-template-columns: repeat(10, 1fr); padding: 2.4rem 0 .85rem; background: linear-gradient(to top, var(--paper) 45%, transparent); }
+  .rise-heads { position: absolute; z-index: 4; left: var(--gl); right: var(--gr); bottom: 0; display: grid; grid-template-columns: var(--cols); padding: 2.4rem 0 .85rem; background: linear-gradient(to top, var(--paper) 45%, transparent); }
   .rise[data-motion="on"] .rise-heads { animation: rise-up .9s ease-out 1.2s both; }
   .rise-head { display: flex; align-items: center; justify-content: center; gap: .4rem; font-size: .78rem; letter-spacing: .01em; color: color-mix(in srgb, var(--muted) 85%, var(--paper)); text-decoration: none; white-space: nowrap; min-width: 0; }
   a.rise-head:hover { color: var(--ink); }
@@ -669,7 +659,7 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
     .rise-yl em::before { content: ""; }
     .rise-yl:not(.major) em { display: none; }
     .bar b { font-size: .64rem; inset: .45rem 0; }
-    .bar b .o, .pkg em, .dot em { display: none; }
+    .bar b .o, .dot em { display: none; }
     .dot { width: 11px; height: 11px; margin: 0 0 -5.5px -5.5px; }
     .flag { width: 20px; height: 20px; margin: 0 0 -10px -10px; left: calc(50% + var(--j) * 22%); }
     .rise-intro { max-width: none; right: 0; gap: .8rem; }
