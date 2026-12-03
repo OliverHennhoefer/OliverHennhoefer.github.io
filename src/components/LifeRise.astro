@@ -1,7 +1,7 @@
 ---
 import Icon from "./Icon.astro";
 import { navigation, site } from "../site";
-import { birth, lifeId, tripId, timelineHobbies, timelinePackages, timelinePlatforms, timelinePublications, timelineRoles, timelineTrips } from "../data/timeline";
+import { birth, lifeId, tripId, timelineHobbies, timelineProjects, timelinePackages, timelinePlatforms, timelinePublications, timelineRoles, timelineTrips } from "../data/timeline";
 
 // The immersive home page: a life drawn as vertical bars that grow upward. The page scroll
 // drives a "now" horizon through the years from birth to today. Below the horizon is the
@@ -23,6 +23,7 @@ const lanes: Lane[] = [
   { name: "Education", key: "edu", href: "/career/" },
   { name: "Industry", key: "ind", href: "/career/" },
   { name: "Research", key: "res", href: "/career/" },
+  { name: "Projects", key: "prj", href: "/career/" },
   { name: "Teaching", key: "tea", href: "/career/" },
   { name: "Papers", key: "pap", href: "/publications/" },
   { name: "Perspectives", key: "trv", href: "/life/#perspectives" },
@@ -39,7 +40,7 @@ type Mark = {
 };
 const marks: Mark[] = [];
 
-const careerLanes = { Education: 0, Industry: 1, Research: 2, Teaching: 3 } as const;
+const careerLanes = { Education: laneOf("edu"), Industry: laneOf("ind"), Research: laneOf("res"), Teaching: laneOf("tea") } as const;
 // Bars carry their own labels: a short title (the part after the comma when the first part repeats) and the employer.
 const roleShort = (title: string) => {
   const [head, tail] = title.split(", ");
@@ -54,6 +55,12 @@ for (const role of timelineRoles) {
     lane: careerLanes[role.lane], kind: "bar", s: role.start, e: role.end ?? T1,
     t: role.title, short: roleShort(role.title), org: orgShort[role.orgName], sub: role.orgName, p: role.end ? role.period : `${role.period === "ongoing" ? "since " + Math.floor(role.start) : role.period}`,
     cls: role.laneClass, href: role.id ? `/career/#${role.id}` : `/life/#${lifeId("School", role.title, role.start)}`,
+  });
+}
+for (const project of timelineProjects) {
+  marks.push({
+    lane: laneOf("prj"), kind: "bar", s: project.start, e: project.end && project.end < today ? project.end : T1, t: project.title, short: project.title, org: project.topic,
+    sub: project.topic, p: project.period, cls: "lane-prj", href: project.href,
   });
 }
 for (const hobby of timelineHobbies.filter((entry) => !entry.last)) {
@@ -263,13 +270,18 @@ const bornLabel = site.birth ? `${monthNames[site.birth.month - 1]} ${site.birth
       if (!el.classList.contains("bar")) continue;
       const h = el.offsetHeight || 1;
       el.style.setProperty("--w", Math.min(1.8, 110 / h).toFixed(3));
-      // A label that does not fit drops the employer first, then disappears rather than being cut.
+      // A label that does not fit shrinks first; a subtitle that still does not fit is dropped, and a
+      // title that still does not fit disappears rather than being cut.
       const label = el.querySelector<HTMLElement>("b");
       if (label) {
         label.classList.remove("no-org", "tight", "none");
-        const room = label.clientHeight, fits = () => [...label.children].every((child) => (child as HTMLElement).offsetHeight <= room || getComputedStyle(child).display === "none");
-        // The top of a bar is its most recent end, the first part you meet while scrolling back.
-        for (const step of ["no-org", "tight", "none"]) if (!fits()) label.classList.add(step);
+        const room = label.clientHeight;
+        const fitsEl = (child: Element) => (child as HTMLElement).offsetHeight <= room || getComputedStyle(child).display === "none";
+        const fits = () => [...label.children].every(fitsEl);
+        const org = label.querySelector(".o");
+        if (org && !fitsEl(org)) { label.classList.add("tight"); if (!fitsEl(org)) { label.classList.remove("tight"); label.classList.add("no-org"); } }
+        if (!fits()) label.classList.add("tight");
+        if (!fits()) label.classList.add("none");
         labelLen.set(Number(el.dataset.i), Math.max(0, ...[...label.children].map((child) => (child as HTMLElement).offsetHeight)));
       }
     }
