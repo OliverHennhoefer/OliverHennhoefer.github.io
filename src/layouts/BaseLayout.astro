@@ -51,7 +51,6 @@ const profiles = [
   { href: site.socials.x, label: "X", icon: "x" },
   { href: `mailto:${site.email}`, label: "Email", icon: "email" },
 ] as const;
-const year = new Date().getFullYear();
 ---
 <!doctype html>
 <html lang="en">
@@ -106,10 +105,7 @@ const year = new Date().getFullYear();
         </nav>
       </header>
       <main id="main" tabindex="-1"><slot /></main>
-      <footer class="site-footer grid">
-        <span class="c1">© {year} {site.author}</span>
-        <span class="c2"><a href={site.impressumPath}>Impressum</a></span>
-      </footer>
+      <footer class="site-footer"><a href={site.impressumPath}>Impressum</a></footer>
     </div>
     <div class="alps" role="img" aria-label="Engraving of an Alpine valley: a glaciated peak, a stone hut and a hiker on a winding trail"></div>
   </body>
