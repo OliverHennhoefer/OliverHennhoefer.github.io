@@ -18,7 +18,7 @@ export default defineConfig({
     "/software/": "/#software",
     "/publications/": "/#research",
     "/skills/": "/#skills",
-    "/life/": "/#life",
+    "/life/": "/",
     "/classic/": "/",
   },
   markdown: {
