@@ -3,10 +3,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout title="Page not found" description="The requested page could not be found." noindex>
-  <section>
-    <p class="eyebrow">404</p>
-    <h1>Page not found</h1>
-    <p class="lede">The requested page is not here.</p>
-    <p><a href="/">Return home</a> or <a href="/cv/">see the CV</a>.</p>
-  </section>
+  <div class="doc">
+    <section class="index-row index-intro">
+      <span class="index-label">404</span>
+      <div>
+        <h1>Page not found</h1>
+        <p class="lede">The requested page is not here. <a class="u" href="/">Return home</a> or <a class="u" href="/cv/">see the CV</a>.</p>
+      </div>
+    </section>
+  </div>
 </BaseLayout>

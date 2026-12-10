@@ -59,12 +59,3 @@ export const site = {
   /** Profiles only used for identity links (JSON-LD sameAs, rel="me"), not shown in the page. Add ORCID here once registered. */
   identities: [] as string[],
 };
-
-/** Main navigation, shared by the page header and the home page's hidden menu. */
-export const navigation = [
-  { href: "/career/", label: "Career" },
-  { href: "/software/", label: "Software" },
-  { href: "/publications/", label: "Publications" },
-  { href: "/skills/", label: "Skills" },
-  { href: "/cv/", label: "PDF" },
-];

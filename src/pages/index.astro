@@ -1,8 +1,186 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import LifeRise from "../components/LifeRise.astro";
+import FoldEntry from "../components/FoldEntry.astro";
+import FoldSection from "../components/FoldSection.astro";
+import { organisations, stations } from "../data/career";
+import { projects } from "../data/projects";
+import { publications } from "../data/publications";
+import releaseData from "../data/releases.json";
+import { reports } from "../data/reports";
+import { skills } from "../data/skills";
+import { timelineHobbies, timelineProjects, timelineRoles, timelineTrips } from "../data/timeline";
 import { site } from "../site";
+
+// Everything on this page comes from src/data, so the index never drifts from the CV and llms.txt.
+const slug = (text: string) => text.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const month = new Intl.DateTimeFormat("en", { month: "short", year: "numeric", timeZone: "UTC" });
+const monthOf = (iso: string) => month.format(new Date(`${iso}T00:00:00Z`));
+
+// 01 Research: thesis, funded projects, then papers and reports, newest first.
+const linkLabel = (url: string) => {
+  const host = new URL(url).hostname;
+  if (host.includes("arxiv")) return "arXiv";
+  if (host.includes("aclanthology")) return "ACL Anthology";
+  if (host.includes("mlr.press")) return "PMLR";
+  return "DOI";
+};
+const research = [...publications.map((publication) => ({ kind: "paper" as const, year: publication.year, publication })),
+  ...reports.filter((report) => !report.draft).map((report) => ({ kind: "report" as const, year: report.pubDate.getUTCFullYear(), report }))]
+  .sort((a, b) => b.year - a.year);
+
+// 02 Software, with the release history from PyPI (npm run releases).
+const releases = releaseData as Record<string, string[][]>;
+const releaseLine = (name: string) => {
+  const list = releases[name];
+  if (!list?.length) return null;
+  const [first] = list[0];
+  const [, latest] = list[list.length - 1];
+  return `${latest}, ${list.length} releases since ${monthOf(first)}`;
+};
+
+// 03 Career: every role on the CV, newest first.
+const orgShort: Record<string, string> = { hka: "HKA", init: "INIT Group", disy: "Disy", ionos: "1&1 IONOS", modus: "Modus Consult" };
+const roles = stations.flatMap((station) => station.roles.map((role) => ({ ...role, org: station.org })))
+  .sort((a, b) => b.start - a.start);
+const school = timelineRoles.filter((role) => !role.id);
+
+// 05 Life: the timeline rows outside the CV.
+const tripYears = [...new Set(timelineTrips.map((trip) => trip.year!))].sort((a, b) => b - a);
+const span = (entries: { start: number; end?: number }[]) => {
+  const from = Math.floor(Math.min(...entries.map((entry) => entry.start)));
+  const open = entries.some((entry) => entry.end === undefined);
+  return open ? `${from} – now` : `${from} – ${String(Math.floor(Math.max(...entries.map((entry) => entry.end!)))).slice(2)}`;
+};
+const hobbyTitle: Record<string, string> = { Music: "Music", Sport: "Sport", "Meat-proxy for": "AI assistants" };
 ---
-<BaseLayout title={site.homeTitle} canonical="/" bare>
-  <LifeRise />
+<BaseLayout title={site.homeTitle} canonical="/" home>
+  <div class="index">
+    <FoldSection id="research" no="01" title="Research" ordered>
+      <FoldEntry id="phd-thesis" label="Thesis" title={site.thesis} value="Working title">
+        <p>Uncertainty quantification for anomaly detection in data streams, with a focus on conformal inference and statistical error control.</p>
+        <p class="mute">PhD, {site.researchGroup}, {site.affiliation}. Since Sep 2023.</p>
+      </FoldEntry>
+      {timelineProjects.map((project) => (
+        <FoldEntry id={`project-${slug(project.title)}`} label="Project" title={project.title} value={project.topic}>
+          <p class="mute">Funded research project, {project.period}.</p>
+          {project.title === "BiFlex-Industrie" && <>
+            <p>Lead developer of off-key, the project’s platform for online anomaly detection, first applied to bidirectional charging infrastructure.</p>
+            <p class="links"><a class="u" href="https://www.biflexindustrie.de/">BiFlex-Industrie <span class="arrow">↗</span></a></p>
+          </>}
+        </FoldEntry>
+      ))}
+      {research.map((item) => item.kind === "paper" ? (
+        <FoldEntry id={`paper-${slug(item.publication.title).slice(0, 48)}`} label={String(item.year)} title={item.publication.title} value={item.publication.venueShort}>
+          <p>{item.publication.authors}</p>
+          <p class="mute">{item.publication.kind}. {item.publication.venue}{item.publication.talk && `. ${item.publication.talk}`}</p>
+          <p class="links"><a class="u" href={item.publication.url}>{linkLabel(item.publication.url)} <span class="arrow">↗</span></a></p>
+        </FoldEntry>
+      ) : (
+        <FoldEntry id={`report-${item.report.id}`} label={String(item.year)} title={item.report.title} value={item.report.kind}>
+          <p>{item.report.description}</p>
+          <p class="mute">{item.report.kind}{item.report.pages && `, ${item.report.pages} page${item.report.pages > 1 ? "s" : ""}`}. {monthOf(item.report.pubDate.toISOString().slice(0, 10))}.</p>
+          <p class="links"><a class="u" href={item.report.pdf}>PDF <span class="arrow">↓</span></a>{item.report.code && <a class="u" href={item.report.code}>Code <span class="arrow">↗</span></a>}</p>
+        </FoldEntry>
+      ))}
+    </FoldSection>
+
+    <FoldSection id="software" no="02" title="Software">
+      {projects.map((project) => {
+        const [kind, area] = project.role.split(" · ");
+        const line = releaseLine(project.name);
+        return (
+          <FoldEntry id={`software-${project.name}`} label={kind === "Lead developer" ? area : kind} title={project.name} value={kind === "Lead developer" ? kind : area}>
+            <p>{project.summary}</p>
+            <ul class="facts">
+              {line ? <li><span>Latest release</span><span>{line}</span></li> : project.name === "off-key" && <li><span>In development</span><span>Since Jan 2025</span></li>}
+            </ul>
+            <p class="links">{project.links.map(({ label, href }) => <a class="u" href={href}>{label === "Documentation" ? "Docs" : label} <span class="arrow">↗</span></a>)}</p>
+          </FoldEntry>
+        );
+      })}
+    </FoldSection>
+
+    <FoldSection id="career" no="03" title="Career" ordered>
+      {roles.map((role) => (
+        <FoldEntry id={`role-${role.org}-${slug(role.title)}`} label={role.end === undefined ? `${Math.floor(role.start)} – now` : role.period} title={role.title} value={orgShort[role.org]}>
+          <p>{organisations[role.org]}</p>
+          <p class="mute">{role.lane}. {role.dates}.</p>
+          {role.points && <ul class="points">{role.points.map((point) => <li>{point}</li>)}</ul>}
+        </FoldEntry>
+      ))}
+      <FoldEntry id="school" label={span(school)} title="School" value="Abitur">
+        <ul class="facts">{school.map((entry) => <li><span>{entry.period}</span><span>{entry.title}</span></li>)}</ul>
+      </FoldEntry>
+    </FoldSection>
+
+    <FoldSection id="skills" no="04" title="Skills">
+      {skills.map((skill) => (
+        <FoldEntry id={`skill-${slug(skill.area)}`} title={skill.area}>
+          {skill.methods.length > 0 && <p>{skill.methods.join(" · ")}</p>}
+          {skill.tools.length > 0 && <p class="mute">{skill.tools.map((tool) => tool.name).join(" · ")}</p>}
+        </FoldEntry>
+      ))}
+    </FoldSection>
+
+    <FoldSection id="life" no="05" title="Life">
+      {timelineHobbies.map((hobby) => (
+        <FoldEntry id={`life-${slug(hobbyTitle[hobby.row] ?? hobby.row)}`} label={span(hobby.entries)} title={hobbyTitle[hobby.row] ?? hobby.row}>
+          <ul class="facts">{[...hobby.entries].reverse().map((entry) => <li><span>{entry.period}</span><span>{entry.title}</span></li>)}</ul>
+        </FoldEntry>
+      ))}
+      <FoldEntry id="life-travel" label={`${tripYears[tripYears.length - 1]} – now`} title="Travel" value={`${new Set(timelineTrips.map((trip) => trip.country.replace(/ \(.*\)$/, ""))).size} countries`}>
+        <ul class="facts">{tripYears.map((year) => <li><span>{year}</span><span>{timelineTrips.filter((trip) => trip.year === year).map((trip) => trip.country).join(", ")}</span></li>)}</ul>
+      </FoldEntry>
+    </FoldSection>
+  </div>
 </BaseLayout>
+
+<script>
+  // Folded index: two levels of disclosure. Each item animates its own height from the measured
+  // start to the measured end, then returns to auto so nested items stay free.
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const timers = new WeakMap<HTMLElement, number>();
+  const settle = (item: HTMLElement) => { item.classList.remove("anim", "closing"); item.style.height = ""; clearTimeout(timers.get(item)); };
+
+  function toggle(item: HTMLElement, button: HTMLElement, open: boolean) {
+    const from = item.getBoundingClientRect().height;
+    settle(item);
+    item.classList.toggle("open", open);
+    button.setAttribute("aria-expanded", String(open));
+    const to = item.getBoundingClientRect().height;
+    if (reduce.matches || Math.abs(to - from) < 1) return;
+    if (!open) item.classList.add("closing");
+    item.style.height = `${from}px`;
+    item.classList.add("anim");
+    item.getBoundingClientRect();
+    item.style.height = `${to}px`;
+    timers.set(item, window.setTimeout(() => settle(item), 600));
+  }
+
+  const open = (item: HTMLElement) => { item.classList.add("open"); item.querySelector("button")?.setAttribute("aria-expanded", "true"); };
+
+  document.querySelectorAll<HTMLButtonElement>(".index button[aria-controls]").forEach((button) => {
+    const item = button.closest<HTMLElement>(".it, .sec")!;
+    button.addEventListener("click", () => toggle(item, button, !item.classList.contains("open")));
+    item.addEventListener("transitionend", (event) => { if (event.target === item && (event as TransitionEvent).propertyName === "height") settle(item); });
+  });
+
+  // Escape folds the level you are in and keeps focus on its row.
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const item = (document.activeElement as HTMLElement | null)?.closest<HTMLElement>(".it.open, .sec.open");
+    if (!item) return;
+    const button = item.querySelector<HTMLButtonElement>("button[aria-controls]")!;
+    toggle(item, button, false);
+    button.focus();
+  });
+
+  // A link such as /#software or /#role-init-… arrives with that section and entry unfolded.
+  const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  if (target?.matches(".sec, .it")) {
+    const section = target.closest<HTMLElement>(".sec");
+    if (section) open(section);
+    if (target.matches(".it")) open(target);
+    target.scrollIntoView();
+  }
+</script>

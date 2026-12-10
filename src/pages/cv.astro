@@ -6,7 +6,8 @@ import { projects } from "../data/projects";
 import { publications } from "../data/publications";
 import { site } from "../site";
 ---
-<BaseLayout title="Oliver Hennhöfer — CV" description="CV of Oliver Hennhöfer (Hennhoefer): PhD candidate in unsupervised learning at HKA Karlsruhe. Research, teaching, software and publications." canonical="/cv/" full>
+<BaseLayout title="Oliver Hennhöfer — CV" description="CV of Oliver Hennhöfer (Hennhoefer): PhD candidate in unsupervised learning at HKA Karlsruhe. Research, teaching, software and publications." canonical="/cv/">
+  <div class="doc">
   <section class="index-row index-intro cv-head" aria-labelledby="cv-heading">
     <span class="index-label">Curriculum vitae</span>
     <div>
@@ -129,4 +130,5 @@ import { site } from "../site";
     <PublicationList publications={publications} />
     </div>
   </section>
+  </div>
 </BaseLayout>
