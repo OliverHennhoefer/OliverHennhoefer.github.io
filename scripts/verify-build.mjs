@@ -7,7 +7,7 @@ const origin = 'https://oliverhennhoefer.github.io';
 // These documentation sites are deployed by their own repositories.
 const siblingSites = new Set(['/nonconform/', '/online-fdr/', '/aberrant/']);
 // Pages kept out of search results: no canonical, not in the sitemap.
-const noindexRoutes = new Set(['/404.html', '/impressum/', '/classic/']);
+const noindexRoutes = new Set(['/404.html', '/impressum/']);
 const walk = async (directory) => (await Promise.all((await readdir(directory, { withFileTypes: true }))
   .map((entry) => entry.isDirectory() ? walk(join(directory, entry.name)) : join(directory, entry.name)))).flat();
 const files = await walk(root);
@@ -104,15 +104,17 @@ assert(!/^Disallow: \/\s*$/m.test(robots), 'robots.txt must not block the site')
 const llms = await readFile(join(root, 'llms.txt'), 'utf8');
 assert.match(llms, /^# Oliver Hennhöfer\n\n> /, 'llms.txt must start with a title and summary');
 assert(llms.includes('Hennhoefer') && llms.includes(`${origin}/cv/`), 'llms.txt must give the ASCII spelling and link the CV');
-for (const page of ['/career/', '/software/', '/publications/', '/skills/']) {
-  assert(sitemapUrls.includes(page), `Sitemap must list ${page}`);
+for (const page of ['/career/', '/software/', '/publications/', '/skills/', '/life/']) {
+  assert(!sitemapUrls.includes(page), `${page} is now a redirect and must not be in the sitemap`);
+  const redirect = await readFile(join(root, page, 'index.html'), 'utf8');
+  assert.match(redirect, /http-equiv="refresh" content="0;url=\/#[a-z]+"/, `${page} must redirect to a home page section`);
 }
-const timeline = home.match(/<div class="rise[ "][\s\S]*?<section class="sr-only"/)?.[0];
-assert(timeline, 'Home page must include the timeline');
-const plotted = [...timeline.matchAll(/data-s="([^"]+)"/g)].map(([, at]) => Number(at));
-assert(plotted.length > 10 && plotted.every((at) => at > 1900 && at < 2200), 'Timeline marks need valid dates');
-const flags = [...timeline.matchAll(/<img[^>]*src="(\/flags\/[^"]+)"/g)].map(([, src]) => src);
-assert(flags.length > 0, 'Timeline needs its trips');
-for (const src of flags) await destination(src);
+for (const section of ['research', 'software', 'career', 'skills', 'life']) {
+  assert(home.includes(`<section class="sec" id="${section}">`), `Home page needs the ${section} section`);
+}
+const entries = [...home.matchAll(/<li class="it" id="([^"]+)"/g)].map(([, id]) => id);
+assert(entries.length > 30, 'Home page index looks incomplete');
+for (const id of ['phd-thesis', 'school', 'life-travel']) assert(entries.includes(id), `Home page needs the ${id} entry`);
+await destination('/img/alps-ink.webp');
 assert(home.length < 400_000, 'Home page must stay light');
-console.log(`Verified ${htmlFiles.length} pages: headings, internal links, anchors, metadata, structured data, sitemap, robots, llms.txt, home timeline, and math CSS isolation.`);
+console.log(`Verified ${htmlFiles.length} pages: headings, internal links, anchors, metadata, structured data, sitemap, redirects, robots, llms.txt, home index, and math CSS isolation.`);

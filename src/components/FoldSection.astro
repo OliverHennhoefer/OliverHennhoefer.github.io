@@ -1,0 +1,12 @@
+---
+// One numbered section of the home page index. The row unfolds its list of entries.
+type Props = { id: string; no: string; title: string; ordered?: boolean };
+const { id, no, title, ordered = false } = Astro.props;
+const List = ordered ? "ol" : "ul";
+---
+<section class="sec" id={id}>
+  <h2><button class="row grid" type="button" aria-expanded="false" aria-controls={`p-${id}`}><span class="no">{no}</span><span class="t">{title}</span><span class="ct"><i class="x" aria-hidden="true"></i></span></button></h2>
+  <div class="panel" id={`p-${id}`}>
+    <List class="list"><slot /></List>
+  </div>
+</section>

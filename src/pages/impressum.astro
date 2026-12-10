@@ -4,9 +4,17 @@ import { site } from "../site";
 const { impressum } = site;
 ---
 <BaseLayout title="Impressum" description="Contact and legal information for Oliver Hennhöfer’s personal website." canonical="/impressum/" noindex>
-  <h1>Impressum</h1>
-  <address>
-    <p>{impressum.legalName}<br />{impressum.addressLine1}<br />{impressum.postalCode} {impressum.city}<br />{impressum.country}</p>
-    <p><a href={`mailto:${impressum.email}`}>{impressum.email}</a></p>
-  </address>
+  <div class="doc">
+    <section class="index-row index-intro" aria-labelledby="impressum-heading">
+      <span class="index-label">Legal</span>
+      <div><h1 id="impressum-heading">Impressum</h1></div>
+    </section>
+    <section class="index-row" aria-label="Address">
+      <span class="index-label">Responsible</span>
+      <address>
+        <p>{impressum.legalName}<br />{impressum.addressLine1}<br />{impressum.postalCode} {impressum.city}<br />{impressum.country}</p>
+        <p><a href={`mailto:${impressum.email}`}>{impressum.email}</a></p>
+      </address>
+    </section>
+  </div>
 </BaseLayout>
