@@ -104,17 +104,17 @@ assert(!/^Disallow: \/\s*$/m.test(robots), 'robots.txt must not block the site')
 const llms = await readFile(join(root, 'llms.txt'), 'utf8');
 assert.match(llms, /^# Oliver Hennhöfer\n\n> /, 'llms.txt must start with a title and summary');
 assert(llms.includes('Hennhoefer') && llms.includes(`${origin}/cv/`), 'llms.txt must give the ASCII spelling and link the CV');
-for (const page of ['/career/', '/software/', '/publications/', '/skills/', '/life/']) {
+for (const page of ['/career/', '/software/', '/publications/', '/skills/']) {
   assert(!sitemapUrls.includes(page), `${page} is now a redirect and must not be in the sitemap`);
   const redirect = await readFile(join(root, page, 'index.html'), 'utf8');
   assert.match(redirect, /http-equiv="refresh" content="0;url=\/#[a-z]+"/, `${page} must redirect to a home page section`);
 }
-for (const section of ['research', 'software', 'career', 'skills', 'life']) {
+for (const section of ['research', 'software', 'career', 'skills']) {
   assert(home.includes(`<section class="sec" id="${section}">`), `Home page needs the ${section} section`);
 }
 const entries = [...home.matchAll(/<li class="it" id="([^"]+)"/g)].map(([, id]) => id);
-assert(entries.length > 30, 'Home page index looks incomplete');
-for (const id of ['phd-thesis', 'school', 'life-travel']) assert(entries.includes(id), `Home page needs the ${id} entry`);
+assert(entries.length > 25, 'Home page index looks incomplete');
+for (const id of ['phd-thesis', 'school']) assert(entries.includes(id), `Home page needs the ${id} entry`);
 await destination('/img/alps-ink.webp');
 assert(home.length < 400_000, 'Home page must stay light');
 console.log(`Verified ${htmlFiles.length} pages: headings, internal links, anchors, metadata, structured data, sitemap, redirects, robots, llms.txt, home index, and math CSS isolation.`);
