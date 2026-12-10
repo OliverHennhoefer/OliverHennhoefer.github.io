@@ -133,8 +133,13 @@ html.js .open > .det, html.js .closing > .det, html:not(.js) .det { display: gri
 .doc a:not(.button):hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
 /* ── Footer and the engraving ─────────────────────────── */
-/* Impressum sits right under the last rule of the content, not in a footer band of its own. */
+/* Impressum runs vertically up the right margin on wide screens, reading bottom to top, its foot
+   level with the last rule of the content. Where the margin is too narrow it sits under that rule. */
 .site-footer { display: flex; justify-content: flex-end; padding-top: 12px; color: var(--soft); }
+@media (min-width: 1041px) {
+  .page { position: relative; }
+  .site-footer { position: absolute; right: calc(var(--pad) / 2 - 10px); bottom: 0; padding: 0; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 13px; line-height: 20px; letter-spacing: .02em; }
+}
 .site-footer a { transition: color .2s; }
 .site-footer a:hover, .site-footer a:focus-visible { color: var(--ink); }
 /* The drawing is a single alpha mask filled with --art, so it takes any ink colour. It bleeds to
