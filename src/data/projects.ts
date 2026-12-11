@@ -10,7 +10,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: "off-key",
-    summary: "Online anomaly detection platform for industrial telemetry.",
+    summary: "Online aberration detection platform for industrial telemetry.",
     description: "A platform for online anomaly detection, connecting sensor data, conformal inference, and monitoring interfaces. Developed within BiFlex-Industrie for charging infrastructure, with broader applications in mind.",
     role: "Lead developer · Platform",
     links: [
