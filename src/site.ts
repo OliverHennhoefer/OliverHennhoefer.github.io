@@ -51,6 +51,7 @@ export const site = {
   impressumPath: "/impressum/",
   socials: {
     github: "https://github.com/OliverHennhoefer",
+    kaggle: "https://www.kaggle.com/ifuurh",
     linkedin: "https://linkedin.com/in/oliver-hennhoefer",
     x: "https://x.com/OHennhoefer",
     scholar: "https://scholar.google.com/citations?user=Q6W4KREAAAAJ&hl=de",
