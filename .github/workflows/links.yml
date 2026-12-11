@@ -1,0 +1,75 @@
+name: Check links
+
+on:
+  pull_request:
+    branches: [main]
+  schedule:
+    # Mondays at 06:00 UTC
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: links-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Build
+        run: npx astro build
+      - name: Check links
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --config .github/lychee.toml
+            --root-dir ${{ github.workspace }}/dist
+            --no-progress
+            'dist/**/*.html'
+            dist/llms.txt
+          output: lychee/out.md
+          fail: ${{ github.event_name == 'pull_request' }}
+          jobSummary: true
+
+      # Scheduled and manual runs keep one open issue for broken links:
+      # opened or updated when links fail, closed once they work again.
+      - name: Report broken links
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXIT_CODE: ${{ steps.lychee.outputs.exit_code }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          label=broken-links
+          gh label create "$label" --color d73a4a --description "Reported by the weekly link check" --force
+          issue=$(gh issue list --label "$label" --state open --json number --jq '.[0].number // empty')
+          if [ "$EXIT_CODE" != "0" ]; then
+            { cat lychee/out.md; echo; echo "Found by [this run]($RUN_URL)."; } > body.md
+            if [ -n "$issue" ]; then
+              gh issue edit "$issue" --body-file body.md
+              gh issue comment "$issue" --body "Still broken as of [this run]($RUN_URL)."
+            else
+              gh issue create --title "Broken links on the site" --label "$label" --body-file body.md
+            fi
+          elif [ -n "$issue" ]; then
+            gh issue close "$issue" --comment "All links work again as of [this run]($RUN_URL)."
+          fi

@@ -1,0 +1,37 @@
+# Link checker settings for .github/workflows/links.yml.
+# Internal links and anchors are already checked by `npm run verify`,
+# so this run is about the links that leave the site.
+
+# Retry slow or flaky hosts before calling a link dead.
+max_retries = 3
+retry_wait_time = 5
+timeout = 30
+max_concurrency = 8
+
+# Some hosts answer automated clients differently; a browser user agent avoids most of that.
+user_agent = "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0"
+
+# 429 means "slow down", not "gone".
+accept = ["100..=103", "200..=299", "429"]
+
+exclude = [
+  # These refuse automated requests (999, 403 or a captcha), so a check says nothing about the link.
+  '^https?://(www\.)?linkedin\.com/',
+  '^https?://(www\.)?(x|twitter)\.com/',
+  '^https?://scholar\.google\.com/',
+  # The off-key documentation is not published on GitHub Pages yet (404); drop this once it is.
+  '^https://datadrivensustainabilitysolutions\.github\.io/off-key/',
+  # The site's own pages are checked against the build by `npm run verify`.
+  '^https?://oliverhennhoefer\.github\.io/',
+]
+
+# The documentation sites under the same domain are deployed from other repositories, so check them live.
+include = [
+  '^https://oliverhennhoefer\.github\.io/(nonconform|aberrant|online-fdr)/',
+]
+
+# Publishers behind DOIs (ACM, IEEE) block automated clients. Ask the DOI registry
+# whether the DOI exists instead: it answers 404 for one that does not.
+remap = [
+  '^https://doi\.org/(.+)$ https://doi.org/api/handles/$1',
+]
