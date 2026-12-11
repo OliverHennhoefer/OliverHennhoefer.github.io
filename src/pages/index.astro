@@ -79,7 +79,7 @@ const span = (entries: { start: number; end?: number }[]) => {
     <FoldSection id="software" no="02" title="Software" lede="Research Software & Data Platforms">
       {projects.map((project) => (
         <li class="it flat" id={`software-${slug(project.name)}`}>
-          <a class="erow grid" href={project.links[0].href}><span class="key"></span><span class="t"><span class="nm">{project.name}<span class="arrow">↗</span></span><span class="note">{project.summary}</span></span></a>
+          <div class="erow grid"><a class="key nm" href={project.links[0].href}>{project.name}<span class="arrow">↗</span></a><p class="t note">{project.summary}</p></div>
         </li>
       ))}
     </FoldSection>
