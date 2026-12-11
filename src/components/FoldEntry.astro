@@ -6,12 +6,12 @@
 // The hidden copies are drawn from data-t by CSS (::before), not written as text, so the heading reads once to
 // crawlers and screen readers ("2023 – now PhD Candidate HKA"). The plain spaces sit between grid items or in a zero-size .gap,
 // so they change nothing on screen.
-type Props = { id: string; title: string; label?: string; note?: string; link?: { text: string; href: string }; muted?: boolean; mono?: string };
-const { id, title, label = "", note, link, muted = false, mono } = Astro.props;
+type Props = { id: string; title: string; label?: string; note?: string; link?: { text: string; href: string }; muted?: boolean; mono?: string; lang?: string };
+const { id, title, label = "", note, link, muted = false, mono, lang } = Astro.props;
 // A package name inside a title is set in monospace, as in the paper itself.
 const parts = mono ? title.split(new RegExp(`(\\b${mono}\\b)`)) : [title];
 ---
 <li class={muted ? "it muted" : "it"} id={id}>
-  <h3><button class="erow grid" type="button" aria-expanded="false" aria-controls={`d-${id}`}><span class="key">{label}</span>{" "}<span class="t">{parts.map((part) => part === mono ? <code class="mono">{part}</code> : part)}{note && <><span class="gap">&nbsp;</span><span class="note">{note}</span></>}{link && <span class="note ph" aria-hidden="true" data-t={link.text}><span class="arrow ne" aria-hidden="true"></span></span>}</span><i class="pm" aria-hidden="true"></i></button>{link && <>{" "}<span class="erow grid ov"><span class="key"></span><span class="t"><span class="ghost" aria-hidden="true">{parts.map((part) => part === mono ? <code class="mono" data-t={part}></code> : <span data-t={part}></span>)}{note && <span class="note" data-t={note}></span>}</span><span class="gap">&nbsp;</span><a class="note" href={link.href}>{link.text}<span class="arrow ne" aria-hidden="true"></span></a></span></span></>}</h3>
+  <h3><button class="erow grid" type="button" aria-expanded="false" aria-controls={`d-${id}`}><span class="key">{label}</span>{" "}<span class="t">{lang ? <span lang={lang}>{title}</span> : parts.map((part) => part === mono ? <code class="mono">{part}</code> : part)}{note && <><span class="gap">&nbsp;</span><span class="note">{note}</span></>}{link && <span class="note ph" aria-hidden="true" data-t={link.text}><span class="arrow ne" aria-hidden="true"></span></span>}</span><i class="pm" aria-hidden="true"></i></button>{link && <>{" "}<span class="erow grid ov"><span class="key"></span><span class="t"><span class="ghost" aria-hidden="true">{parts.map((part) => part === mono ? <code class="mono" data-t={part}></code> : <span data-t={part}></span>)}{note && <span class="note" data-t={note}></span>}</span><span class="gap">&nbsp;</span><a class="note" href={link.href}>{link.text}<span class="arrow ne" aria-hidden="true"></span></a></span></span></>}</h3>
   <div class="panel det grid" id={`d-${id}`}><div><slot /></div></div>
 </li>
