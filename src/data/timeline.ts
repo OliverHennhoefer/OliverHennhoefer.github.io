@@ -30,8 +30,10 @@ export const timelineRoles = [...cvRoles, ...school];
 // Funded research projects, each with its topic. A project starts showing once the site is built after its start.
 const researchRole = cvRoles.find((role) => role.lane === "Research" && !role.end)!;
 export const timelineProjects = [
-  { title: "BiFlex-Industrie", topic: "Predictive Maintenance", start: researchRole.start, end: 2027 as number | undefined, period: "Sep 2023 – Dec 2026", href: `/career/#${researchRole.id}` },
-  { title: "SimpleAgriData", topic: "Livestock Monitoring", start: 2027, end: undefined, period: "since Jan 2027", href: `/career/#${researchRole.id}` },
+  { title: "BiFlex-Industrie", topic: "Predictive Maintenance", start: researchRole.start, end: 2027 as number | undefined, period: "Sep 2023 – Dec 2026", href: `/career/#${researchRole.id}`,
+    url: "https://www.biflexindustrie.de/" as string | undefined, startDate: "2023-09", endDate: "2026-12" as string | undefined },
+  { title: "SimpleAgriData", topic: "Livestock Monitoring", start: 2027, end: undefined, period: "since Jan 2027", href: `/career/#${researchRole.id}`,
+    url: undefined, startDate: "2027-01", endDate: undefined },
 ].filter((project) => project.start <= new Date().getUTCFullYear() + new Date().getUTCMonth() / 12 + 0.08);
 
 // Music, sport and AI assistants outside the CV, mostly given as ages. An entry without an end is ongoing.

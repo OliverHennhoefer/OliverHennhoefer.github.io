@@ -1,6 +1,8 @@
 import type { APIRoute } from "astro";
 import { projects } from "../data/projects";
 import { publications } from "../data/publications";
+import { timelineProjects } from "../data/timeline";
+import { lastModified } from "../lastmod";
 import { site } from "../site";
 
 // A plain-text profile for AI assistants and answer engines (https://llmstxt.org).
@@ -13,6 +15,7 @@ export const GET: APIRoute = () => {
     "",
     `- PhD working title: "${site.thesis}"`,
     `- Research group: ${site.researchGroup}, ${site.affiliation}`,
+    ...timelineProjects.map((project) => `- Funded research project: ${project.url ? `[${project.title}](${project.url})` : project.title} (${project.topic}, ${project.period})`),
     `- Teaching: lecturer 2023–2026 for Unsupervised Learning and Data Science (M.Sc.) and Software Engineering and Environmental Monitoring (B.Sc.); earlier student research assistant teaching statistics with R (2018–2021)`,
     `- Research topics: ${site.knowsAbout.join(", ")}`,
     `- Previously: machine learning software engineer at INIT Group (passenger demand prediction for public transport)`,
@@ -23,7 +26,7 @@ export const GET: APIRoute = () => {
     "",
     `- [Home](${site.url}/): a folded index of research, software, career and skills`,
     `- [Research](${site.url}/#research): PhD thesis, funded projects and papers`,
-    `- [Software](${site.url}/#software): research software and its documentation`,
+    `- [Software](${site.url}/#software): research software and web apps`,
     `- [Career](${site.url}/#career): every role and degree, newest first`,
     `- [Skills](${site.url}/#skills): methods and tools`,
     `- [CV](${site.url}/cv/): experience, teaching, education, talks, software and publications`,
@@ -37,14 +40,19 @@ export const GET: APIRoute = () => {
     `- [X](${site.socials.x})`,
     ...site.identities.map((href) => `- [${new URL(href).hostname}](${href})`),
     "",
-    "## Research software",
+    "## Software",
     "",
-    ...projects.map((project) => `- [${project.name}](${project.links[0].href}): ${project.description} Role: ${project.role}.`),
+    ...projects.map((project) => {
+      const home = project.kind === "web app" ? project.links.find(({ label }) => label === "Website")?.href : undefined;
+      return `- [${project.name}](${home ?? project.links[0].href}): ${project.kind === "web app" ? "Web app" : "Research software"}. ${project.description} Role: ${project.role}.`;
+    }),
     "",
     "## Publications",
     "",
     ...publications.map((publication) =>
       `- [${publication.title}](${publication.url}): ${publication.authors}. ${publication.venue}, ${publication.year}.`),
+    "",
+    `Last updated: ${lastModified.slice(0, 10)}`,
     "",
   ];
   return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });

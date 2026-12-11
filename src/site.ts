@@ -56,6 +56,11 @@ export const site = {
     scholar: "https://scholar.google.com/citations?user=Q6W4KREAAAAJ&hl=de",
     alphaxiv: "https://www.alphaxiv.org/@oliver-hennhofer",
   },
+  /**
+   * Ownership tokens for Google Search Console and Bing Webmaster Tools (HTML tag method: the content value only).
+   * Each renders as an invisible <meta> tag once set.
+   */
+  verification: { google: "", bing: "" },
   /** Profiles only used for identity links (JSON-LD sameAs, rel="me"), not shown in the page. Add ORCID here once registered. */
   identities: [] as string[],
 };
