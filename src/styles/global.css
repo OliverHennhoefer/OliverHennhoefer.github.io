@@ -150,8 +150,8 @@ html.js .open > .det, html.js .closing > .det, html:not(.js) .det { display: gri
   transform: translate3d(0, calc((1 - var(--p)) * var(--d, 0%)), 0); will-change: transform;
 }
 .alps-l.far { background-image: url(/img/alps-far.webp); }
-.alps-l.mid { background-image: url(/img/alps-mid.webp); --d: 10%; }
-.alps-l.near { background-image: url(/img/alps-near.webp); --d: 22%; }
+.alps-l.mid { background-image: url(/img/alps-mid.webp); --d: 11%; }
+.alps-l.near { background-image: url(/img/alps-near.webp); --d: 24.2%; }
 
 /* ── Tablet: number and key share the first column ───── */
 @media (max-width: 1040px) {
