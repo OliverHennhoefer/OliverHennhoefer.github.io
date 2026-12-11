@@ -109,7 +109,10 @@ const span = (entries: { start: number; end?: number }[]) => {
     <FoldSection id="skills" no="04" title="Skills" lede="Statistics, Machine Learning & Software Engineering">
       {skills.map((skill) => (
         <FoldEntry id={`skill-${slug(skill.area)}`} title={skill.area}>
-          {skill.methods.length > 0 && <p>{skill.methods.join(" · ")}</p>}
+          {skill.area === "Languages"
+            // Each language stays on one line with its level, and a wrapped line never starts with a dot.
+            ? <p>{skill.methods.map((method, i) => { const [name, level] = method.split(" · "); return <>{i > 0 && <span class="sep">{"\u00a0· "}</span>}{name}<span class="sep">{`\u00a0·\u00a0${level}`}</span></>; })}</p>
+            : skill.methods.length > 0 && <p>{skill.methods.join(" · ")}</p>}
           {skill.tools.length > 0 && <p class="mute">{skill.tools.map((tool) => tool.name).join(" · ")}</p>}
         </FoldEntry>
       ))}
