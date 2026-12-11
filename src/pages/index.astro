@@ -80,7 +80,7 @@ const span = (entries: { start: number; end?: number }[]) => {
       ))}
     </FoldSection>
 
-    <FoldSection id="software" no="02" title="Software" lede="Open-Source Author & Maintainer">
+    <FoldSection id="software" no="02" title="Software" lede="Research Software & Data Platforms">
       {projects.map((project) => {
         const [kind, area] = project.role.split(" · ");
         const line = releaseLine(project.name);
