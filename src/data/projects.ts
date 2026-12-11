@@ -1,5 +1,7 @@
 export type Project = {
   name: string;
+  /** Former or repository name, for structured data only. */
+  alias?: string;
   /** One short line, shown in grey beside the name on the home page. */
   summary: string;
   description: string;
@@ -14,13 +16,15 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: "off-key",
+    name: "aberration.app",
+    alias: "off-key",
     summary: "Online aberration detection platform for industrial telemetry.",
     description: "A platform for online anomaly detection, connecting sensor data, conformal inference, and monitoring interfaces. Developed within BiFlex-Industrie for charging infrastructure, with broader applications in mind.",
     role: "Lead developer · Platform",
     kind: "research software",
     languages: ["Python", "TypeScript"],
     links: [
+      { label: "Website", href: "https://aberration.app" },
       { label: "Code", href: "https://github.com/DataDrivenSustainabilitySolutions/off-key" },
       { label: "Documentation", href: "https://datadrivensustainabilitysolutions.github.io/off-key/" },
       { label: "BiFlex-Industrie", href: "https://www.biflexindustrie.de/" },
@@ -54,7 +58,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    name: "mietkartei.de",
+    name: "mietkartei.app",
     summary: "Open-source property management.",
     description: "Property management for private landlords in Germany: tenant ledgers, bank statement matching, utility cost statements and tax summaries. Self-hosted with Docker or as a hosted service, with an MCP server for Claude and ChatGPT. AGPL-3.0.",
     role: "Author · Web",
@@ -62,8 +66,8 @@ export const projects: Project[] = [
     languages: ["TypeScript"],
     license: "https://www.gnu.org/licenses/agpl-3.0.html",
     links: [
+      { label: "Website", href: "https://mietkartei.app" },
       { label: "Code", href: "https://github.com/OliverHennhoefer/mietkartei.de" },
-      { label: "Website", href: "https://mietkartei.de" },
     ],
   },
 ];

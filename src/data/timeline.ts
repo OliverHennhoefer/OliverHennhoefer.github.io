@@ -102,7 +102,7 @@ export const timelineTrips = trips.filter((trip) => trip.year).map((trip, _, dat
 
 // Software that ships as a platform rather than on PyPI: one bar from the first commit, no versions.
 export const timelinePlatforms = [
-  { name: "off-key", role: projects.find((project) => project.name === "off-key")?.role ?? "", start: 2025 + 8 / 365, since: "Jan 2025" },
+  { name: "off-key", role: projects.find((project) => project.name === "aberration.app")?.role ?? "", start: 2025 + 8 / 365, since: "Jan 2025" },
 ];
 
 // Anchors on the /life/ page, so every timeline bar outside the CV has somewhere to go.

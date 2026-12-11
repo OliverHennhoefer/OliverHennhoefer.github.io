@@ -155,6 +155,7 @@ const software = projects.map((project) => {
   const common = {
     "@id": softwareId(project.name),
     name: project.name,
+    ...(project.alias && { alternateName: project.alias }),
     description: project.description,
     author: { "@id": ids.person },
     ...(project.license && { license: project.license }),
@@ -173,7 +174,7 @@ const software = projects.map((project) => {
   return {
     "@type": "SoftwareSourceCode",
     ...common,
-    url: link("Documentation") ?? code,
+    url: link("Website") ?? link("Documentation") ?? code,
     codeRepository: code,
     programmingLanguage: project.languages.length === 1 ? project.languages[0] : project.languages,
     sameAs: project.links.filter(({ label }) => label === "PyPI").map(({ href }) => href),

@@ -42,7 +42,7 @@ export const GET: APIRoute = () => {
     "## Research software",
     "",
     ...projects.map((project) => {
-      const home = project.kind === "web app" ? project.links.find(({ label }) => label === "Website")?.href : undefined;
+      const home = project.links.find(({ label }) => label === "Website")?.href;
       return `- [${project.name}](${home ?? project.links[0].href}): ${project.description} Role: ${project.role}.`;
     }),
     "",
