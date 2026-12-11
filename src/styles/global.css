@@ -36,6 +36,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 em { font-style: italic; }
 :focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
 .mute { color: var(--mute); }
+.det .sep { color: var(--faint); }
 .u { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; text-decoration-thickness: 1px; transition: text-decoration-color .15s; }
 .u:hover { text-decoration-color: currentColor; }
 .arrow { color: var(--mute); font-size: .9em; margin-left: 2px; }
