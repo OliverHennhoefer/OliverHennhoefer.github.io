@@ -4,6 +4,7 @@ import FoldEntry from "../components/FoldEntry.astro";
 import FoldSection from "../components/FoldSection.astro";
 import { organisationShort, organisationSites, organisations, stations } from "../data/career";
 import { projects } from "../data/projects";
+import { theses } from "../data/theses";
 import { publications } from "../data/publications";
 import { reports } from "../data/reports";
 import { skills } from "../data/skills";
@@ -24,7 +25,8 @@ const linkLabel = (url: string) => {
   return "DOI";
 };
 const research = [...publications.map((publication) => ({ kind: "paper" as const, year: publication.year, publication })),
-  ...reports.filter((report) => !report.draft).map((report) => ({ kind: "report" as const, year: report.pubDate.getUTCFullYear(), report }))]
+  ...reports.filter((report) => !report.draft).map((report) => ({ kind: "report" as const, year: report.pubDate.getUTCFullYear(), report })),
+  ...theses.map((thesis) => ({ kind: "thesis" as const, year: thesis.year, thesis }))]
   .sort((a, b) => b.year - a.year);
 
 // 03 Career: every role on the CV, newest first.
@@ -66,6 +68,12 @@ const span = (entries: { start: number; end?: number }[]) => {
           <p>{item.publication.authors}</p>
           <p class="mute">{item.publication.kind}. {item.publication.venue}{item.publication.talk && `. ${item.publication.talk}`}</p>
           <p class="links"><a class="u" href={item.publication.url}>{linkLabel(item.publication.url)} <span class="arrow ne" aria-hidden="true"></span></a></p>
+        </FoldEntry>
+      ) : item.kind === "thesis" ? (
+        <FoldEntry id={item.thesis.id} label={String(item.year)} title={item.thesis.title} note={`${item.thesis.level}’s Thesis`}>
+          {item.thesis.summary && <p>{item.thesis.summary}</p>}
+          {item.thesis.original && <p>Original title: <em lang={item.thesis.original.lang}>{item.thesis.original.title}</em></p>}
+          <p class="mute">{item.thesis.degree}, {site.affiliation}{item.thesis.host && `. Written at ${item.thesis.host}`}. {item.thesis.year}.</p>
         </FoldEntry>
       ) : (
         <FoldEntry id={`report-${item.report.id}`} label={String(item.year)} title={item.report.title}>

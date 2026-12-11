@@ -1,6 +1,7 @@
 import { stations } from "./data/career";
 import { projects } from "./data/projects";
 import { publications } from "./data/publications";
+import { theses } from "./data/theses";
 import { site } from "./site";
 import { timelineProjects } from "./data/timeline";
 
@@ -115,6 +116,17 @@ const thesis = {
   about: ["Unsupervised learning", "Conformal inference", "Anomaly detection", "Uncertainty quantification"],
 };
 
+const degreeTheses = theses.map((item) => ({
+  "@type": "Thesis",
+  "@id": `${site.url}/#${item.id}`,
+  name: item.title,
+  ...(item.original && { alternateName: item.original.title, inLanguage: item.original.lang }),
+  inSupportOf: item.degree,
+  dateCreated: String(item.year),
+  author: { "@id": ids.person },
+  sourceOrganization: { "@id": ids.university },
+}));
+
 const isMe = (name: string) => name.trim().split(" ").slice(1).join(" ") === site.familyName;
 
 // Persistent identifiers from the link itself: a DOI, or an arXiv ID with its DataCite DOI.
@@ -182,4 +194,4 @@ const software = projects.map((project) => {
 });
 
 /** Research output shown on the profile pages (home and CV). */
-export const researchGraph = [thesis, ...researchProjects, ...scholarlyArticles, ...software];
+export const researchGraph = [thesis, ...degreeTheses, ...researchProjects, ...scholarlyArticles, ...software];
