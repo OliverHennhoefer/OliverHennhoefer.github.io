@@ -58,7 +58,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    name: "mietkartei.app",
+    name: "mietkartei.de",
     summary: "Open-source property management.",
     description: "Property management for private landlords in Germany: tenant ledgers, bank statement matching, utility cost statements and tax summaries. Self-hosted with Docker or as a hosted service, with an MCP server for Claude and ChatGPT. AGPL-3.0.",
     role: "Author · Web",
@@ -66,7 +66,7 @@ export const projects: Project[] = [
     languages: ["TypeScript"],
     license: "https://www.gnu.org/licenses/agpl-3.0.html",
     links: [
-      { label: "Website", href: "https://mietkartei.app" },
+      { label: "Website", href: "https://mietkartei.de" },
       { label: "Code", href: "https://github.com/OliverHennhoefer/mietkartei.de" },
     ],
   },
