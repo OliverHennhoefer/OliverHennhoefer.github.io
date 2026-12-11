@@ -57,7 +57,7 @@ const span = (entries: { start: number; end?: number }[]) => {
           <p class="mute">Funded research project on {project.topic.toLowerCase()}, {project.period}.</p>
           {project.title === "BiFlex-Industrie" && <>
             <p>Lead developer of off-key, the project’s platform for online anomaly detection, first applied to bidirectional charging infrastructure.</p>
-            <p class="links"><a class="u" href="https://www.biflexindustrie.de/">BiFlex-Industrie <span class="arrow">↗</span></a></p>
+            <p class="links"><a class="u" href="https://www.biflexindustrie.de/">BiFlex-Industrie <span class="arrow ne" aria-hidden="true"></span></a></p>
           </>}
         </FoldEntry>
       ))}
@@ -65,13 +65,13 @@ const span = (entries: { start: number; end?: number }[]) => {
         <FoldEntry id={`paper-${slug(item.publication.title).slice(0, 48)}`} label={String(item.year)} title={item.publication.title} muted={!item.publication.authors.startsWith("O Hennhöfer")} mono={projects.map((project) => project.name).find((name) => item.publication.title.includes(name))}>
           <p>{item.publication.authors}</p>
           <p class="mute">{item.publication.kind}. {item.publication.venue}{item.publication.talk && `. ${item.publication.talk}`}</p>
-          <p class="links"><a class="u" href={item.publication.url}>{linkLabel(item.publication.url)} <span class="arrow">↗</span></a></p>
+          <p class="links"><a class="u" href={item.publication.url}>{linkLabel(item.publication.url)} <span class="arrow ne" aria-hidden="true"></span></a></p>
         </FoldEntry>
       ) : (
         <FoldEntry id={`report-${item.report.id}`} label={String(item.year)} title={item.report.title}>
           <p>{item.report.description}</p>
           <p class="mute">{item.report.kind}{item.report.pages && `, ${item.report.pages} page${item.report.pages > 1 ? "s" : ""}`}. {monthOf(item.report.pubDate.toISOString().slice(0, 10))}.</p>
-          <p class="links"><a class="u" href={item.report.pdf}>PDF <span class="arrow">↓</span></a>{item.report.code && <a class="u" href={item.report.code}>Code <span class="arrow">↗</span></a>}</p>
+          <p class="links"><a class="u" href={item.report.pdf}>PDF <span class="arrow">↓</span></a>{item.report.code && <a class="u" href={item.report.code}>Code <span class="arrow ne" aria-hidden="true"></span></a>}</p>
         </FoldEntry>
       ))}
     </FoldSection>
@@ -79,7 +79,7 @@ const span = (entries: { start: number; end?: number }[]) => {
     <FoldSection id="software" no="02" title="Software" lede="Research Software & Data Platforms">
       {projects.map((project) => (
         <li class="it flat" id={`software-${slug(project.name)}`}>
-          <div class="erow grid"><a class="key nm" href={project.links[0].href}>{project.name}<span class="arrow">↗</span></a><p class="t note">{project.summary}</p></div>
+          <div class="erow grid"><a class="key nm" href={project.links[0].href}>{project.name}<span class="arrow ne" aria-hidden="true"></span></a><p class="t note">{project.summary}</p></div>
         </li>
       ))}
     </FoldSection>
