@@ -112,7 +112,7 @@ html.js .open > .det, html.js .closing > .det, html:not(.js) .det { display: gri
 .it.open > h3 .pm::after { transform: rotate(0deg); }
 
 /* Level 2: detail */
-.det > div { grid-column: 3; padding: 4px 0 28px; max-width: 38em; }
+.det > div { grid-column: 3; padding: 4px 0 28px; max-width: 52em; }
 .det p { text-wrap: pretty; }
 .det .links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 12px; }
 .det .facts { margin-top: 12px; }
