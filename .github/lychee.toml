@@ -14,7 +14,6 @@ user_agent = "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/1
 # 429 means "slow down", not "gone".
 accept = ["100..=103", "200..=299", "429"]
 
-
 exclude = [
   # These refuse automated requests (999, 403 or a captcha), so a check says nothing about the link.
   '^https?://(www\.)?linkedin\.com/',
