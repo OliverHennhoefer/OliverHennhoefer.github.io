@@ -2,7 +2,7 @@ export type Publication = { title: string; url: string; authors: string; venue: 
 
 export const publications: Publication[] = [
   {
-    "title": "Between Resolution Collapse and Variance Inflation: Weighted Conformal Anomaly Detection in Low-Data Regimes",
+    "title": "Beyond Validity: Statistical Power Limits in the Joint Discovery Process of Conformal Anomaly Detection",
     "url": "https://arxiv.org/abs/2603.23205",
     "authors": "O Hennhöfer, C Preisach",
     "venue": "arXiv preprint arXiv:2603.23205",
