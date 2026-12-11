@@ -107,6 +107,27 @@ const profiles = [
       <main id="main" tabindex="-1"><slot /></main>
       <footer class="site-footer"><a href={site.impressumPath}>Impressum</a></footer>
     </div>
-    <div class="alps" role="img" aria-label="Engraving of an Alpine valley: a glaciated peak, a stone hut and a hiker on a winding trail"></div>
+    <div class="alps" role="img" aria-label="Engraving of an Alpine valley: a glaciated peak above forested ridges, and a stone hut on a meadow beside a mountain stream">
+      <div class="alps-l far"></div><div class="alps-l mid"></div><div class="alps-l near"></div>
+    </div>
+    <script>
+      // Parallax: --p runs 0 → 1 while the engraving scrolls from the bottom of the viewport to fully in
+      // view. The nearer a layer, the further it starts below its place, so the ridges spread apart as the
+      // footer comes up and settle into the finished picture at the end of the page.
+      const alps = document.querySelector<HTMLElement>(".alps");
+      if (alps && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        let frame = 0;
+        const update = () => {
+          frame = 0;
+          const { top, height } = alps.getBoundingClientRect();
+          const p = Math.min(1, Math.max(0, (innerHeight - top) / height));
+          alps.style.setProperty("--p", p.toFixed(4));
+        };
+        const queue = () => { if (!frame) frame = requestAnimationFrame(update); };
+        addEventListener("scroll", queue, { passive: true });
+        addEventListener("resize", queue);
+        update();
+      }
+    </script>
   </body>
 </html>

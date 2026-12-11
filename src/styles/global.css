@@ -142,13 +142,21 @@ html.js .open > .det, html.js .closing > .det, html:not(.js) .det { display: gri
 }
 .site-footer a { transition: color .2s; }
 .site-footer a:hover, .site-footer a:focus-visible { color: var(--ink); }
-/* The drawing is a single alpha mask filled with --art, so it takes any ink colour. It bleeds to
-   both edges and the bottom; on phones it crops to the hut, the hiker and the peak. */
+/* The engraving is three depth layers (far peaks, forested ridges, meadow), each a WebP whose land is
+   opaque paper so nearer layers hide farther ones. The script sets --p from 0 to 1 as the footer scrolls
+   into view; each layer starts --d of its height lower and rises into place, near ones furthest.
+   Without the script, or with reduced motion, --p stays 1 and the picture is simply finished. */
 .alps {
-  flex: none; height: max(31.9vw, 240px); margin-top: clamp(24px, 4vw, 56px); background: var(--art);
-  -webkit-mask: url(/img/alps-ink.webp) 32% 100% / cover no-repeat;
-  mask: url(/img/alps-ink.webp) 32% 100% / cover no-repeat;
+  --p: 1; position: relative; overflow: hidden; flex: none;
+  height: max(33.33vw, 240px); margin-top: clamp(24px, 4vw, 56px);
 }
+.alps-l {
+  position: absolute; inset: 0; background: 45% 100% / cover no-repeat;
+  transform: translate3d(0, calc((1 - var(--p)) * var(--d, 0%)), 0); will-change: transform;
+}
+.alps-l.far { background-image: url(/img/alps-far.webp); }
+.alps-l.mid { background-image: url(/img/alps-mid.webp); --d: 10%; }
+.alps-l.near { background-image: url(/img/alps-near.webp); --d: 22%; }
 
 /* ── Tablet: number and key share the first column ───── */
 @media (max-width: 1040px) {
