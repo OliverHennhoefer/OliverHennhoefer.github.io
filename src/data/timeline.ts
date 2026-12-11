@@ -20,12 +20,9 @@ const cvRoles = stations.flatMap((station) => station.roles.map((role) => ({
   laneClass: `lane-${laneKey[role.lane]}`,
 })));
 
-// School before the CV starts, only on the timeline. Inferred from the usual German path:
-// enrolment the September after turning six, four years of primary school, then eight years
-// of Gymnasium (G8) to the Abitur in summer 2013.
+// School before the CV starts: eight years of Gymnasium (G8) to the Abitur in summer 2013.
 const school = [
   { title: "Gymnasium (G8), Abitur", orgName: "Gymnasium", start: 2005 + 8 / 12, end: 2013 + 6 / 12, period: "2005 – 13" },
-  { title: "Primary school", orgName: "Grundschule", start: 2001 + 8 / 12, end: 2005 + 6 / 12, period: "2001 – 05" },
 ].map((entry) => ({ ...entry, lane: "Education" as Lane, points: undefined as string[] | undefined, hideBar: false, id: null, laneClass: `lane-${laneKey.Education}` }));
 
 export const timelineRoles = [...cvRoles, ...school];

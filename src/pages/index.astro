@@ -92,8 +92,9 @@ const span = (entries: { start: number; end?: number }[]) => {
           {role.points && <ul class="points">{role.points.map((point) => <li>{point}</li>)}</ul>}
         </FoldEntry>
       ))}
-      <FoldEntry id="school" label={span(school)} title="School" note="Natural Sciences Track">
-        <ul class="facts">{school.map((entry) => <li><span>{entry.period}</span><span>{entry.title}</span></li>)}</ul>
+      <FoldEntry id="school" label={span(school)} title="Abitur" note="Natural Sciences Track">
+        <p>Gymnasium (G8)</p>
+        <p class="mute">2005 – 2013</p>
       </FoldEntry>
     </FoldSection>
 
