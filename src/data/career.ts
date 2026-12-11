@@ -42,7 +42,7 @@ export const stations: Station[] = [
     roles: [
       { title: "PhD Candidate", note: "Conformal Anomaly Detection", lane: "Education", start: 2023 + 8 / 12, period: "ongoing", dates: "Sep 2023 – present", hideBar: true,
         points: ["Working title: Conformal Anomaly Detection Beyond Idealized Conditions: Limits and Improvements in Detection Power."] },
-      { title: "Lecturer", lane: "Teaching", start: 2023 + 8 / 12, end: 2026 + 7 / 12, period: "2023 – 26", dates: "Sep 2023 – Jul 2026",
+      { title: "Lecturer", note: "6 Semesters", lane: "Teaching", start: 2023 + 8 / 12, end: 2026 + 7 / 12, period: "2023 – 26", dates: "Sep 2023 – Jul 2026",
         points: ["Unsupervised Learning (M.Sc.)", "Data Science (M.Sc.)", "Software Engineering (B.Sc.)", "Environmental Monitoring (B.Sc.)"] },
       { title: "Research Associate, Intelligent Systems Research Group", lane: "Research", start: 2023 + 8 / 12, period: "2023 – now", dates: "Sep 2023 – present",
         points: [

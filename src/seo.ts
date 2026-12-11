@@ -97,7 +97,7 @@ const software = projects.map((project) => {
     description: project.description,
     url: docs ?? code,
     codeRepository: code,
-    programmingLanguage: project.name === "off-key" ? ["Python", "TypeScript"] : "Python",
+    programmingLanguage: project.name === "off-key" ? ["Python", "TypeScript"] : project.name === "mietkartei.de" ? "TypeScript" : "Python",
     author: { "@id": ids.person },
     sameAs: project.links.filter(({ label }) => label === "PyPI").map(({ href }) => href),
   };
