@@ -135,7 +135,7 @@ html.js .open > .det, html.js .closing > .det, html:not(.js) .det { display: gri
 .det .points li::before { content: "–"; position: absolute; left: 0; color: var(--mute); }
 .det .points + p, .det p + .points { margin-top: 8px; }
 
-/* ── Plain pages (CV, Impressum, 404) on the same grid ── */
+/* ── Plain pages (Impressum, 404) on the same grid; the CV adds src/styles/cv.css ── */
 .doc { margin-top: clamp(72px, 16vh, 160px); }
 .doc h1 { font-size: 20px; line-height: 28px; letter-spacing: -.014em; }
 .doc .lede { color: var(--mute); max-width: 38em; }
@@ -144,23 +144,8 @@ html.js .open > .det, html.js .closing > .det, html:not(.js) .det { display: gri
 .index-row > h2, .index-row > .index-label { grid-column: 1; color: var(--mute); }
 .index-row > div, .index-row > address, .index-row > section { grid-column: 2; }
 .index-intro { border-top: 0; padding-top: 0; }
-.cv-head .lede { margin: 8px 0 16px; }
-.cv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; color: var(--mute); }
-.cv-actions a { color: var(--ink); }
 .button { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); font: 500 13px/1 var(--sans); cursor: pointer; transition: opacity .2s; }
 .button:hover { opacity: .8; }
-.cv-entries > article + article { margin-top: 20px; }
-.cv-entries h3 { font-weight: 500; }
-.cv-meta { color: var(--mute); }
-.cv-entries ul { padding-left: 16px; list-style: "– "; }
-.cv-entries .skills { padding-left: 0; list-style: none; }
-.skills li + li { margin-top: 8px; }
-.project-list { display: grid; gap: 20px; }
-.project h3 { font-weight: 500; }
-.project-links { display: flex; flex-wrap: wrap; gap: 0 20px; color: var(--mute); margin-top: 4px; }
-.publication-list { display: grid; gap: 16px; }
-.publication-title { font-weight: 500; }
-.publication-meta { color: var(--mute); }
 .doc a:not(.button):hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
 /* ── Footer and the engraving ─────────────────────────── */
@@ -227,6 +212,5 @@ html.js .open > .det, html.js .closing > .det, html:not(.js) .det { display: gri
   .page { padding: 0; }
   .doc { margin-top: 0; }
   .index-row { padding-block: 10px; break-inside: avoid-page; }
-  .publication-list li, .project, .cv-entries article { break-inside: avoid; }
   a { text-decoration: none; }
 }

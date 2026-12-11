@@ -35,8 +35,10 @@ export type Role = {
   /** A quiet grey note beside the title on the home page, linked when noteHref is set. */
   note?: string;
   noteHref?: string;
-  /** CV bullet points. */
+  /** Bullet points, shown in the home page detail and on the CV. */
   points?: string[];
+  /** Wording for the CV alone, where it should differ from the home page detail. */
+  cv?: string[];
   /** Leave out of the timeline when another bar already covers the period. */
   hideBar?: boolean;
 };
@@ -62,6 +64,11 @@ export const stations: Station[] = [
           "Research on uncertainty quantification for anomaly detection in data streams, with a focus on conformal inference and statistical error control.",
           "Lead developer of off-key within BiFlex-Industrie: set technical direction and priorities, write most of the code, and supervise student contributors.",
           "Author of the open-source Python packages nonconform and aberrant.",
+        ],
+        cv: [
+          "Research on uncertainty quantification for anomaly detection in data streams: conformal inference and statistical error control.",
+          "Lead developer of aberration.app, the online anomaly detection platform of the funded BiFlex-Industrie project: technical direction, most of the code, and student supervision.",
+          "Author of the open-source Python packages nonconform and aberrant.",
         ] },
     ],
   },
@@ -73,6 +80,10 @@ export const stations: Station[] = [
         points: [
           "Built a cloud-based, real-time application for public transport.",
           "Sole responsibility for the machine-learning pipeline predicting passenger numbers.",
+        ],
+        cv: [
+          "Built a cloud-based, real-time application for public transport.",
+          "Sole owner of the machine-learning pipeline predicting passenger numbers.",
         ] },
       { title: "Business Analyst", lane: "Industry", start: 2021, end: 2022 + 4 / 12, period: "2021 – 22", dates: "Jan 2021 – May 2022" },
     ],
@@ -85,7 +96,8 @@ export const stations: Station[] = [
         points: [
           "Applied geostatistics and spatial econometrics to anomaly detection in environmental data.",
           "Deployed the methods through an API and improved the project’s data preprocessing.",
-        ] },
+        ],
+        cv: ["Geostatistics and spatial econometrics for anomaly detection in environmental data, deployed through an API."] },
     ],
   },
   {

@@ -1,134 +1,147 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ProjectList from "../components/ProjectList.astro";
-import PublicationList from "../components/PublicationList.astro";
+import "../styles/cv.css";
+import { organisations, stations, type Lane } from "../data/career";
 import { projects } from "../data/projects";
 import { publications } from "../data/publications";
+import { skills } from "../data/skills";
+import { theses } from "../data/theses";
+import { lastModified } from "../lastmod";
 import { site } from "../site";
+
+// The page is the sheet: one fixed measure in em, so the PDF (scripts/build-cv-pdf.mjs, or the browser's
+// own print) breaks every line where the screen does. Facts come from src/data, like the home page.
+const pdfPath = "/cv/oliver-hennhoefer-cv.pdf";
+
+const roles = stations.flatMap((station) => station.roles.map((role) => ({
+  ...role,
+  key: role.end === undefined ? `${Math.floor(role.start)} – now` : role.period,
+  place: [role.note, organisations[station.org]].filter(Boolean).join(", "),
+  lines: role.cv ?? role.points ?? [],
+}))).sort((a, b) => b.start - a.start);
+const lane = (...lanes: Lane[]) => roles.filter((role) => lanes.includes(role.lane));
+
+// Each degree with its thesis: the PhD's working title from site.ts, the others from theses.ts.
+const education = lane("Education").map((role) => {
+  const thesis = theses.find((item) => item.degree === role.title);
+  return { ...role, thesis: thesis
+    ? { label: "Thesis", title: thesis.title, after: thesis.original ? "written in German" : "" }
+    : { label: "Working title", title: site.thesis, after: "" } };
+});
+
+// A middle dot that stays with the item before it, so no line starts with one.
+const dots = (items: string[]) => items.join("\u00a0· ");
+const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+const contact = [
+  { label: "Email", text: site.email, href: `mailto:${site.email}` },
+  { label: "GitHub", text: bare(site.socials.github), href: site.socials.github },
+  { label: "Web", text: bare(site.url), href: `${site.url}/` },
+  { label: "LinkedIn", text: bare(site.socials.linkedin), href: site.socials.linkedin },
+  { label: "Based in", text: site.location },
+  { label: "Scholar", text: "scholar.google.com", href: site.socials.scholar },
+];
+const updated = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(lastModified));
 ---
 <BaseLayout title="Oliver Hennhöfer — CV" description="CV of Oliver Hennhöfer (Hennhoefer): PhD candidate in unsupervised learning at HKA Karlsruhe. Research, teaching, software and publications." canonical="/cv/">
-  <div class="doc">
-  <section class="index-row index-intro cv-head" aria-labelledby="cv-heading">
-    <span class="index-label">Curriculum vitae</span>
-    <div>
-      <h1 id="cv-heading">Oliver Hennhöfer</h1>
-      <p class="lede">Research in machine learning and statistical methodology, with a focus on uncertainty, anomaly detection, and conformal inference.</p>
-      <div class="cv-actions">
-        <button type="button" class="button no-print" onclick="window.print()">Save as PDF</button>
-        <span>{site.affiliation} · <a href={`mailto:${site.email}`}>{site.email}</a></span>
+  <article class="doc cv">
+    <style is:inline set:html={`@media print { @page { @bottom-left { content: "${site.author} · Curriculum vitae · ${updated}"; font: 400 7.5pt Geist, Helvetica, Arial, sans-serif; color: #9a9ca2; } @bottom-right { content: counter(page) " / " counter(pages); font: 400 7.5pt Geist, Helvetica, Arial, sans-serif; color: #9a9ca2; } } }`}></style>
+    <header class="cv-sec cv-head">
+      <p class="cv-lab">Curriculum vitae</p>
+      <div class="cv-body">
+        <h1>{site.author}</h1>
+        <p class="cv-sum">PhD candidate and research associate working on conformal anomaly detection: distribution-free uncertainty quantification and statistical error control for unsupervised and streaming data. Author of the open-source Python packages nonconform and aberrant.</p>
+        <ul class="cv-contact">
+          {contact.map(({ label, text, href }) => <li><span class="cv-k">{label}</span>{" "}{href ? <a href={href}>{text}</a> : <span>{text}</span>}</li>)}
+        </ul>
+        <a class="button cv-download" href={pdfPath} download>Download PDF</a>
       </div>
-    </div>
-  </section>
-  <section class="index-row" aria-labelledby="experience-heading">
-    <h2 id="experience-heading">Experience</h2>
-    <div class="cv-entries">
-    <article>
-      <h3>Research Associate</h3>
-      <p class="cv-meta">Intelligent Systems Research Group, Karlsruhe University of Applied Sciences<br />September 2023 — Present</p>
-      <p>Research on uncertainty quantification for anomaly detection in data streams, with a focus on conformal inference and statistical error control.</p>
-      <p>Within <a href="https://www.biflexindustrie.de/">BiFlex-Industrie</a>, I lead development of <a href="https://github.com/DataDrivenSustainabilitySolutions/off-key">off-key</a>, translating research into a practical platform for online anomaly detection. The initial application is monitoring bidirectional charging infrastructure, with the aim of supporting uses beyond the project.</p>
-      <p>I set technical direction and development priorities, write most of the code, and supervise student contributors. Deployment is primarily handled by a student research assistant under my guidance and overall responsibility.</p>
-    </article>
-    <article>
-      <h3>Software Engineer · Machine Learning</h3>
-      <p class="cv-meta">INIT Group · May 2022 — September 2023</p>
-      <p>Developed a cloud-based real-time application for public transport, with sole responsibility for the machine-learning pipeline used to predict passenger numbers.</p>
-    </article>
-    <article>
-      <h3>Business Analyst · Project Coordination</h3>
-      <p class="cv-meta">INIT Group · January 2021 — May 2022</p>
-    </article>
-    <article>
-      <h3>Student Research Assistant · Statistics with R</h3>
-      <p class="cv-meta">Karlsruhe University of Applied Sciences · October 2018 — January 2021</p>
-    </article>
-    <article>
-      <h3>Master’s Thesis Research</h3>
-      <p class="cv-meta">Disy Informationssysteme · March 2020 — September 2020</p>
-      <p>Applied geostatistics and spatial econometrics to anomaly detection in environmental data. Deployed methods through an API and improved the project’s data preprocessing.</p>
-    </article>
-    <article>
-      <h3>Working Student · Data Analysis &amp; Quality Assurance</h3>
-      <p class="cv-meta">1&amp;1 IONOS · March 2018 — February 2020</p>
-      <p>Quality assurance from March 2018 to June 2019; data analysis from June 2019 to February 2020.</p>
-    </article>
-    <article>
-      <h3>Intern · Traffic Statistics</h3>
-      <p class="cv-meta">Modus Consult Gericke · October 2015 — March 2016</p>
-    </article>
-    </div>
-  </section>
-  <section class="index-row" aria-labelledby="teaching-heading">
-    <h2 id="teaching-heading">Teaching</h2>
-    <div class="cv-entries">
-    <article>
-      <h3>Lecturer</h3>
-      <p class="cv-meta">Karlsruhe University of Applied Sciences · September 2023 — July 2026</p>
-      <ul>
-        <li>Master’s courses: Unsupervised Learning; Data Science.</li>
-        <li>Bachelor’s courses: Software Engineering; Environmental Monitoring.</li>
+    </header>
+
+    <section class="cv-sec" aria-labelledby="cv-experience">
+      <h2 class="cv-lab" id="cv-experience">Experience</h2>
+      <ul class="cv-body">
+        {lane("Research", "Industry").map((role) => (
+          <li class="cv-e">
+            <span class="cv-k">{role.key}</span>{" "}
+            <div>
+              <h3><span class="cv-t">{role.title}</span><span class="gap"> </span><span class="cv-note">{role.place}</span></h3>
+              {role.lines.length > 0 && <ul class="cv-pts">{role.lines.map((line) => <li>{line}</li>)}</ul>}
+            </div>
+          </li>
+        ))}
       </ul>
-    </article>
-    </div>
-  </section>
-  <section class="index-row" aria-labelledby="education-heading">
-    <h2 id="education-heading">Education</h2>
-    <div class="cv-entries">
-    <article>
-      <h3>PhD Candidate</h3>
-      <p class="cv-meta">Karlsruhe University of Applied Sciences · Ongoing</p>
-      <p>Working title: <em>Conformal Anomaly Detection Beyond Idealized Conditions: Limits and Improvements in Detection Power</em>.</p>
-    </article>
-    <article>
-      <h3>M.Sc. Geomatics</h3>
-      <p class="cv-meta">Karlsruhe University of Applied Sciences · 2018 — 2020</p>
-      <p>Thesis: <em>Anomaly Detection in Precision Farming with R</em>.</p>
-      <p>Coursework in object-oriented and web programming, software engineering, spatial databases, geostatistics, web services and geomonitoring, and open-source GIS.</p>
-    </article>
-    <article>
-      <h3>B.Sc. Spatial Information Management</h3>
-      <p class="cv-meta">Karlsruhe University of Applied Sciences · 2013 — 2017</p>
-      <p>Thesis: <em lang="de">Statistik und Geoanalyse mit R im hochschulischen Kontext</em>.</p>
-    </article>
-    </div>
-  </section>
-  <section class="index-row" aria-labelledby="skills-heading">
-    <h2 id="skills-heading">Technical background</h2>
-    <div class="cv-entries">
-    <ul class="skills">
-      <li><strong>Statistics &amp; inference.</strong> Statistical modelling, econometrics, resampling, density estimation, and uncertainty quantification; conformal inference, sequential testing, and false discovery rate control with p-values and e-values.</li>
-      <li><strong>Machine learning.</strong> Anomaly and change-point detection, online learning, model evaluation, and prediction pipelines; deep learning and NLP with language models. Tools include scikit-learn, PyOD, PyTorch, and Hugging Face Transformers.</li>
-      <li><strong>Geospatial analysis.</strong> GIS, geostatistics, spatial econometrics, clustering, hotspot and spatial outlier detection, and environmental data analysis; ArcGIS.</li>
-      <li><strong>Programming &amp; applications.</strong> Python, R, Java, SQL, and TypeScript/JavaScript; object-oriented design, REST APIs with FastAPI, and interactive interfaces with React.</li>
-      <li><strong>Data systems.</strong> Relational data modelling and PostgreSQL, asynchronous services, MQTT sensor streams, telemetry processing, and monitoring dashboards.</li>
-      <li><strong>Scientific software &amp; delivery.</strong> Python and R package development, reproducible experiments, automated testing, documentation, and release workflows; Git, GitHub Actions, and Docker, with oversight of containerized deployment.</li>
-    </ul>
-    </div>
-  </section>
-  <section class="index-row" aria-labelledby="languages-heading">
-    <h2 id="languages-heading">Languages</h2>
-    <div class="cv-entries"><p>German (native), English (C2, proficient), Chinese (basic).</p></div>
-  </section>
-  <section class="index-row" aria-labelledby="talks-heading">
-    <h2 id="talks-heading">Talks</h2>
-    <div class="cv-entries">
-    <article>
-      <h3>Conformal Anomaly Detection in Python: Moving Beyond Heuristic Thresholds with nonconform</h3>
-      <p class="cv-meta">Short talk · Symposium on Conformal and Probabilistic Prediction with Applications (COPA) · 2026</p>
-    </article>
-    </div>
-  </section>
-  <section class="index-row" aria-labelledby="projects-heading">
-    <h2 id="projects-heading">Research software</h2>
-    <div class="cv-entries">
-    <ProjectList projects={projects} />
-    </div>
-  </section>
-  <section class="index-row" aria-labelledby="publications">
-    <h2 id="publications">Publications</h2>
-    <div class="cv-entries">
-    <PublicationList publications={publications} />
-    </div>
-  </section>
-  </div>
+    </section>
+
+    <section class="cv-sec" aria-labelledby="cv-education">
+      <h2 class="cv-lab" id="cv-education">Education</h2>
+      <ul class="cv-body">
+        {education.map((role) => (
+          <li class="cv-e">
+            <span class="cv-k">{role.key}</span>{" "}
+            <div>
+              <h3><span class="cv-t">{role.title}</span><span class="gap"> </span><span class="cv-note">{role.place}</span></h3>
+              <p><span class="mute">{role.thesis.label}:</span> <cite>{role.thesis.title}</cite>{role.thesis.after && <span class="mute">, {role.thesis.after}</span>}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="cv-sec" aria-labelledby="cv-teaching">
+      <h2 class="cv-lab" id="cv-teaching">Teaching</h2>
+      <ul class="cv-body">
+        {lane("Teaching").map((role) => (
+          <li class="cv-e">
+            <span class="cv-k">{role.key}</span>{" "}
+            <div>
+              <h3><span class="cv-t">{role.title}</span><span class="gap"> </span><span class="cv-note">{role.place}</span></h3>
+              {role.lines.length > 0 && <p>{dots(role.lines)}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="cv-sec" aria-labelledby="cv-publications">
+      <h2 class="cv-lab" id="cv-publications">Publications</h2>
+      <ol class="cv-body">
+        {publications.map((publication) => (
+          <li class="cv-e">
+            <span class="cv-k">{publication.year}</span>{" "}
+            <div>
+              <h3><a href={publication.url}>{publication.title}</a></h3>
+              <p>{publication.authors}</p>
+              <p class="mute">{publication.venue}{publication.talk && `\u00a0· ${publication.talk}`}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="cv-sec" aria-labelledby="cv-software">
+      <h2 class="cv-lab" id="cv-software">Software</h2>
+      <ul class="cv-body">
+        {projects.map((project) => (
+          <li class="cv-e cv-soft">
+            <h3 class="cv-k cv-name"><a href={project.links[0].href}>{project.name}</a></h3>{" "}
+            <p>{project.summary}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="cv-sec" aria-labelledby="cv-skills">
+      <h2 class="cv-lab" id="cv-skills">Skills</h2>
+      <ul class="cv-body cv-skills">
+        {skills.map((skill) => (
+          <li>
+            <h3>{skill.area}</h3>{" "}
+            <p class="mute">{skill.area === "Languages"
+              ? skill.methods.map((entry) => entry.replace(/ · (.+)$/, " ($1)")).join(", ")
+              : dots([...skill.methods, ...skill.tools.map((tool) => tool.name)])}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </article>
 </BaseLayout>
