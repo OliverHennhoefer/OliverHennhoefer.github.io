@@ -22,7 +22,7 @@ export const GET: APIRoute = () => {
     "## Pages",
     "",
     `- [Home](${site.url}/): a folded index of research, software, career and skills`,
-    `- [Research](${site.url}/#research): PhD thesis, funded projects, papers and technical reports`,
+    `- [Research](${site.url}/#research): PhD thesis, funded projects and papers`,
     `- [Software](${site.url}/#software): research software and its documentation`,
     `- [Career](${site.url}/#career): every role and degree, newest first`,
     `- [Skills](${site.url}/#skills): methods and tools`,

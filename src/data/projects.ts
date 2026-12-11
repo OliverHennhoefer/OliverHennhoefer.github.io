@@ -1,6 +1,6 @@
 export type Project = {
   name: string;
-  /** One or two sentences, shown in grey beside the name on the home page. */
+  /** One short line, shown in grey beside the name on the home page. */
   summary: string;
   description: string;
   role: string;
@@ -10,7 +10,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: "off-key",
-    summary: "Online anomaly detection for connected systems: streaming pipelines over MQTT telemetry and an interface to review the evidence behind every alarm.",
+    summary: "Online aberration detection platform for industrial telemetry.",
     description: "A platform for online anomaly detection, connecting sensor data, conformal inference, and monitoring interfaces. Developed within BiFlex-Industrie for charging infrastructure, with broader applications in mind.",
     role: "Lead developer · Platform",
     links: [
@@ -21,7 +21,7 @@ export const projects: Project[] = [
   },
   {
     name: "nonconform",
-    summary: "Conformal anomaly detection in Python. Turns anomaly scores into calibrated p-values with false discovery rate control.",
+    summary: "Conformal anomaly detection with false discovery rate control.",
     description: "Conformal anomaly detection in Python: score calibration, false discovery rate control, and sequential change monitoring. Integrates with scikit-learn, PyOD, and custom detectors.",
     role: "Python · Conformal inference",
     links: [
@@ -33,7 +33,7 @@ export const projects: Project[] = [
   },
   {
     name: "aberrant",
-    summary: "Streaming anomaly detection behind one online interface, with 30+ detectors, drift detection and prequential evaluation.",
+    summary: "Streaming anomaly detection with 30+ online detectors.",
     description: "Online anomaly detection for streaming data. Python methods and tooling for identifying unusual observations as a stream unfolds.",
     role: "Python · Streaming",
     links: [
@@ -44,7 +44,7 @@ export const projects: Project[] = [
   },
   {
     name: "mietkartei.de",
-    summary: "Open-source property management for private landlords: tenant ledgers, bank matching and utility cost statements, with an MCP server for Claude and ChatGPT.",
+    summary: "Open-source property management.",
     description: "Property management for private landlords in Germany: tenant ledgers, bank statement matching, utility cost statements and tax summaries. Self-hosted with Docker or as a hosted service, with an MCP server for Claude and ChatGPT. AGPL-3.0.",
     role: "Author · Web",
     links: [

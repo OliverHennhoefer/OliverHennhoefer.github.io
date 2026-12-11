@@ -92,6 +92,11 @@ html.js .open > .det, html.js .closing > .det, html:not(.js) .det { display: gri
 .erow .note { margin-left: .5em; color: var(--hint); transition: color .2s; }
 .erow:hover .note, .it.open > h3 .note { color: var(--faint); }
 .it.open > h3 .t, .it.closing > h3 .t { white-space: normal; text-wrap: pretty; }
+/* Papers where Oliver is a co-author rather than first author: the whole line in grey until opened. */
+.it.muted > h3 .key, .it.muted > h3 .t { color: var(--faint); transition: color .2s; }
+.it.muted > h3 .erow:hover .key, .it.muted > h3 .erow:hover .t { color: var(--soft); }
+.it.muted.open > h3 .t { color: var(--ink); }
+.mono { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; letter-spacing: 0; }
 .it h3 { position: relative; }
 .erow.ov { position: absolute; inset: 0; pointer-events: none; }
 .ov .ghost, .erow .ph { visibility: hidden; }
@@ -100,13 +105,11 @@ html.js .open > .det, html.js .closing > .det, html:not(.js) .det { display: gri
 .it h3:hover .ov .note { color: var(--faint); }
 .ov a.note:hover { color: var(--soft); text-decoration: underline; }
 /* Software: flat rows that link straight to the code, the name in ink and a short grey description. */
-.it.flat .t { white-space: normal; text-wrap: pretty; }
-.it.flat .nm { margin-right: .55em; }
+.it.flat .key.nm { color: var(--ink); overflow: visible; }
 .it.flat .nm .arrow { transition: color .2s; }
-.it.flat .note { margin-left: 0; color: var(--faint); }
-.it.flat .erow:hover .nm { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.it.flat .erow:hover .arrow { color: var(--ink); }
-.it.flat .erow:hover .note { color: var(--soft); }
+.it.flat .t.note { margin-left: 0; color: var(--faint); white-space: normal; text-wrap: pretty; }
+.it.flat .nm:hover, .it.flat .nm:focus-visible { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.it.flat .nm:hover .arrow, .it.flat .nm:focus-visible .arrow { color: var(--ink); }
 .pm { position: absolute; right: 1px; top: 18px; width: 11px; height: 11px; color: var(--faint); transition: color .2s; }
 .pm::after { transition: transform var(--dur) var(--ease); }
 .it.open > h3 .pm { color: var(--ink); }
@@ -195,6 +198,8 @@ html.js .open > .det, html.js .closing > .det, html:not(.js) .det { display: gri
   .index .row, .index .erow, .index .det { grid-template-columns: var(--key) minmax(0, 1fr) 16px; }
   .erow .t { padding-right: 12px; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
   .it.open > h3 .t, .it.closing > h3 .t { -webkit-line-clamp: unset; }
+  .it.flat .key.nm { grid-column: 1 / -1; }
+  .it.flat .t.note { grid-column: 1 / -1; margin-top: 2px; padding-right: 0; display: block; -webkit-line-clamp: unset; }
   .det > div { grid-column: 2 / 3; padding-right: 12px; padding-bottom: 24px; }
   .det .facts li { grid-template-columns: 1fr; }
   .list { padding-bottom: 32px; }
