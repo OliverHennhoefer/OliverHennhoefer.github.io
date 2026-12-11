@@ -89,6 +89,8 @@ html.js .open > .det, html.js .closing > .det, html:not(.js) .det { display: gri
 .erow { width: 100%; padding: 11px 0 12px; align-items: baseline; position: relative; }
 .erow .key { grid-column: 2; color: var(--mute); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .erow .t { grid-column: 3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.erow .note { margin-left: .5em; color: var(--hint); transition: color .2s; }
+.erow:hover .note, .it.open > h3 .note { color: var(--faint); }
 .it.open > h3 .t, .it.closing > h3 .t { white-space: normal; text-wrap: pretty; }
 .pm { position: absolute; right: 1px; top: 18px; width: 11px; height: 11px; color: var(--faint); transition: color .2s; }
 .pm::after { transition: transform var(--dur) var(--ease); }

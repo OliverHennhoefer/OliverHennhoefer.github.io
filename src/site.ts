@@ -23,7 +23,7 @@ export const site = {
    */
   birth: { year: 1995, month: 3 } as null | { year: number; month: number },
   thesis:
-    "Operationalizing Conformal Anomaly Detection: Scoring, Calibration, Error Control, and Deployment Beyond Idealized Conditions",
+    "Conformal Anomaly Detection Beyond Idealized Conditions: Limits and Improvements in Detection Power",
   knowsAbout: [
     "Conformal inference",
     "Conformal anomaly detection",

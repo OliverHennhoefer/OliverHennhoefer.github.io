@@ -20,6 +20,8 @@ export type Role = {
   period: string;
   /** Exact range as on the CV, for the home page detail. */
   dates: string;
+  /** A quiet grey note beside the title on the home page. */
+  note?: string;
   /** CV bullet points. */
   points?: string[];
   /** Leave out of the timeline when another bar already covers the period. */
@@ -38,8 +40,8 @@ export const stations: Station[] = [
     org: "hka",
     period: "2023 – now",
     roles: [
-      { title: "PhD Candidate", lane: "Education", start: 2023 + 8 / 12, period: "ongoing", dates: "Sep 2023 – present", hideBar: true,
-        points: ["Working title: Operationalizing Conformal Anomaly Detection: Scoring, Calibration, Error Control, and Deployment Beyond Idealized Conditions."] },
+      { title: "PhD Candidate", note: "Conformal Anomaly Detection", lane: "Education", start: 2023 + 8 / 12, period: "ongoing", dates: "Sep 2023 – present", hideBar: true,
+        points: ["Working title: Conformal Anomaly Detection Beyond Idealized Conditions: Limits and Improvements in Detection Power."] },
       { title: "Lecturer", lane: "Teaching", start: 2023 + 8 / 12, end: 2026 + 7 / 12, period: "2023 – 26", dates: "Sep 2023 – Jul 2026",
         points: ["Unsupervised Learning (M.Sc.)", "Data Science (M.Sc.)", "Software Engineering (B.Sc.)", "Environmental Monitoring (B.Sc.)"] },
       { title: "Research Associate, Intelligent Systems Research Group", lane: "Research", start: 2023 + 8 / 12, period: "2023 – now", dates: "Sep 2023 – present",
