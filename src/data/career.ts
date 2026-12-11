@@ -12,7 +12,10 @@ export const organisations: Record<OrgKey, string> = {
   modus: "Modus Consult Gericke",
 };
 
-/** Websites linked from the grey note beside a role on the home page, for roles without a note of their own. */
+/** Short names for the linked note beside a role on the home page. */
+export const organisationShort: Partial<Record<OrgKey, string>> = { hka: "HKA" };
+
+/** Websites linked from the grey note beside a role on the home page. */
 export const organisationSites: Partial<Record<OrgKey, string>> = {
   hka: "https://www.h-ka.de/",
   init: "https://www.initse.com/dede/home/",

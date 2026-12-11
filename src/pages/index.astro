@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FoldEntry from "../components/FoldEntry.astro";
 import FoldSection from "../components/FoldSection.astro";
-import { organisationSites, organisations, stations } from "../data/career";
+import { organisationShort, organisationSites, organisations, stations } from "../data/career";
 import { projects } from "../data/projects";
 import { publications } from "../data/publications";
 import { reports } from "../data/reports";
@@ -31,6 +31,13 @@ const research = [...publications.map((publication) => ({ kind: "paper" as const
 const roles = stations.flatMap((station) => station.roles.map((role) => ({ ...role, org: station.org })))
   .sort((a, b) => b.start - a.start);
 const school = timelineRoles.filter((role) => !role.id);
+
+// The grey text beside a role: its own note, and a link to the group or organisation it was at.
+const roleNote = (role: (typeof roles)[number]) => {
+  if (role.noteHref) return { link: { text: role.note!, href: role.noteHref } };
+  const href = organisationSites[role.org];
+  return { note: role.note, link: href ? { text: organisationShort[role.org] ?? organisations[role.org], href } : undefined };
+};
 
 const span = (entries: { start: number; end?: number }[]) => {
   const from = Math.floor(Math.min(...entries.map((entry) => entry.start)));
@@ -79,7 +86,7 @@ const span = (entries: { start: number; end?: number }[]) => {
 
     <FoldSection id="career" no="03" title="Career" lede="Machine Learning Researcher & Engineer" ordered>
       {roles.map((role) => (
-        <FoldEntry id={`role-${role.org}-${slug(role.title)}`} label={role.end === undefined ? `${Math.floor(role.start)} – now` : role.period} title={role.title} note={role.note ?? (organisationSites[role.org] && organisations[role.org])} noteHref={role.note ? role.noteHref : organisationSites[role.org]}>
+        <FoldEntry id={`role-${role.org}-${slug(role.title)}`} label={role.end === undefined ? `${Math.floor(role.start)} – now` : role.period} title={role.title} {...roleNote(role)}>
           <p>{organisations[role.org]}</p>
           <p class="mute">{role.dates}</p>
           {role.points && <ul class="points">{role.points.map((point) => <li>{point}</li>)}</ul>}
