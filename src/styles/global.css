@@ -64,8 +64,8 @@ main:focus { outline: none; }
 .index .row, .index .erow, .index .det { grid-template-columns: var(--no) var(--key) minmax(0, 1fr) 24px; }
 .row .no { grid-column: 1; color: var(--mute); font-variant-numeric: tabular-nums; transition: color .2s; }
 .row .t { grid-column: 2 / 4; font-size: 20px; line-height: 28px; letter-spacing: -.014em; }
-.row .lede { margin-left: .55em; color: var(--soft); transition: color .2s; }
-.row:hover .lede, .sec.open > h2 .lede { color: var(--mute); }
+.row .lede { margin-left: .55em; color: var(--faint); transition: color .2s; }
+.row:hover .lede, .sec.open > h2 .lede { color: var(--soft); }
 .row .ct { grid-column: 4; justify-self: end; align-self: center; position: relative; width: 13px; height: 13px; color: var(--mute); transition: color .2s; }
 .row:hover .no, .row:hover .ct, .erow:hover .pm, .sec.open > h2 .ct { color: var(--ink); }
 .ct .x { position: absolute; right: 0; top: 50%; width: 13px; height: 13px; margin-top: -6px; opacity: 0; transform: rotate(-45deg); transition: opacity .25s, transform var(--dur) var(--ease); }
