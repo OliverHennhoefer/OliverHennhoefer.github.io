@@ -120,7 +120,7 @@ const degreeTheses = theses.map((item) => ({
   "@type": "Thesis",
   "@id": `${site.url}/#${item.id}`,
   name: item.title,
-  ...(item.lang && { inLanguage: item.lang }),
+  ...(item.original && { alternateName: item.original.title, inLanguage: item.original.lang }),
   inSupportOf: item.degree,
   dateCreated: String(item.year),
   author: { "@id": ids.person },

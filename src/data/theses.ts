@@ -2,10 +2,8 @@
 export type DegreeThesis = {
   id: string;
   title: string;
-  /** Language of the title, when it isn't English. */
-  lang?: string;
-  /** English gloss of a title in another language. */
-  gloss?: string;
+  /** The original title, when the thesis isn't in English: shown in the detail, with its language. */
+  original?: { title: string; lang: string };
   level: "Master" | "Bachelor";
   degree: string;
   year: number;
@@ -26,9 +24,8 @@ export const theses: DegreeThesis[] = [
   },
   {
     id: "bsc-thesis",
-    title: "Statistik und Geoanalyse mit R im hochschulischen Kontext",
-    lang: "de",
-    gloss: "Statistics and geoanalysis with R in higher education.",
+    title: "Statistics and Geoanalysis with R in Higher Education",
+    original: { title: "Statistik und Geoanalyse mit R im hochschulischen Kontext", lang: "de" },
     level: "Bachelor",
     degree: "B.Sc. Spatial Information Management",
     year: 2017,

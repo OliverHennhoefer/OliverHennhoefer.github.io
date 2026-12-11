@@ -70,9 +70,9 @@ const span = (entries: { start: number; end?: number }[]) => {
           <p class="links"><a class="u" href={item.publication.url}>{linkLabel(item.publication.url)} <span class="arrow ne" aria-hidden="true"></span></a></p>
         </FoldEntry>
       ) : item.kind === "thesis" ? (
-        <FoldEntry id={item.thesis.id} label={String(item.year)} title={item.thesis.title} lang={item.thesis.lang} note={`${item.thesis.level}’s Thesis`}>
+        <FoldEntry id={item.thesis.id} label={String(item.year)} title={item.thesis.title} note={`${item.thesis.level}’s Thesis`}>
           {item.thesis.summary && <p>{item.thesis.summary}</p>}
-          {item.thesis.gloss && <p>{item.thesis.gloss}</p>}
+          {item.thesis.original && <p>Original title: <em lang={item.thesis.original.lang}>{item.thesis.original.title}</em></p>}
           <p class="mute">{item.thesis.degree}, {site.affiliation}{item.thesis.host && `. Written at ${item.thesis.host}`}. {item.thesis.year}.</p>
         </FoldEntry>
       ) : (
