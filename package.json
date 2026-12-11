@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
+    "cv": "node scripts/build-cv-pdf.mjs",
     "verify": "node scripts/verify-build.mjs",
     "releases": "node scripts/fetch-releases.mjs"
   },
@@ -27,6 +28,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
+    "playwright-core": "^1.63.0",
     "typescript": "^5.9.3"
   }
 }

@@ -35,6 +35,8 @@ jobs:
         run: npm ci
       - name: Type check and build
         run: npm run build
+      - name: Print the CV to PDF
+        run: npm run cv
       - name: Verify generated pages
         run: npm run verify
       - name: Setup Pages

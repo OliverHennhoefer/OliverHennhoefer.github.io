@@ -1,0 +1,77 @@
+/* CV      The page is the sheet. On screen it sits on the home page's index grid: section name where the
+           number is, years in the key column, text in the title column. In print the same three columns
+           fill an A4 page exactly, with the type scaled so every line breaks where it does on screen.
+   UNITS   Everything inside .cv is in em, so one font size scales the whole sheet. */
+.cv {
+  --cl: var(--no);          /* section name */
+  --ck: var(--key);         /* years */
+  --cb: 40em;               /* text measure: the same on screen and on paper */
+  --cg: var(--gut);
+  font-size: 15px; line-height: 1.6; text-rendering: geometricPrecision;
+}
+/* The section name hangs in the left column, out of the flow, so a section can break across pages. */
+.cv-sec {
+  position: relative; padding: 1.0667em 0 1.4667em calc(var(--cl) + var(--cg)); border-top: 1px solid var(--line);
+}
+.cv-sec:last-child { border-bottom: 1px solid var(--line); }
+.cv-lab { position: absolute; left: 0; top: 1.0667em; width: var(--cl); color: var(--mute); }
+
+/* An entry: years, then a title with a grey note, then its lines. */
+.cv-e { display: grid; grid-template-columns: var(--ck) minmax(0, var(--cb)); column-gap: var(--cg); }
+.cv-e + .cv-e { margin-top: .6667em; }
+.cv-k { color: var(--mute); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cv-e h3 { font-weight: 500; text-wrap: pretty; }
+/* The note stays in one piece: beside the title when it fits, otherwise on the line below. */
+.cv-t { margin-right: .5em; }
+.cv-note { display: inline-block; font-weight: 400; color: var(--mute); }
+.cv-e p, .cv-pts li { text-wrap: pretty; }
+.cv-pts li { position: relative; padding-left: 1.0667em; }
+.cv-pts li::before { content: "–"; position: absolute; left: 0; color: var(--mute); }
+.cv cite { font-style: normal; }
+
+/* Head: name, two lines on the work, contact details in two columns. */
+.cv-head { padding-top: 0; border-top: 0; }
+.cv-head .cv-lab { top: 0; padding-top: .2667em; }
+.cv-head h1 { font-size: 1.3333em; line-height: 1.4; letter-spacing: -.014em; }
+.cv-sum { max-width: calc(var(--ck) + var(--cg) + var(--cb)); margin-top: .5333em; text-wrap: pretty; }
+.cv-contact {
+  display: grid; grid-template-columns: var(--ck) 13.6em 4.2667em minmax(0, 1fr); column-gap: var(--cg);
+  max-width: calc(var(--ck) + var(--cg) + var(--cb)); margin-top: 1.0667em;
+}
+.cv-contact li { display: contents; }
+.cv-download { position: absolute; top: -.2667em; right: 0; }
+
+/* Software: the name sits in the key column, as on the home page. */
+.cv-name { color: var(--ink); font-weight: 500; overflow: visible; }
+
+/* Skills: one run per area, the area in ink and its methods and tools in grey. */
+.cv-skills { max-width: calc(var(--ck) + var(--cg) + var(--cb)); }
+.cv-skills li + li { margin-top: .2667em; }
+.cv-skills h3, .cv-skills p { display: inline; }
+.cv-skills h3 { font-weight: 500; margin-right: .5em; }
+.cv-skills li { text-wrap: pretty; }
+
+/* Narrow screens: the section name moves above its entries, as the number does on the home page. */
+@media screen and (max-width: 1040px) {
+  .cv-sec { padding-left: 0; }
+  .cv-lab, .cv-head .cv-lab { position: static; width: auto; padding-top: 0; margin-bottom: .5333em; }
+  .cv-contact { grid-template-columns: var(--ck) minmax(0, 1fr); }
+}
+@media screen and (max-width: 600px) {
+  .cv-sec { padding: 1.0667em 0 1.6em; }
+  .cv-head { padding-top: 0; }
+  .cv-download { position: static; margin-top: 1.3333em; }
+  .cv-soft { display: block; }
+}
+
+/* Paper: A4 with 15mm side margins leaves 180mm, which the three columns and two gutters (57.2em) fill. */
+@media print {
+  @page { size: A4; margin: 16mm 15mm 18mm; }
+  .cv { --cl: 7.6em; --ck: 6.4em; --cg: 1.6em; font-size: calc(180mm / 57.2); }
+  .doc.cv { margin-top: 0; }
+  .cv-download { display: none; }
+  .cv-e, .cv-skills li, .cv-head { break-inside: avoid; }
+  /* A section starts on a page only when its first two entries fit there. */
+  .cv-body > .cv-e:first-child { break-after: avoid; }
+  .cv-sec:last-child { border-bottom: 0; }
+}

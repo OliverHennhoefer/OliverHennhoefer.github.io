@@ -36,6 +36,8 @@ jobs:
         run: npm ci
       - name: Build
         run: npx astro build
+      - name: Print the CV to PDF
+        run: npm run cv
       - name: Check links
         id: lychee
         uses: lycheeverse/lychee-action@v2
