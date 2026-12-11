@@ -1,9 +1,12 @@
 ---
-// One line of a section: a quiet key and the title. The line unfolds its detail.
-type Props = { id: string; title: string; label?: string };
-const { id, title, label = "" } = Astro.props;
+// One line of a section: a quiet key, the title and an optional grey note and link. The line unfolds its detail.
+// A link can't sit inside the button, so it rides on an overlay of the same grid. Both layers hold the same
+// title, note and link text, so they wrap identically; the button shows the title and note, the overlay shows
+// the link, and only the link takes clicks.
+type Props = { id: string; title: string; label?: string; note?: string; link?: { text: string; href: string } };
+const { id, title, label = "", note, link } = Astro.props;
 ---
 <li class="it" id={id}>
-  <h3><button class="erow grid" type="button" aria-expanded="false" aria-controls={`d-${id}`}><span class="key">{label}</span><span class="t">{title}</span><i class="pm" aria-hidden="true"></i></button></h3>
+  <h3><button class="erow grid" type="button" aria-expanded="false" aria-controls={`d-${id}`}><span class="key">{label}</span><span class="t">{title}{note && <span class="note">{note}</span>}{link && <span class="note ph" aria-hidden="true">{link.text}<span class="arrow">↗</span></span>}</span><i class="pm" aria-hidden="true"></i></button>{link && <span class="erow grid ov"><span class="key"></span><span class="t"><span class="ghost" aria-hidden="true">{title}{note && <span class="note">{note}</span>}</span><a class="note" href={link.href}>{link.text}<span class="arrow">↗</span></a></span></span>}</h3>
   <div class="panel det grid" id={`d-${id}`}><div><slot /></div></div>
 </li>
