@@ -53,7 +53,7 @@ const span = (entries: { start: number; end?: number }[]) => {
         <p class="mute">Working title. PhD, {site.researchGroup}, {site.affiliation}. Since Sep 2023.</p>
       </FoldEntry>
       {timelineProjects.map((project) => (
-        <FoldEntry id={`project-${slug(project.title)}`} label="Project" title={project.title}>
+        <FoldEntry id={`project-${slug(project.title)}`} label="Project" title={project.title} note={project.topic}>
           <p class="mute">Funded research project on {project.topic.toLowerCase()}, {project.period}.</p>
           {project.title === "BiFlex-Industrie" && <>
             <p>Lead developer of off-key, the project’s platform for online anomaly detection, first applied to bidirectional charging infrastructure.</p>
