@@ -19,6 +19,8 @@ exclude = [
   '^https?://(www\.)?linkedin\.com/',
   '^https?://(www\.)?(x|twitter)\.com/',
   '^https?://scholar\.google\.com/',
+  # The off-key documentation is not published on GitHub Pages yet (404); drop this once it is.
+  '^https://datadrivensustainabilitysolutions\.github\.io/off-key/',
   # The site's own pages are checked against the build by `npm run verify`.
   '^https?://oliverhennhoefer\.github\.io/',
 ]
