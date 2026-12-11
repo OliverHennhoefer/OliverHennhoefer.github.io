@@ -12,6 +12,11 @@ export const organisations: Record<OrgKey, string> = {
   modus: "Modus Consult Gericke",
 };
 
+/** Websites linked from the grey note beside a role on the home page. */
+export const organisationSites: Partial<Record<OrgKey, string>> = {
+  init: "https://www.initse.com/dede/home/",
+};
+
 export type Role = {
   title: string;
   lane: Lane;

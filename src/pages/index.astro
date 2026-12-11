@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FoldEntry from "../components/FoldEntry.astro";
 import FoldSection from "../components/FoldSection.astro";
-import { organisations, stations } from "../data/career";
+import { organisationSites, organisations, stations } from "../data/career";
 import { projects } from "../data/projects";
 import { publications } from "../data/publications";
 import { reports } from "../data/reports";
@@ -79,7 +79,7 @@ const span = (entries: { start: number; end?: number }[]) => {
 
     <FoldSection id="career" no="03" title="Career" lede="Machine Learning Researcher & Engineer" ordered>
       {roles.map((role) => (
-        <FoldEntry id={`role-${role.org}-${slug(role.title)}`} label={role.end === undefined ? `${Math.floor(role.start)} – now` : role.period} title={role.title} note={role.note}>
+        <FoldEntry id={`role-${role.org}-${slug(role.title)}`} label={role.end === undefined ? `${Math.floor(role.start)} – now` : role.period} title={role.title} note={role.note ?? (organisationSites[role.org] && organisations[role.org])} noteHref={role.note ? undefined : organisationSites[role.org]}>
           <p>{organisations[role.org]}</p>
           <p class="mute">{role.dates}</p>
           {role.points && <ul class="points">{role.points.map((point) => <li>{point}</li>)}</ul>}

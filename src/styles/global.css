@@ -92,6 +92,12 @@ html.js .open > .det, html.js .closing > .det, html:not(.js) .det { display: gri
 .erow .note { margin-left: .5em; color: var(--hint); transition: color .2s; }
 .erow:hover .note, .it.open > h3 .note { color: var(--faint); }
 .it.open > h3 .t, .it.closing > h3 .t { white-space: normal; text-wrap: pretty; }
+.it h3 { position: relative; }
+.erow.ov { position: absolute; inset: 0; pointer-events: none; }
+.ov .ghost, .erow .ph { visibility: hidden; }
+.ov a.note { pointer-events: auto; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.it h3:hover .ov .note { color: var(--faint); }
+.ov a.note:hover { color: var(--soft); text-decoration: underline; }
 /* Software: flat rows that link straight to the code, the name in ink and a short grey description. */
 .it.flat .t { white-space: normal; text-wrap: pretty; }
 .it.flat .nm { margin-right: .55em; }
