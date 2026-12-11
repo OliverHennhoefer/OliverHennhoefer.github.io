@@ -12,9 +12,13 @@ export const organisations: Record<OrgKey, string> = {
   modus: "Modus Consult Gericke",
 };
 
-/** Websites linked from the grey note beside a role on the home page. */
+/** Websites linked from the grey note beside a role on the home page, for roles without a note of their own. */
 export const organisationSites: Partial<Record<OrgKey, string>> = {
+  hka: "https://www.h-ka.de/",
   init: "https://www.initse.com/dede/home/",
+  disy: "https://www.disy.net/",
+  ionos: "https://www.ionos.de/",
+  modus: "https://www.modusconsult.net/",
 };
 
 export type Role = {
@@ -25,8 +29,9 @@ export type Role = {
   period: string;
   /** Exact range as on the CV, for the home page detail. */
   dates: string;
-  /** A quiet grey note beside the title on the home page. */
+  /** A quiet grey note beside the title on the home page, linked when noteHref is set. */
   note?: string;
+  noteHref?: string;
   /** CV bullet points. */
   points?: string[];
   /** Leave out of the timeline when another bar already covers the period. */
@@ -49,7 +54,7 @@ export const stations: Station[] = [
         points: ["Working title: Conformal Anomaly Detection Beyond Idealized Conditions: Limits and Improvements in Detection Power."] },
       { title: "Lecturer", note: "6 Semesters", lane: "Teaching", start: 2023 + 8 / 12, end: 2026 + 7 / 12, period: "2023 – 26", dates: "Sep 2023 – Jul 2026",
         points: ["Unsupervised Learning (M.Sc.)", "Data Science (M.Sc.)", "Software Engineering (B.Sc.)", "Environmental Monitoring (B.Sc.)"] },
-      { title: "Research Associate, Intelligent Systems Research Group", lane: "Research", start: 2023 + 8 / 12, period: "2023 – now", dates: "Sep 2023 – present",
+      { title: "Research Associate", note: "Intelligent Systems Research Group", noteHref: "https://www.h-ka.de/en/isrg", lane: "Research", start: 2023 + 8 / 12, period: "2023 – now", dates: "Sep 2023 – present",
         points: [
           "Research on uncertainty quantification for anomaly detection in data streams, with a focus on conformal inference and statistical error control.",
           "Lead developer of off-key within BiFlex-Industrie: set technical direction and priorities, write most of the code, and supervise student contributors.",
