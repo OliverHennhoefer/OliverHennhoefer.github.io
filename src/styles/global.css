@@ -10,7 +10,7 @@
   --ink: #131416;
   --mute: #73757c;
   --soft: #9a9ca2;
-  --faint: #a9abb1;
+  --faint: #a9abb1; --hint: #c0c2c7;
   --line: #e7e8eb;
   /* Ink of the footer engraving. One value recolours the whole drawing, e.g. #1f3fa8 for ultramarine. */
   --art: #7c7f86;
@@ -64,6 +64,8 @@ main:focus { outline: none; }
 .index .row, .index .erow, .index .det { grid-template-columns: var(--no) var(--key) minmax(0, 1fr) 24px; }
 .row .no { grid-column: 1; color: var(--mute); font-variant-numeric: tabular-nums; transition: color .2s; }
 .row .t { grid-column: 2 / 4; font-size: 20px; line-height: 28px; letter-spacing: -.014em; }
+.row .lede { margin-left: .55em; color: var(--hint); transition: color .2s; }
+.row:hover .lede, .sec.open > h2 .lede { color: var(--faint); }
 .row .ct { grid-column: 4; justify-self: end; align-self: center; position: relative; width: 13px; height: 13px; color: var(--mute); transition: color .2s; }
 .row:hover .no, .row:hover .ct, .erow:hover .pm, .sec.open > h2 .ct { color: var(--ink); }
 .ct .x { position: absolute; right: 0; top: 50%; width: 13px; height: 13px; margin-top: -6px; opacity: 0; transform: rotate(-45deg); transition: opacity .25s, transform var(--dur) var(--ease); }
@@ -172,6 +174,7 @@ html.js .open > .det, html.js .closing > .det, html:not(.js) .det { display: gri
   .icons { grid-column: 6 / 13; gap: 14px; }
   .index { margin-top: clamp(72px, 17vh, 160px); }
   .row { padding: 17px 0 18px; }
+  .row .lede { display: block; margin: 2px 0 0; font-size: 15px; line-height: 22px; letter-spacing: 0; }
   .index .row, .index .erow, .index .det { grid-template-columns: var(--key) minmax(0, 1fr) 16px; }
   .erow .t { padding-right: 12px; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
   .it.open > h3 .t, .it.closing > h3 .t { -webkit-line-clamp: unset; }
