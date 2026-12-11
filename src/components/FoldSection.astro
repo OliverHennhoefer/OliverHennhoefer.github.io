@@ -1,12 +1,13 @@
 ---
 // One numbered section of the home page index, with an optional grey overview line beside the title.
-// The row unfolds its list of entries.
+// The row unfolds its list of entries. The plain spaces keep the heading text readable to crawlers and screen
+// readers ("01 Research Unsupervised…"); between grid items, or in a zero-size .gap, they change nothing on screen.
 type Props = { id: string; no: string; title: string; lede?: string; ordered?: boolean };
 const { id, no, title, lede, ordered = false } = Astro.props;
 const List = ordered ? "ol" : "ul";
 ---
 <section class="sec" id={id}>
-  <h2><button class="row grid" type="button" aria-expanded="false" aria-controls={`p-${id}`}><span class="no">{no}</span><span class="t">{title}{lede && <span class="lede">{lede}</span>}</span><span class="ct"><i class="x" aria-hidden="true"></i></span></button></h2>
+  <h2><button class="row grid" type="button" aria-expanded="false" aria-controls={`p-${id}`}><span class="no">{no}</span>{" "}<span class="t">{title}{lede && <><span class="gap">&nbsp;</span><span class="lede">{lede}</span></>}</span><span class="ct"><i class="x" aria-hidden="true"></i></span></button></h2>
   <div class="panel" id={`p-${id}`}>
     <List class="list"><slot /></List>
   </div>
