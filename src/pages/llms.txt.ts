@@ -35,6 +35,7 @@ export const GET: APIRoute = () => {
     `- [Google Scholar](${site.socials.scholar})`,
     `- [alphaXiv](${site.socials.alphaxiv})`,
     `- [GitHub](${site.socials.github})`,
+    `- [Kaggle](${site.socials.kaggle})`,
     `- [LinkedIn](${site.socials.linkedin})`,
     `- [X](${site.socials.x})`,
     ...site.identities.map((href) => `- [${new URL(href).hostname}](${href})`),
