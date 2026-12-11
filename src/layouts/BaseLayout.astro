@@ -1,7 +1,8 @@
 ---
 import "../styles/global.css";
-import { ids, person, profileLinks, researchGraph, university, website } from "../seo";
+import { ids, person, profileLinks, researchGraph, researchGroup, university, website } from "../seo";
 import Icon from "../components/Icon.astro";
+import { lastModified } from "../lastmod";
 import { site } from "../site";
 
 type Props = {
@@ -30,7 +31,7 @@ const ogType = type === "article" ? "article" : canonical === "/" ? "profile" : 
 const articleSchemaType = canonical.startsWith("/reports/") ? "Report" : "BlogPosting";
 const structuredData = {
   "@context": "https://schema.org",
-  "@graph": [person, university, website, {
+  "@graph": [person, university, researchGroup, website, {
     "@type": type === "article" ? articleSchemaType : isProfile ? "ProfilePage" : "WebPage",
     "@id": canonicalUrl, url: canonicalUrl, name: pageTitle, description, inLanguage: "en",
     isPartOf: { "@id": ids.website },
@@ -38,7 +39,7 @@ const structuredData = {
       headline: title, image: imageUrl, author: { "@id": person["@id"] },
       datePublished: publishDate?.toISOString(),
       dateModified: (updatedDate ?? publishDate)?.toISOString(),
-    } : isProfile ? { mainEntity: { "@id": person["@id"] }, about: { "@id": person["@id"] } } : {}),
+    } : isProfile ? { mainEntity: { "@id": person["@id"] }, about: { "@id": person["@id"] }, dateModified: lastModified } : {}),
   }, ...(isProfile ? researchGraph : [])],
 };
 // The top line: CV download first, then the profiles, then email.
@@ -93,6 +94,8 @@ const profiles = [
     <meta name="twitter:image" content={imageUrl} />
     <meta name="twitter:image:alt" content={imageAlt} />
     <meta name="theme-color" content="#ffffff" />
+    {site.verification.google && <meta name="google-site-verification" content={site.verification.google} />}
+    {site.verification.bing && <meta name="msvalidate.01" content={site.verification.bing} />}
     {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")} />}
   </head>
   <body>

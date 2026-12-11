@@ -61,7 +61,7 @@ export const stations: Station[] = [
         points: [
           "Research on uncertainty quantification for anomaly detection in data streams, with a focus on conformal inference and statistical error control.",
           "Lead developer of off-key within BiFlex-Industrie: set technical direction and priorities, write most of the code, and supervise student contributors.",
-          "Author of the open-source Python packages nonconform, online-fdr and aberrant.",
+          "Author of the open-source Python packages nonconform and aberrant.",
         ] },
     ],
   },

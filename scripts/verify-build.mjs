@@ -33,6 +33,11 @@ for (const [file, html] of documents) {
     continue;
   }
   assert.equal([...html.matchAll(/<h1(?:\s|>)/g)].length, 1, `${route}: expected one main heading`);
+  // Headings read once, with spaces between their parts (hidden layout copies are drawn by CSS, not written).
+  for (const [, inner] of html.matchAll(/<h[23][^>]*>(.*?)<\/h[23]>/gs)) {
+    const text = inner.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|\s+/g, ' ').trim();
+    assert(!/(?:^| )(\S+(?: \S+)*) \1(?: |$)/.test(text), `${route}: heading repeats itself: ${text}`);
+  }
   assert(!/pacakge|\[Replace this|to be completed|\[from\]/.test(html), `${route}: unfinished content`);
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id);
   assert.equal(new Set(ids).size, ids.length, `${route}: duplicate IDs`);
@@ -75,6 +80,7 @@ for (const [file, html] of documents) {
     if (route === '/' || route === '/cv/') {
       assert(graph.some((item) => item['@type'] === 'ProfilePage' && item.mainEntity?.['@id'] === person['@id']), `${route}: ProfilePage must point to Person`);
       assert(graph.some((item) => item['@type'] === 'ScholarlyArticle'), `${route}: publications missing from structured data`);
+      assert(graph.some((item) => item['@type'] === 'ProfilePage' && item.dateModified), `${route}: ProfilePage needs dateModified`);
     }
     if (route.startsWith('/blog/') && route !== '/blog/') {
       assert(graph.some((item) => item['@type'] === 'BlogPosting' && item.author?.['@id'] && item.datePublished));

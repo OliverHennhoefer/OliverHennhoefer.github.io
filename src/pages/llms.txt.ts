@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { projects } from "../data/projects";
 import { publications } from "../data/publications";
+import { timelineProjects } from "../data/timeline";
 import { site } from "../site";
 
 // A plain-text profile for AI assistants and answer engines (https://llmstxt.org).
@@ -13,6 +14,7 @@ export const GET: APIRoute = () => {
     "",
     `- PhD working title: "${site.thesis}"`,
     `- Research group: ${site.researchGroup}, ${site.affiliation}`,
+    ...timelineProjects.map((project) => `- Funded research project: ${project.url ? `[${project.title}](${project.url})` : project.title} (${project.topic}, ${project.period})`),
     `- Teaching: lecturer 2023–2026 for Unsupervised Learning and Data Science (M.Sc.) and Software Engineering and Environmental Monitoring (B.Sc.); earlier student research assistant teaching statistics with R (2018–2021)`,
     `- Research topics: ${site.knowsAbout.join(", ")}`,
     `- Previously: machine learning software engineer at INIT Group (passenger demand prediction for public transport)`,
@@ -39,7 +41,10 @@ export const GET: APIRoute = () => {
     "",
     "## Research software",
     "",
-    ...projects.map((project) => `- [${project.name}](${project.links[0].href}): ${project.description} Role: ${project.role}.`),
+    ...projects.map((project) => {
+      const home = project.kind === "web app" ? project.links.find(({ label }) => label === "Website")?.href : undefined;
+      return `- [${project.name}](${home ?? project.links[0].href}): ${project.description} Role: ${project.role}.`;
+    }),
     "",
     "## Publications",
     "",
