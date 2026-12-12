@@ -39,7 +39,12 @@
   max-width: calc(var(--ck) + var(--cg) + var(--cb)); margin-top: 1.0667em;
 }
 .cv-contact li { display: contents; }
-.cv-download { position: absolute; top: -.2667em; right: 0; }
+/* The PDF link sits under the section name, quiet until hovered, so it reads as part of the sheet. */
+.cv-download { display: inline-block; margin-top: .2667em; color: var(--mute); white-space: nowrap; transition: color .15s; }
+.cv-download:hover, .cv-download:focus-visible { color: var(--ink); }
+.arrow.dn { display: inline-block; width: .6em; height: .6em; margin-left: .3em; vertical-align: .02em; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 1v8M1.6 5.6 5 9l3.4-3.4' fill='none' stroke='%23000' stroke-width='1.25'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 1v8M1.6 5.6 5 9l3.4-3.4' fill='none' stroke='%23000' stroke-width='1.25'/%3E%3C/svg%3E") center / contain no-repeat; }
 
 /* Software: the name sits in the key column, as on the home page. */
 .cv-name { color: var(--ink); font-weight: 500; overflow: visible; }
@@ -56,11 +61,15 @@
   .cv-sec { padding-left: 0; }
   .cv-lab, .cv-head .cv-lab { position: static; width: auto; padding-top: 0; margin-bottom: .5333em; }
   .cv-contact { grid-template-columns: var(--ck) minmax(0, 1fr); }
+  /* The section name moves above, so the PDF link goes to the right end of its line. */
+  .cv-head .cv-lab { display: flex; justify-content: space-between; align-items: baseline; gap: var(--cg); }
+  .cv-download { margin-top: 0; }
 }
 @media screen and (max-width: 600px) {
   .cv-sec { padding: 1.0667em 0 1.6em; }
   .cv-head { padding-top: 0; }
-  .cv-download { position: static; margin-top: 1.3333em; }
+  /* Too narrow for title and note side by side: the note always takes its own line, never a broken title's tail. */
+  .cv-note { display: block; }
   .cv-soft { display: block; }
 }
 

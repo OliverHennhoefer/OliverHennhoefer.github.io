@@ -39,6 +39,8 @@ export type Role = {
   points?: string[];
   /** Wording for the CV alone, where it should differ from the home page detail. */
   cv?: string[];
+  /** A shorter title for the CV, where the full one would push the grey note onto its own line. */
+  cvTitle?: string;
   /** Leave out of the timeline when another bar already covers the period. */
   hideBar?: boolean;
 };
@@ -112,7 +114,8 @@ export const stations: Station[] = [
     org: "hka",
     period: "2018 – 2021",
     roles: [
-      { title: "Student Research Assistant: Statistics with R", lane: "Teaching", start: 2018 + 9 / 12, end: 2021, period: "2018 – 21", dates: "Oct 2018 – Jan 2021" },
+      { title: "Student Research Assistant: Statistics with R", lane: "Teaching", start: 2018 + 9 / 12, end: 2021, period: "2018 – 21", dates: "Oct 2018 – Jan 2021",
+        cvTitle: "Student Research Assistant", cv: ["Statistics with R"] },
       { title: "M.Sc. Geomatics", lane: "Education", start: 2018, end: 2020 + 8 / 12, period: "2018 – 20", dates: "2018 – 2020",
         points: [
           "Thesis: Anomaly Detection in Precision Farming with R.",
