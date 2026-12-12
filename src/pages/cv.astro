@@ -15,6 +15,7 @@ const pdfPath = "/cv/oliver-hennhoefer-cv.pdf";
 
 const roles = stations.flatMap((station) => station.roles.map((role) => ({
   ...role,
+  title: role.cvTitle ?? role.title,
   key: role.end === undefined ? `${Math.floor(role.start)} – now` : role.period,
   place: [role.note, organisations[station.org]].filter(Boolean).join(", "),
   lines: role.cv ?? role.points ?? [],
@@ -46,14 +47,16 @@ const updated = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", 
   <article class="doc cv">
     <style is:inline set:html={`@media print { @page { @bottom-left { content: "${site.author} · Curriculum vitae · ${updated}"; font: 400 7.5pt Geist, Helvetica, Arial, sans-serif; color: #9a9ca2; } @bottom-right { content: counter(page) " / " counter(pages); font: 400 7.5pt Geist, Helvetica, Arial, sans-serif; color: #9a9ca2; } } }`}></style>
     <header class="cv-sec cv-head">
-      <p class="cv-lab">Curriculum vitae</p>
+      <div class="cv-lab">
+        <p>Curriculum vitae</p>
+        <a class="cv-download" href={pdfPath} download>Download PDF<span class="arrow dn" aria-hidden="true"></span></a>
+      </div>
       <div class="cv-body">
         <h1>{site.author}</h1>
         <p class="cv-sum">PhD candidate and research associate working on conformal anomaly detection: distribution-free uncertainty quantification and statistical error control for unsupervised and streaming data. Author of the open-source Python packages nonconform and aberrant.</p>
         <ul class="cv-contact">
           {contact.map(({ label, text, href }) => <li><span class="cv-k">{label}</span>{" "}{href ? <a href={href}>{text}</a> : <span>{text}</span>}</li>)}
         </ul>
-        <a class="button cv-download" href={pdfPath} download>Download PDF</a>
       </div>
     </header>
 
