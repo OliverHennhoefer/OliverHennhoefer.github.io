@@ -48,6 +48,7 @@ const profiles = [
   { href: site.socials.github, label: "GitHub", icon: "github" },
   { href: site.socials.kaggle, label: "Kaggle", icon: "kaggle" },
   { href: site.socials.scholar, label: "Google Scholar", icon: "scholar" },
+  { href: site.socials.orcid, label: "ORCID", icon: "orcid" },
   { href: site.socials.alphaxiv, label: "alphaXiv", icon: "alphaxiv" },
   { href: site.socials.linkedin, label: "LinkedIn", icon: "linkedin" },
   { href: site.socials.x, label: "X", icon: "x" },
@@ -102,9 +103,9 @@ const profiles = [
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="page">
-      <header class="top grid">
+      <header class="top">
         {home ? <h1 class="name">{site.author}</h1> : <a class="name" href="/">{site.author}</a>}
-        <nav class="icons" aria-label="Profiles">
+        <nav class="icons" aria-label="Profiles" style={`--n: ${profiles.length}`}>
           {profiles.map(({ href, label, icon }) => <a href={href} aria-label={label} title={label}><Icon name={icon} /></a>)}
         </nav>
       </header>

@@ -38,8 +38,9 @@ const contact = [
   { label: "GitHub", text: bare(site.socials.github), href: site.socials.github },
   { label: "Web", text: bare(site.url), href: `${site.url}/` },
   { label: "LinkedIn", text: bare(site.socials.linkedin), href: site.socials.linkedin },
-  { label: "Based in", text: site.location },
   { label: "Scholar", text: "scholar.google.com", href: site.socials.scholar },
+  { label: "ORCID", text: bare(site.socials.orcid), href: site.socials.orcid },
+  { label: "Based in", text: site.location },
 ];
 const updated = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(lastModified));
 ---

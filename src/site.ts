@@ -55,6 +55,7 @@ export const site = {
     linkedin: "https://linkedin.com/in/oliver-hennhoefer",
     x: "https://x.com/OHennhoefer",
     scholar: "https://scholar.google.com/citations?user=Q6W4KREAAAAJ&hl=de",
+    orcid: "https://orcid.org/0000-0001-9834-4685",
     alphaxiv: "https://www.alphaxiv.org/@oliver-hennhofer",
   },
   /**
@@ -62,6 +63,6 @@ export const site = {
    * Each renders as an invisible <meta> tag once set.
    */
   verification: { google: "", bing: "" },
-  /** Profiles only used for identity links (JSON-LD sameAs, rel="me"), not shown in the page. Add ORCID here once registered. */
+  /** Profiles only used for identity links (JSON-LD sameAs, rel="me"), not shown in the page. */
   identities: [] as string[],
 };
