@@ -159,7 +159,10 @@ html.js .open > .det, html.js .closing > .det, html:not(.js) .det { display: gri
    Without the script, or with reduced motion, --p stays 1 and the picture is simply finished. */
 .alps {
   --p: 1; position: relative; overflow: hidden; flex: none;
-  height: max(33.33vw, 240px); margin-top: clamp(24px, 4vw, 56px);
+  --h: max(33.33vw, 240px); --m: clamp(24px, 4vw, 56px);
+  /* The gap the eye reads runs from the last rule to the peak: the 36px Impressum line, the margin, and
+     the empty sky above the peak (21% of the picture's height). The margin takes a fifth of it back. */
+  height: var(--h); margin-top: calc(var(--m) - .2 * (36px + var(--m) + .21 * var(--h)));
 }
 .alps-l {
   position: absolute; inset: 0; background: 45% 100% / cover no-repeat;
