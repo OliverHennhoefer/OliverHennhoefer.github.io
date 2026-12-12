@@ -33,6 +33,7 @@ export const GET: APIRoute = () => {
     "## Profiles",
     "",
     `- [Google Scholar](${site.socials.scholar})`,
+    `- [ORCID](${site.socials.orcid})`,
     `- [alphaXiv](${site.socials.alphaxiv})`,
     `- [GitHub](${site.socials.github})`,
     `- [Kaggle](${site.socials.kaggle})`,

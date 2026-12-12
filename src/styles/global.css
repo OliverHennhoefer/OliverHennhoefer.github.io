@@ -56,9 +56,10 @@ em { font-style: italic; }
 main:focus { outline: none; }
 
 /* ── The top line: name left, profiles right ──────────── */
-.top { padding-top: 32px; align-items: center; }
-.top .name { grid-column: 1 / 7; font-weight: 500; white-space: nowrap; }
-.icons { grid-column: 7 / 13; display: flex; gap: 18px; align-items: center; justify-content: flex-end; height: 24px; }
+/* The icons keep their spacing (--ig) while there is room; on a narrow phone the row shrinks and the gaps close up, so it never runs into the name. */
+.top { display: flex; justify-content: space-between; align-items: center; gap: var(--gut); padding-top: 32px; }
+.top .name { flex-shrink: 0; font-weight: 500; white-space: nowrap; }
+.icons { --ig: 18px; flex: 0 1 calc(var(--n) * 15px + (var(--n) - 1) * var(--ig)); display: flex; align-items: center; justify-content: space-between; height: 24px; }
 .icons a { display: block; flex-shrink: 0; color: var(--soft); transition: color .2s; }
 .icons a:hover, .icons a:focus-visible { color: var(--ink); }
 .icons svg { display: block; width: 15px; height: 15px; }
@@ -188,8 +189,7 @@ html.js .open > .det, html.js .closing > .det, html:not(.js) .det { display: gri
 @media (max-width: 600px) {
   :root { --pad: 20px; --gut: 16px; --key: 88px; }
   .top { padding-top: 20px; }
-  .top .name { grid-column: 1 / 6; }
-  .icons { grid-column: 6 / 13; gap: 14px; }
+  .icons { --ig: 14px; }
   .index { margin-top: clamp(72px, 17vh, 160px); }
   .row { padding: 17px 0 18px; }
   .row .lede { display: block; margin: 2px 0 0; font-size: 15px; line-height: 22px; letter-spacing: 0; }
