@@ -69,7 +69,7 @@ export const stations: Station[] = [
         ],
         cv: [
           "Research on uncertainty quantification for anomaly detection in data streams: conformal inference and statistical error control.",
-          "Lead developer of aberration.app, the online anomaly detection platform of the funded BiFlex-Industrie project: technical direction, most of the code, and student supervision.",
+          "Lead developer of aberration.app, the agent-first, online anomaly detection platform of the funded BiFlex-Industrie project: technical direction, most of the code, and student supervision.",
           "Author of the open-source Python packages nonconform and aberrant.",
         ] },
     ],
