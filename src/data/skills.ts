@@ -11,7 +11,7 @@ export const skills: Skill[] = [
   },
   {
     area: "Machine Learning",
-    methods: ["Unsupervised Learning", "Anomaly Detection", "Change-Point Detection", "Continual Learning", "Time Series Analysis"],
+    methods: ["Anomaly Detection", "Change-Point Detection", "Continual Learning", "Time Series Analysis", "Forecasting"],
     tools: [],
   },
   {
