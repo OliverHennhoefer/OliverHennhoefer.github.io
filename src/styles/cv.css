@@ -48,7 +48,7 @@
 .cv-head h1, .cv-sum { grid-column: 1; }
 .cv-photo {
   grid-column: 2; grid-row: 1 / span 2; display: block; width: 6.4em; height: auto; aspect-ratio: 1;
-  border-radius: 50%; object-fit: cover; background: var(--line); margin-top: .2667em;
+  border-radius: .8em; object-fit: cover; background: var(--line); margin-top: .2667em;
 }
 .cv-contact { grid-column: 1 / -1; }
 /* The PDF link sits under the section name, quiet until hovered, so it reads as part of the sheet. */
