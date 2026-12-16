@@ -57,11 +57,11 @@ export const stations: Station[] = [
     org: "hka",
     period: "2023 – now",
     roles: [
-      { title: "PhD Candidate", lane: "Education", start: 2023 + 8 / 12, period: "ongoing", dates: "Sep 2023 – present", hideBar: true,
+      { title: "PhD Candidate", note: "Intelligent Systems Research Group", noteHref: "https://www.h-ka.de/en/isrg", lane: "Education", start: 2023 + 8 / 12, period: "ongoing", dates: "Sep 2023 – present", hideBar: true,
         points: ["Working title: Conformal Anomaly Detection Beyond Idealized Conditions: Limits and Improvements in Detection Power."] },
-      { title: "Lecturer", lane: "Teaching", start: 2023 + 8 / 12, end: 2026 + 7 / 12, period: "2023 – 26", dates: "Sep 2023 – Jul 2026",
+      { title: "Lecturer", note: "Faculty of Computer Science and Business Information Systems", noteHref: "https://www.h-ka.de/iwi", lane: "Teaching", start: 2023 + 8 / 12, end: 2026 + 7 / 12, period: "2023 – 26", dates: "Sep 2023 – Jul 2026",
         points: ["Unsupervised Learning (M.Sc.)", "Data Science (M.Sc.)", "Software Engineering (B.Sc.)", "Environmental Monitoring (B.Sc.)"] },
-      { title: "Research Associate", note: "Intelligent Systems Research Group", noteHref: "https://www.h-ka.de/en/isrg", lane: "Research", start: 2023 + 8 / 12, period: "2023 – now", dates: "Sep 2023 – present",
+      { title: "Research Associate", lane: "Research", start: 2023 + 8 / 12, period: "2023 – now", dates: "Sep 2023 – present",
         points: [
           "Research on uncertainty quantification for anomaly detection in data streams, with a focus on conformal inference and statistical error control.",
           "Lead developer of off-key within BiFlex-Industrie: set technical direction and priorities, write most of the code, and supervise student contributors.",
@@ -78,7 +78,7 @@ export const stations: Station[] = [
     org: "init",
     period: "2021 – 2023",
     roles: [
-      { title: "Software Engineer (ML)", lane: "Industry", start: 2022 + 4 / 12, end: 2023 + 8 / 12, period: "2022 – 23", dates: "May 2022 – Sep 2023",
+      { title: "Software Engineer (Machine Learning)", lane: "Industry", start: 2022 + 4 / 12, end: 2023 + 8 / 12, period: "2022 – 23", dates: "May 2022 – Sep 2023",
         points: [
           "Built a cloud-based, real-time application for public transport.",
           "Sole responsibility for the machine-learning pipeline predicting passenger numbers.",
