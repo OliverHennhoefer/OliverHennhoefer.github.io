@@ -15,7 +15,7 @@ export const skills: Skill[] = [
     tools: [],
   },
   {
-    area: "Deep Learning & LLMs",
+    area: "AI Engineering",
     methods: ["LoRA", "MCP Servers"],
     tools: [{ name: "PyTorch", icon: "pytorch" }, { name: "Hugging Face", icon: "huggingface" }],
   },
@@ -40,12 +40,12 @@ export const skills: Skill[] = [
     tools: [{ name: "FastAPI", icon: "fastapi" }, { name: "React", icon: "react" }, { name: "SvelteKit", icon: "svelte" }, { name: "Astro", icon: "astro" }, { name: "OAuth", icon: "key" }],
   },
   {
-    area: "Cloud & Infrastructure",
+    area: "Platform Engineering",
     methods: ["Infrastructure as Code"],
     tools: [{ name: "Cloudflare", icon: "cloudflare" }, { name: "Docker", icon: "docker" }, { name: "Ansible", icon: "ansible" }, { name: "Traefik", icon: "traefik" }, { name: "Tailscale", icon: "tailscale" }, { name: "Linux", icon: "linux" }, { name: "Prometheus" }, { name: "Grafana", icon: "grafana" }, { name: "Loki", icon: "loki" }],
   },
   {
-    area: "DevOps",
+    area: "Software Engineering",
     methods: ["CI/CD", "Package Development"],
     tools: [{ name: "Git", icon: "git" }, { name: "GitHub Actions", icon: "githubactions" }, { name: "pytest", icon: "pytest" }, { name: "Vitest", icon: "vitest" }, { name: "Playwright" }, { name: "uv", icon: "uv" }, { name: "PyPI", icon: "pypi" }],
   },
