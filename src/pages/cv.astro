@@ -54,7 +54,7 @@ const updated = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", 
       </div>
       <div class="cv-body">
         <h1>{site.author}</h1>
-        <img class="cv-photo" src="/img/cv-portrait.jpg" width="360" height="360" alt={`Portrait of ${site.author}`} decoding="async">
+        <img class="cv-photo" src="/img/cv-portrait.jpg" width="600" height="600" alt={`Portrait of ${site.author}`} decoding="async">
         <p class="cv-sum">PhD candidate and research associate working on conformal anomaly detection: distribution-free uncertainty quantification and statistical error control for unsupervised and streaming data. Author of the open-source Python packages nonconform and aberrant.</p>
         <ul class="cv-contact">
           {contact.map(({ label, text, href }) => <li><span class="cv-k">{label}</span>{" "}{href ? <a href={href}>{text}</a> : <span>{text}</span>}</li>)}

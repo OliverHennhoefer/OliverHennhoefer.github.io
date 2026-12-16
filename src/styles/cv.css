@@ -68,6 +68,16 @@
 .cv-skills h3 { font-weight: 500; margin-right: .5em; }
 .cv-skills li { text-wrap: pretty; }
 
+/* Wide screens have room right of the measure: the portrait fills the head's full height there, centred in
+   the free space, and the summary takes the whole measure again. */
+@media screen and (min-width: 1280px) {
+  .cv-head { --cv-end: calc(var(--cl) + var(--cg) + var(--ck) + var(--cg) + var(--cb)); }
+  .cv-head .cv-body { display: block; }
+  .cv-photo {
+    position: absolute; top: .2667em; left: calc(var(--cv-end) + (100% - var(--cv-end)) / 2);
+    width: auto; height: calc(100% - .2667em - 1.4667em - .2667em); margin: 0; transform: translateX(-50%);
+  }
+}
 /* Narrow screens: the section name moves above its entries, as the number does on the home page. */
 @media screen and (max-width: 1040px) {
   .cv-sec { padding-left: 0; }
