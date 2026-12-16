@@ -37,7 +37,7 @@ export const skills: Skill[] = [
   {
     area: "Cloud & Infrastructure",
     methods: ["Infrastructure as Code"],
-    tools: [{ name: "Cloudflare", icon: "cloudflare" }, { name: "Docker", icon: "docker" }, { name: "Ansible", icon: "ansible" }, { name: "Traefik", icon: "traefik" }, { name: "Tailscale", icon: "tailscale" }, { name: "Linux", icon: "linux" }, { name: "Grafana", icon: "grafana" }, { name: "Loki", icon: "loki" }],
+    tools: [{ name: "Cloudflare", icon: "cloudflare" }, { name: "Docker", icon: "docker" }, { name: "Ansible", icon: "ansible" }, { name: "Traefik", icon: "traefik" }, { name: "Tailscale", icon: "tailscale" }, { name: "Linux", icon: "linux" }, { name: "Prometheus" }, { name: "Grafana", icon: "grafana" }, { name: "Loki", icon: "loki" }],
   },
   {
     area: "DevOps",
