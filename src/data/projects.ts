@@ -32,7 +32,7 @@ export const projects: Project[] = [
   },
   {
     name: "nonconform",
-    summary: "Conformal anomaly detection with false discovery rate control.",
+    summary: "Conformal anomaly detection (Python).",
     description: "Conformal anomaly detection in Python: score calibration, false discovery rate control, and sequential change monitoring. Integrates with scikit-learn, PyOD, and custom detectors.",
     role: "Python · Conformal inference",
     kind: "research software",
@@ -46,7 +46,7 @@ export const projects: Project[] = [
   },
   {
     name: "aberrant",
-    summary: "Streaming anomaly detection with 30+ online detectors.",
+    summary: "Streaming anomaly detection models and production tooling (Python).",
     description: "Online anomaly detection for streaming data. Python methods and tooling for identifying unusual observations as a stream unfolds.",
     role: "Python · Streaming",
     kind: "research software",
