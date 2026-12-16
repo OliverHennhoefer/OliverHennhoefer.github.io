@@ -32,7 +32,12 @@ export const skills: Skill[] = [
   {
     area: "Data Engineering",
     methods: ["Event-Driven Architecture", "Stream Processing"],
-    tools: [{ name: "FastAPI", icon: "fastapi" }, { name: "React", icon: "react" }, { name: "SvelteKit", icon: "svelte" }, { name: "Astro", icon: "astro" }, { name: "PostgreSQL", icon: "postgresql" }, { name: "TimescaleDB", icon: "timescale" }, { name: "SQLite", icon: "sqlite" }, { name: "MQTT", icon: "mqtt" }, { name: "EMQX", icon: "emqx" }, { name: "OAuth", icon: "key" }],
+    tools: [{ name: "PostgreSQL", icon: "postgresql" }, { name: "TimescaleDB", icon: "timescale" }, { name: "SQLite", icon: "sqlite" }, { name: "MQTT", icon: "mqtt" }, { name: "EMQX", icon: "emqx" }],
+  },
+  {
+    area: "Web Development",
+    methods: [],
+    tools: [{ name: "FastAPI", icon: "fastapi" }, { name: "React", icon: "react" }, { name: "SvelteKit", icon: "svelte" }, { name: "Astro", icon: "astro" }, { name: "OAuth", icon: "key" }],
   },
   {
     area: "Cloud & Infrastructure",
