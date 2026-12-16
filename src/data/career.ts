@@ -78,7 +78,7 @@ export const stations: Station[] = [
     org: "init",
     period: "2021 – 2023",
     roles: [
-      { title: "Software Engineer (ML)", lane: "Industry", start: 2022 + 4 / 12, end: 2023 + 8 / 12, period: "2022 – 23", dates: "May 2022 – Sep 2023",
+      { title: "Software Engineer (Machine Learning)", lane: "Industry", start: 2022 + 4 / 12, end: 2023 + 8 / 12, period: "2022 – 23", dates: "May 2022 – Sep 2023",
         points: [
           "Built a cloud-based, real-time application for public transport.",
           "Sole responsibility for the machine-learning pipeline predicting passenger numbers.",
