@@ -21,11 +21,6 @@ export const skills: Skill[] = [
     tools: [{ name: "PyTorch", icon: "pytorch" }, { name: "Hugging Face", icon: "huggingface" }],
   },
   {
-    area: "Geospatial Analysis",
-    methods: ["GIS", "Geostatistics", "Spatial Econometrics"],
-    tools: [{ name: "ArcGIS", icon: "arcgis" }],
-  },
-  {
     area: "Data Engineering",
     methods: ["Data & ML Pipelines", "Stream Processing", "Event-Driven Architecture", "Time-Series Databases"],
     tools: [{ name: "PostgreSQL", icon: "postgresql" }, { name: "FastAPI", icon: "fastapi" }, { name: "MQTT", icon: "mqtt" }],
@@ -34,6 +29,11 @@ export const skills: Skill[] = [
     area: "Software & Platform Engineering",
     methods: ["CI/CD", "Infrastructure as Code", "Observability", "Package Development"],
     tools: [{ name: "Ansible", icon: "ansible" }, { name: "Docker", icon: "docker" }, { name: "Tailscale", icon: "tailscale" }, { name: "Cloudflare", icon: "cloudflare" }, { name: "GitHub Actions", icon: "githubactions" }, { name: "Git", icon: "git" }, { name: "Playwright" }, { name: "pytest", icon: "pytest" }],
+  },
+  {
+    area: "Geospatial Analysis",
+    methods: ["GIS", "Geostatistics", "Spatial Econometrics"],
+    tools: [{ name: "ArcGIS", icon: "arcgis" }],
   },
   {
     area: "Languages",
