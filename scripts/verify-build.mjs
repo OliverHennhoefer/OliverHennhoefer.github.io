@@ -120,7 +120,7 @@ for (const page of ['/career/', '/software/', '/publications/', '/skills/']) {
   const redirect = await readFile(join(root, page, 'index.html'), 'utf8');
   assert.match(redirect, /http-equiv="refresh" content="0;url=\/#[a-z]+"/, `${page} must redirect to a home page section`);
 }
-for (const section of ['research', 'software', 'career', 'skills']) {
+for (const section of ['research', 'career', 'software', 'skills']) {
   assert(home.includes(`<section class="sec" id="${section}">`), `Home page needs the ${section} section`);
 }
 const entries = [...home.matchAll(/<li class="it" id="([^"]+)"/g)].map(([, id]) => id);
