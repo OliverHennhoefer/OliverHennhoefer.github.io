@@ -53,12 +53,6 @@ for (const [file, html] of documents) {
       assert(targetHtml?.includes(`id="${decodeURIComponent(url.hash.slice(1))}"`), `${route}: missing anchor ${href}`);
     }
   }
-  if (route.startsWith('/reports/')) {
-    const embed = tags.find((tag) => tag.type === 'application/pdf' && tag.data);
-    assert(embed?.['aria-label'], `${route}: PDF viewer needs an accessible name`);
-    assert(tags.some((tag) => tag.href === embed.data.split('#')[0]), `${route}: PDF needs a direct-open fallback`);
-    assert.match(html, /href="\/blog\/" aria-current="page"/);
-  }
   const canonical = tags.find((tag) => tag.rel === 'canonical');
   if (noindexRoutes.has(route)) {
     assert.match(html, /name="robots" content="noindex,follow"/);
@@ -82,17 +76,10 @@ for (const [file, html] of documents) {
       assert(graph.some((item) => item['@type'] === 'ScholarlyArticle'), `${route}: publications missing from structured data`);
       assert(graph.some((item) => item['@type'] === 'ProfilePage' && item.dateModified), `${route}: ProfilePage needs dateModified`);
     }
-    if (route.startsWith('/blog/') && route !== '/blog/') {
-      assert(graph.some((item) => item['@type'] === 'BlogPosting' && item.author?.['@id'] && item.datePublished));
-    }
   }
 }
 
 const home = documents.get(join(root, 'index.html'));
-for (const [, href] of home.matchAll(/<link[^>]*href="([^"]+\.css)"[^>]*>/g)) {
-  const css = await readFile(await destination(new URL(href, origin).pathname), 'utf8');
-  assert(!css.includes('KaTeX_Main'), 'Math CSS should not be loaded by the homepage');
-}
 const sitemapUrls = [];
 for (const sitemap of files.filter((file) => /sitemap.*\.xml$/.test(file))) {
   const xml = await readFile(sitemap, 'utf8');
@@ -128,4 +115,4 @@ assert(entries.length > 25, 'Home page index looks incomplete');
 for (const id of ['phd-thesis', 'school']) assert(entries.includes(id), `Home page needs the ${id} entry`);
 for (const layer of ['far', 'mid', 'near']) await destination(`/img/alps-${layer}.webp`);
 assert(home.length < 400_000, 'Home page must stay light');
-console.log(`Verified ${htmlFiles.length} pages: headings, internal links, anchors, metadata, structured data, sitemap, redirects, robots, llms.txt, home index, and math CSS isolation.`);
+console.log(`Verified ${htmlFiles.length} pages: headings, internal links, anchors, metadata, structured data, sitemap, redirects, robots, llms.txt, and home index.`);

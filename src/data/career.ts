@@ -1,8 +1,6 @@
 // Dates are decimal years (month / 12). `end` omitted means ongoing.
 export type OrgKey = "hka" | "init" | "disy" | "ionos" | "modus";
 export type Lane = "Education" | "Industry" | "Research" | "Teaching";
-/** CSS class suffix for each lane's colour. */
-export const laneKey: Record<Lane, "edu" | "ind" | "res" | "tea"> = { Education: "edu", Industry: "ind", Research: "res", Teaching: "tea" };
 
 export const organisations: Record<OrgKey, string> = {
   hka: "Karlsruhe University of Applied Sciences",
@@ -41,15 +39,9 @@ export type Role = {
   cv?: string[];
   /** A shorter title for the CV, where the full one would push the grey note onto its own line. */
   cvTitle?: string;
-  /** Leave out of the timeline when another bar already covers the period. */
-  hideBar?: boolean;
 };
 
 export type Station = { org: OrgKey; period: string; roles: Role[] };
-
-/** Anchor id of a role in the stations list, so timeline bars can link to it. */
-export const roleId = (org: OrgKey, role: Pick<Role, "title">) =>
-  `role-${org}-${role.title.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 
 // Newest first.
 export const stations: Station[] = [
@@ -57,14 +49,14 @@ export const stations: Station[] = [
     org: "hka",
     period: "2023 – now",
     roles: [
-      { title: "PhD Candidate", note: "Intelligent Systems Research Group", noteHref: "https://www.h-ka.de/en/isrg", lane: "Education", start: 2023 + 8 / 12, period: "ongoing", dates: "Sep 2023 – present", hideBar: true,
+      { title: "PhD Candidate", note: "Intelligent Systems Research Group", noteHref: "https://www.h-ka.de/en/isrg", lane: "Education", start: 2023 + 8 / 12, period: "ongoing", dates: "Sep 2023 – present",
         points: ["Working title: Conformal Anomaly Detection Beyond Idealized Conditions: Limits and Improvements in Detection Power."] },
       { title: "Lecturer", note: "Faculty of Computer Science and Business Information Systems", noteHref: "https://www.h-ka.de/iwi", lane: "Teaching", start: 2023 + 8 / 12, end: 2026 + 7 / 12, period: "2023 – 26", dates: "Sep 2023 – Jul 2026",
         points: ["Unsupervised Learning (M.Sc.)", "Data Science (M.Sc.)", "Software Engineering (B.Sc.)", "Environmental Monitoring (B.Sc.)"] },
       { title: "Research Associate", lane: "Research", start: 2023 + 8 / 12, period: "2023 – now", dates: "Sep 2023 – present",
         points: [
           "Research on uncertainty quantification for anomaly detection in data streams, with a focus on conformal inference and statistical error control.",
-          "Lead developer of off-key within BiFlex-Industrie: set technical direction and priorities, write most of the code, and supervise student contributors.",
+          "Lead developer of aberration.app within BiFlex-Industrie: set technical direction and priorities, write most of the code, and supervise student contributors.",
           "Author of the open-source Python packages nonconform and aberrant.",
         ],
         cv: [

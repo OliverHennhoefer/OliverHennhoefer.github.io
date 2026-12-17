@@ -141,7 +141,7 @@ const updated = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", 
         {skills.map((skill) => (
           <li>
             <h3>{skill.area}</h3>{" "}
-            <p class="mute">{dots([...skill.methods, ...skill.tools.map((tool) => tool.name)])}{skill.spoken && <><br />{skill.spoken.map((entry) => entry.replace(/ · (.+)$/, " ($1)")).join(", ")}</>}</p>
+            <p class="mute">{dots([...skill.methods, ...skill.tools])}{skill.spoken && <><br />{skill.spoken.map((entry) => entry.replace(/ · (.+)$/, " ($1)")).join(", ")}</>}</p>
           </li>
         ))}
       </ul>
