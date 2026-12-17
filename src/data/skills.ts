@@ -31,13 +31,13 @@ export const skills: Skill[] = [
   },
   {
     area: "Data Engineering",
-    methods: ["Stream Processing", "Event-Driven Architecture", "Time-Series Databases", "Data & ML Pipelines"],
-    tools: [{ name: "PostgreSQL", icon: "postgresql" }, { name: "MQTT", icon: "mqtt" }, { name: "FastAPI", icon: "fastapi" }],
+    methods: ["Data & ML Pipelines", "Stream Processing", "Event-Driven Architecture", "Time-Series Databases"],
+    tools: [{ name: "PostgreSQL", icon: "postgresql" }, { name: "FastAPI", icon: "fastapi" }, { name: "MQTT", icon: "mqtt" }],
   },
   {
     area: "Software & Platform Engineering",
     methods: ["CI/CD", "Infrastructure as Code", "Observability", "Package Development"],
-    tools: [{ name: "Git", icon: "git" }, { name: "GitHub Actions", icon: "githubactions" }, { name: "pytest", icon: "pytest" }, { name: "Playwright" }, { name: "Docker", icon: "docker" }, { name: "Ansible", icon: "ansible" }, { name: "Cloudflare", icon: "cloudflare" }, { name: "Tailscale", icon: "tailscale" }],
+    tools: [{ name: "Ansible", icon: "ansible" }, { name: "Docker", icon: "docker" }, { name: "Tailscale", icon: "tailscale" }, { name: "Cloudflare", icon: "cloudflare" }, { name: "GitHub Actions", icon: "githubactions" }, { name: "Git", icon: "git" }, { name: "Playwright" }, { name: "pytest", icon: "pytest" }],
   },
   {
     area: "Languages",
