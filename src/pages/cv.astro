@@ -1,150 +1,244 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/cv.css";
-import { organisations, stations, type Lane } from "../data/career";
-import { projects } from "../data/projects";
-import { publications } from "../data/publications";
-import { skills } from "../data/skills";
-import { theses } from "../data/theses";
 import { lastModified } from "../lastmod";
 import { site } from "../site";
 
-// The page is the sheet: one fixed measure in em, so the PDF (scripts/build-cv-pdf.mjs, or the browser's
-// own print) breaks every line where the screen does. Facts come from src/data, like the home page.
 const pdfPath = "/cv/oliver-hennhoefer-cv.pdf";
-
-const roles = stations.flatMap((station) => station.roles.map((role) => ({
-  ...role,
-  title: role.cvTitle ?? role.title,
-  key: role.end === undefined ? `${Math.floor(role.start)} – now` : role.period,
-  place: [role.note, organisations[station.org]].filter(Boolean).join(", "),
-  lines: role.cv ?? role.points ?? [],
-}))).sort((a, b) => b.start - a.start);
-const lane = (...lanes: Lane[]) => roles.filter((role) => lanes.includes(role.lane));
-
-// Each degree with its thesis: the PhD's working title from site.ts, the others from theses.ts.
-const education = lane("Education").map((role) => {
-  const thesis = theses.find((item) => item.degree === role.title);
-  return { ...role, thesis: thesis
-    ? { label: "Thesis", title: thesis.title, after: thesis.original ? "written in German" : "" }
-    : { label: "Working title", title: site.thesis, after: "" } };
-});
-
-// A middle dot that stays with the item before it, so no line starts with one.
-const dots = (items: string[]) => items.join("\u00a0· ");
-const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
-const contact = [
-  { label: "Email", text: site.email, href: `mailto:${site.email}` },
-  { label: "GitHub", text: bare(site.socials.github), href: site.socials.github },
-  { label: "Web", text: bare(site.url), href: `${site.url}/` },
-  { label: "LinkedIn", text: bare(site.socials.linkedin), href: site.socials.linkedin },
-  { label: "Scholar", text: "scholar.google.com", href: site.socials.scholar },
-  { label: "ORCID", text: bare(site.socials.orcid), href: site.socials.orcid },
-  { label: "Based in", text: site.location },
-];
+const pdfPhotoPath = "/cv/oliver-hennhoefer-cv-photo.pdf";
 const updated = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(lastModified));
 ---
-<BaseLayout title="Oliver Hennhöfer — CV" description="CV of Oliver Hennhöfer (Hennhoefer): PhD candidate in unsupervised learning at HKA Karlsruhe. Research, teaching, software and publications." canonical="/cv/">
-  <article class="doc cv">
-    <style is:inline set:html={`@media print { @page { @bottom-left { content: "${site.author} · Curriculum vitae · ${updated}"; font: 400 7.5pt Geist, Helvetica, Arial, sans-serif; color: #9a9ca2; } @bottom-right { content: counter(page) " / " counter(pages); font: 400 7.5pt Geist, Helvetica, Arial, sans-serif; color: #9a9ca2; } } }`}></style>
-    <header class="cv-sec cv-head">
-      <div class="cv-lab">
-        <p>Curriculum vitae</p>
-        <a class="cv-download" href={pdfPath} download>Download PDF<span class="arrow dn" aria-hidden="true"></span></a>
+<BaseLayout title={site.title} description="CV of Oliver Hennhöfer (Hennhoefer): Machine Learning Researcher & Engineer at HKA Karlsruhe. Research, teaching, software and publications." canonical="/cv/">
+  <section class="cv-viewer" aria-label="Curriculum vitae viewer">
+    <header class="cv-bar">
+      <div class="cv-title">
+        <h1>Curriculum Vitae</h1>
+        <p class="cv-meta">Updated {updated}</p>
       </div>
-      <div class="cv-body">
-        <h1>{site.author}</h1>
-        <img class="cv-photo" src="/img/cv-portrait.jpg" width="600" height="600" alt={`Portrait of ${site.author}`} decoding="async">
-        <p class="cv-sum">PhD candidate and research associate working on conformal anomaly detection: distribution-free uncertainty quantification and statistical error control for unsupervised and streaming data. Author of the open-source Python packages nonconform and aberrant.</p>
-        <ul class="cv-contact">
-          {contact.map(({ label, text, href }) => <li><span class="cv-k">{label}</span>{" "}{href ? <a href={href}>{text}</a> : <span>{text}</span>}</li>)}
-        </ul>
+      <div class="cv-controls">
+        <div class="cv-seg cv-seg-mode" role="group" aria-label="Page layout">
+          <button type="button" id="cv-mode-single" aria-pressed="true">Single</button>
+          <button type="button" id="cv-mode-spread" aria-pressed="false">Spread</button>
+        </div>
+        <div class="cv-seg cv-seg-photo">
+          <button type="button" id="cv-photo-toggle" aria-pressed="false" title="Toggle portrait photo">Photo</button>
+        </div>
+        <div class="cv-seg cv-seg-zoom" role="group" aria-label="Zoom">
+          <button type="button" id="cv-zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" id="cv-zoom-reset" class="cv-zoom-val" title="Reset zoom">100%</button>
+          <button type="button" id="cv-zoom-in" aria-label="Zoom in">+</button>
+        </div>
+        <a class="cv-open" id="cv-open-link" href={pdfPath}>Open PDF<span class="arrow ne" aria-hidden="true"></span></a>
+        <a class="cv-download" id="cv-download-link" href={pdfPath} download>Download PDF<span class="arrow dn" aria-hidden="true"></span></a>
       </div>
     </header>
 
-    <section class="cv-sec" aria-labelledby="cv-experience">
-      <h2 class="cv-lab" id="cv-experience">Experience</h2>
-      <ul class="cv-body">
-        {lane("Research", "Industry").map((role) => (
-          <li class="cv-e">
-            <span class="cv-k">{role.key}</span>{" "}
-            <div>
-              <h3><span class="cv-t">{role.title}</span><span class="gap"> </span><span class="cv-note">{role.place}</span></h3>
-              {role.lines.length > 0 && <ul class="cv-pts">{role.lines.map((line) => <li>{line}</li>)}</ul>}
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section class="cv-sec" aria-labelledby="cv-education">
-      <h2 class="cv-lab" id="cv-education">Education</h2>
-      <ul class="cv-body">
-        {education.map((role) => (
-          <li class="cv-e">
-            <span class="cv-k">{role.key}</span>{" "}
-            <div>
-              <h3><span class="cv-t">{role.title}</span><span class="gap"> </span><span class="cv-note">{role.place}</span></h3>
-              <p><span class="mute">{role.thesis.label}:</span> <cite>{role.thesis.title}</cite>{role.thesis.after && <span class="mute">, {role.thesis.after}</span>}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section class="cv-sec" aria-labelledby="cv-teaching">
-      <h2 class="cv-lab" id="cv-teaching">Teaching</h2>
-      <ul class="cv-body">
-        {lane("Teaching").map((role) => (
-          <li class="cv-e">
-            <span class="cv-k">{role.key}</span>{" "}
-            <div>
-              <h3><span class="cv-t">{role.title}</span><span class="gap"> </span><span class="cv-note">{role.place}</span></h3>
-              {role.lines.length > 0 && <p>{dots(role.lines)}</p>}
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section class="cv-sec" aria-labelledby="cv-publications">
-      <h2 class="cv-lab" id="cv-publications">Publications</h2>
-      <ol class="cv-body">
-        {publications.map((publication) => (
-          <li class="cv-e">
-            <span class="cv-k">{publication.year}</span>{" "}
-            <div>
-              <h3><a href={publication.url}>{publication.title}</a></h3>
-              <p>{publication.authors}</p>
-              <p class="mute">{publication.venue}{publication.talk && `\u00a0· ${publication.talk}`}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </section>
-
-    <section class="cv-sec" aria-labelledby="cv-software">
-      <h2 class="cv-lab" id="cv-software">Software</h2>
-      <ul class="cv-body">
-        {projects.map((project) => (
-          <li class="cv-e cv-soft">
-            <h3 class="cv-k cv-name"><a href={project.links[0].href}>{project.name}</a></h3>{" "}
-            <p>{project.summary}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section class="cv-sec" aria-labelledby="cv-skills">
-      <h2 class="cv-lab" id="cv-skills">Skills</h2>
-      <ul class="cv-body cv-skills">
-        {skills.map((skill) => (
-          <li>
-            <h3>{skill.area}</h3>{" "}
-            <p class="mute">{dots([...skill.methods, ...skill.tools.map((tool) => tool.name)])}{skill.spoken && <><br />{skill.spoken.map((entry) => entry.replace(/ · (.+)$/, " ($1)")).join(", ")}</>}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-  </article>
+    <div class="cv-stage" id="cv-stage" data-layout="single" data-pdf={pdfPath} data-pdf-photo={pdfPhotoPath}>
+      <div class="cv-pages" id="cv-pages">
+        <div class="cv-skeleton" aria-hidden="true"></div>
+      </div>
+      <noscript>
+        <div class="cv-status">
+          <p>JavaScript is disabled. You can <a href={pdfPath}>open the PDF directly</a> or <a href={pdfPath} download>download it</a>.</p>
+        </div>
+      </noscript>
+    </div>
+  </section>
 </BaseLayout>
+
+<script>
+  import * as pdfjsLib from "pdfjs-dist";
+  import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+
+  pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl;
+
+  const stage = document.getElementById("cv-stage") as HTMLElement | null;
+  const pagesEl = document.getElementById("cv-pages") as HTMLElement | null;
+  const btnSingle = document.getElementById("cv-mode-single") as HTMLButtonElement | null;
+  const btnSpread = document.getElementById("cv-mode-spread") as HTMLButtonElement | null;
+  const btnPhoto = document.getElementById("cv-photo-toggle") as HTMLButtonElement | null;
+  const btnZoomOut = document.getElementById("cv-zoom-out") as HTMLButtonElement | null;
+  const btnZoomIn = document.getElementById("cv-zoom-in") as HTMLButtonElement | null;
+  const btnZoomReset = document.getElementById("cv-zoom-reset") as HTMLButtonElement | null;
+  const openLink = document.getElementById("cv-open-link") as HTMLAnchorElement | null;
+  const downloadLink = document.getElementById("cv-download-link") as HTMLAnchorElement | null;
+
+  if (stage && pagesEl) {
+    const pdfUrls = { false: stage.dataset.pdf!, true: stage.dataset.pdfPhoto! };
+    const docs = new Map<string, pdfjsLib.PDFDocumentProxy>();
+    let pdfDoc: pdfjsLib.PDFDocumentProxy | null = null;
+    let showPhoto = false;
+    let layout: "single" | "spread" = "single";
+    let zoom = 1;
+    let renderToken = 0;
+
+    const MIN_ZOOM = 0.7;
+    const MAX_ZOOM = 1.6;
+    const STEP = 0.15;
+
+    const currentUrl = () => pdfUrls[String(showPhoto) as "true" | "false"];
+
+    const updateControls = () => {
+      const canSpread = window.innerWidth >= 1100;
+      const effectiveLayout = canSpread ? layout : "single";
+      stage.dataset.layout = effectiveLayout;
+      btnSingle?.setAttribute("aria-pressed", String(effectiveLayout === "single"));
+      btnSpread?.setAttribute("aria-pressed", String(effectiveLayout === "spread"));
+      btnPhoto?.setAttribute("aria-pressed", String(showPhoto));
+      const href = currentUrl();
+      if (openLink) openLink.href = href;
+      if (downloadLink) downloadLink.href = href;
+      if (btnZoomReset) btnZoomReset.textContent = `${Math.round(zoom * 100)}%`;
+      if (btnZoomOut) btnZoomOut.disabled = zoom <= MIN_ZOOM + 0.01;
+      if (btnZoomIn) btnZoomIn.disabled = zoom >= MAX_ZOOM - 0.01;
+    };
+
+    const computeCssWidth = () => {
+      const style = getComputedStyle(stage);
+      const padX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+      const avail = Math.max(260, stage.clientWidth - padX - 4);
+      const effectiveLayout = window.innerWidth >= 1100 ? layout : "single";
+      if (effectiveLayout === "spread") {
+        const base = Math.min(640, (avail - 24) / 2);
+        return Math.max(260, base * zoom);
+      }
+      // Classic comfortable reading width on desktop (~820px at 100%), fitting viewport cleanly on smaller screens.
+      const base = Math.min(820, avail);
+      return Math.max(260, base * zoom);
+    };
+
+    const renderAll = async () => {
+      if (!pdfDoc) return;
+      const token = ++renderToken;
+      updateControls();
+
+      const firstPage = await pdfDoc.getPage(1);
+      if (token !== renderToken) return;
+      const baseViewport = firstPage.getViewport({ scale: 1 });
+      const targetCssWidth = computeCssWidth();
+      const cssScale = targetCssWidth / baseViewport.width;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+
+      const fragment = document.createDocumentFragment();
+      const tasks: Promise<void>[] = [];
+
+      for (let num = 1; num <= pdfDoc.numPages; num++) {
+        const sheet = document.createElement("div");
+        sheet.className = "cv-sheet";
+        sheet.setAttribute("role", "region");
+        sheet.setAttribute("aria-label", `Page ${num} of ${pdfDoc.numPages}`);
+
+        const canvas = document.createElement("canvas");
+        const textDiv = document.createElement("div");
+        textDiv.className = "textLayer";
+        const linkDiv = document.createElement("div");
+        linkDiv.className = "linkLayer";
+
+        sheet.append(canvas, textDiv, linkDiv);
+        fragment.append(sheet);
+
+        tasks.push((async () => {
+          const page = await pdfDoc!.getPage(num);
+          if (token !== renderToken) return;
+          const viewport = page.getViewport({ scale: cssScale });
+          const renderViewport = page.getViewport({ scale: cssScale * dpr });
+
+          sheet.style.width = `${Math.round(viewport.width)}px`;
+          sheet.style.height = `${Math.round(viewport.height)}px`;
+          sheet.style.setProperty("--scale-factor", String(cssScale));
+
+          canvas.width = Math.round(renderViewport.width);
+          canvas.height = Math.round(renderViewport.height);
+
+          const ctx = canvas.getContext("2d");
+          if (ctx) {
+            await page.render({ canvasContext: ctx, canvas, viewport: renderViewport }).promise;
+          }
+          if (token !== renderToken) return;
+
+          // Selectable text layer
+          const textContent = await page.getTextContent();
+          if (token !== renderToken) return;
+          const textLayer = new pdfjsLib.TextLayer({
+            textContentSource: textContent,
+            container: textDiv,
+            viewport,
+          });
+          await textLayer.render();
+          if (token !== renderToken) return;
+
+          // Clickable hyperlink annotations
+          const annotations = await page.getAnnotations({ intent: "display" });
+          if (token !== renderToken) return;
+          for (const annot of annotations) {
+            if (annot.subtype !== "Link" || !annot.url || !annot.rect) continue;
+            const [x1, y1] = viewport.convertToViewportPoint(annot.rect[0], annot.rect[1]);
+            const [x2, y2] = viewport.convertToViewportPoint(annot.rect[2], annot.rect[3]);
+            const left = Math.min(x1, x2);
+            const top = Math.min(y1, y2);
+            const width = Math.abs(x2 - x1);
+            const height = Math.abs(y2 - y1);
+            const a = document.createElement("a");
+            a.className = "pdf-link";
+            a.href = annot.url;
+            a.target = annot.url.startsWith("mailto:") ? "_self" : "_blank";
+            a.rel = "noopener noreferrer";
+            a.setAttribute("aria-label", annot.url.replace(/^mailto:/, ""));
+            a.style.left = `${(left / viewport.width) * 100}%`;
+            a.style.top = `${(top / viewport.height) * 100}%`;
+            a.style.width = `${(width / viewport.width) * 100}%`;
+            a.style.height = `${(height / viewport.height) * 100}%`;
+            linkDiv.append(a);
+          }
+        })());
+      }
+
+      pagesEl.replaceChildren(fragment);
+      await Promise.all(tasks);
+    };
+
+    const setZoom = (next: number) => {
+      zoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Math.round(next * 100) / 100));
+      renderAll();
+    };
+
+    const loadDocument = async () => {
+      const url = currentUrl();
+      updateControls();
+      try {
+        let doc = docs.get(url);
+        if (!doc) {
+          doc = await pdfjsLib.getDocument({ url }).promise;
+          docs.set(url, doc);
+        }
+        if (url !== currentUrl()) return;
+        pdfDoc = doc;
+        await renderAll();
+      } catch {
+        pagesEl.innerHTML = `<div class="cv-status"><p>Could not render the preview inline. <a href="${url}">Open the PDF directly</a>.</p></div>`;
+      }
+    };
+
+    btnSingle?.addEventListener("click", () => { layout = "single"; renderAll(); });
+    btnSpread?.addEventListener("click", () => { layout = "spread"; zoom = 1; renderAll(); });
+    btnPhoto?.addEventListener("click", () => { showPhoto = !showPhoto; loadDocument(); });
+    btnZoomOut?.addEventListener("click", () => setZoom(zoom - STEP));
+    btnZoomIn?.addEventListener("click", () => setZoom(zoom + STEP));
+    btnZoomReset?.addEventListener("click", () => setZoom(1));
+
+    document.addEventListener("keydown", (event) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.key === "+" || event.key === "=") setZoom(zoom + STEP);
+      else if (event.key === "-") setZoom(zoom - STEP);
+      else if (event.key === "0") setZoom(1);
+    });
+
+    let resizeTimer = 0;
+    addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => renderAll(), 140);
+    });
+
+    loadDocument();
+  }
+</script>
