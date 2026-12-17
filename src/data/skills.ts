@@ -36,7 +36,7 @@ export const skills: Skill[] = [
   },
   {
     area: "Software & Platform Engineering",
-    methods: ["CI/CD", "Package Development", "Infrastructure as Code", "Observability"],
+    methods: ["CI/CD", "Infrastructure as Code", "Observability", "Package Development"],
     tools: [{ name: "Git", icon: "git" }, { name: "GitHub Actions", icon: "githubactions" }, { name: "pytest", icon: "pytest" }, { name: "Playwright" }, { name: "Docker", icon: "docker" }, { name: "Ansible", icon: "ansible" }, { name: "Cloudflare", icon: "cloudflare" }, { name: "Tailscale", icon: "tailscale" }],
   },
   {
