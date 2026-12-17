@@ -17,7 +17,7 @@ export const skills: Skill[] = [
   },
   {
     area: "AI Engineering",
-    methods: ["LLM Agent Evaluation", "Fine-Tuning / LoRA", "MCP Servers"],
+    methods: ["LLM Agent Evaluation", "Fine-Tuning / LoRA", "Time Series Foundation Models", "MCP Servers"],
     tools: [{ name: "PyTorch", icon: "pytorch" }, { name: "Hugging Face", icon: "huggingface" }],
   },
   {
@@ -28,7 +28,7 @@ export const skills: Skill[] = [
   {
     area: "Software & Platform Engineering",
     methods: ["CI/CD", "Infrastructure as Code", "Observability", "Package Development"],
-    tools: [{ name: "Ansible", icon: "ansible" }, { name: "Docker", icon: "docker" }, { name: "Tailscale", icon: "tailscale" }, { name: "Cloudflare", icon: "cloudflare" }, { name: "GitHub Actions", icon: "githubactions" }, { name: "Git", icon: "git" }, { name: "Playwright" }, { name: "pytest", icon: "pytest" }],
+    tools: [{ name: "Ansible", icon: "ansible" }, { name: "Docker", icon: "docker" }, { name: "Tailscale", icon: "tailscale" }, { name: "Cloudflare", icon: "cloudflare" }, { name: "GitHub Actions", icon: "githubactions" }, { name: "Git", icon: "git" }, { name: "Playwright" }],
   },
   {
     area: "Geospatial Analysis",
@@ -37,7 +37,7 @@ export const skills: Skill[] = [
   },
   {
     area: "Languages",
-    methods: ["Python", "R", "TypeScript", "SQL"],
+    methods: ["Python", "R", "SQL", "Java", "TypeScript"],
     tools: [],
     spoken: ["German · native", "English · C2", "Chinese · basic"],
   },
