@@ -45,8 +45,8 @@
 )
 
 #set par(
-  leading: 0.6em,
-  spacing: 0.5em,
+  leading: 0.55em,
+  spacing: 0.8em,
   justify: false,
 )
 
@@ -54,28 +54,42 @@
 
 // Semantic level-1 headings: clean title case with crisp hairline rule underneath (no clunky bold small-caps).
 #show heading.where(level: 1): it => {
-  v(11pt, weak: true)
-  block(sticky: true, below: 6.5pt)[
+  v(14pt, weak: true)
+  block(sticky: true, below: 8pt)[
     #stack(
-      spacing: 3pt,
-      text(size: 11pt, weight: "bold", fill: ink, it.body),
+      spacing: 3.5pt,
+      text(size: 11.2pt, weight: "bold", fill: ink, it.body),
       line(length: 100%, stroke: 0.55pt + rule-color),
     )
   ]
 }
 
-// Uniform tabular date range: tabular digits + equal-width start/dash/end columns so all ranges
-// and en-dashes align cleanly across Education, Experience, and Teaching without awkward inner gaps.
+// Uniform-width date range: tabular digits + equal-width half-blocks where month is flush-left
+// and year is flush-right, so left edges, start years, en-dashes, end months, and right edges all align.
+#let format-date-part(part, side: "start") = {
+  let clean = part.trim()
+  let tokens = clean.split(" ")
+  box(width: 3.85em)[
+    #if tokens.len() == 2 {
+      [#tokens.at(0) #h(1fr)#tokens.at(1)]
+    } else if side == "start" {
+      align(right, clean)
+    } else {
+      align(left, clean)
+    }
+  ]
+}
+
 #let format-dates(dates) = {
   set text(size: 8.9pt, fill: mute, number-width: "tabular")
   if dates.contains(" – ") {
     let parts = dates.split(" – ")
     grid(
-      columns: (4.1em, 0.85em, 4.1em),
-      align: (right, center, left),
-      parts.at(0).trim(),
+      columns: (3.85em, 0.85em, 3.85em),
+      align: (left, center, left),
+      format-date-part(parts.at(0), side: "start"),
       [–],
-      parts.at(1).trim(),
+      format-date-part(parts.at(1), side: "end"),
     )
   } else {
     dates
@@ -84,33 +98,34 @@
 
 // Harmonic single-row entry header: bold title + matched italic institution on left, aligned dates on right.
 #let entry(title, place: none, dates: "", body: none) = {
-  block(breakable: false, below: 6pt)[
-    #grid(
-      columns: (1fr, auto),
-      column-gutter: 12pt,
-      align: (left + top, right + top),
-      [
-        #text(size: 9.8pt, weight: "bold", fill: ink, title)#if place != none and place != "" [#text(size: 9.8pt, fill: sub)[, ]#text(size: 9.8pt, style: "italic", fill: sub, place)]
-      ],
-      format-dates(dates),
-    )
+  let header = grid(
+    columns: (1fr, auto),
+    column-gutter: 12pt,
+    align: (left + top, right + top),
+    [
+      #text(size: 9.8pt, weight: "bold", fill: ink, title)#if place != none and place != "" [#text(size: 9.8pt, fill: sub)[, ]#text(size: 9.8pt, style: "italic", fill: sub, place)]
+    ],
+    format-dates(dates),
+  )
+  block(breakable: false, below: if body != none { 11pt } else { 6.5pt })[
     #if body != none {
-      v(2pt)
-      body
+      stack(spacing: 5pt, header, body)
+    } else {
+      header
     }
   ]
 }
 
-// Compact bullet list with clean en-dash markers and hanging indent.
+// Single semantic bullet list: 0.78em (~7.3pt) item gap is clearly wider than 0.55em (~5.1pt) wrapped-line leading.
 #let bullets(items) = {
   if items.len() > 0 {
-    set list(
+    list(
       marker: text(fill: mute, "–"),
-      indent: 0.25em,
+      indent: 0.3em,
       body-indent: 0.55em,
-      spacing: 2.5pt,
+      spacing: 0.78em,
+      ..items,
     )
-    for item in items [ - #item ]
   }
 }
 
@@ -148,17 +163,20 @@
   if item.href != none { link(item.href, content) } else { content }
 }
 
-#let contact-block = text(size: 8.8pt)[
-  #for (i, item) in data.contactRow1.enumerate() {
-    if i > 0 { text(fill: mute)[#h(0.55em)·#h(0.55em)] }
-    contact-item(item)
-  }
-  #linebreak()
-  #for (i, item) in data.contactRow2.enumerate() {
-    if i > 0 { text(fill: mute)[#h(0.55em)·#h(0.55em)] }
-    contact-item(item)
-  }
-]
+#let contact-block = {
+  set par(leading: 0.62em)
+  text(size: 8.8pt)[
+    #for (i, item) in data.contactRow1.enumerate() {
+      if i > 0 { text(fill: mute)[#h(0.55em)·#h(0.55em)] }
+      contact-item(item)
+    }
+    #linebreak()
+    #for (i, item) in data.contactRow2.enumerate() {
+      if i > 0 { text(fill: mute)[#h(0.55em)·#h(0.55em)] }
+      contact-item(item)
+    }
+  ]
+}
 
 // ── Header (adaptive: left-aligned + top-right portrait when photo=true, centered symmetrical when photo=false) ──
 #if show-photo {
@@ -166,13 +184,13 @@
     columns: (1fr, auto),
     column-gutter: 14pt,
     align: (left + horizon, right + horizon),
-    [
-      #text(size: 20.5pt, weight: "bold", tracking: 0.01em, data.author)
-      #v(2pt)
-      #text(size: 10pt, fill: sub)[#data.headline #h(0.4em)·#h(0.4em) #data.location]
-      #v(5pt)
-      #contact-block
-    ],
+    stack(
+      spacing: 5pt,
+      text(size: 20.5pt, weight: "bold", tracking: 0.01em, data.author),
+      text(size: 10pt, fill: sub)[#data.headline #h(0.4em)·#h(0.4em) #data.location],
+      8pt,
+      contact-block,
+    ),
     box(
       radius: 50%,
       clip: true,
@@ -181,16 +199,16 @@
     ),
   )
 } else {
-  align(center)[
-    #text(size: 20.5pt, weight: "bold", tracking: 0.01em, data.author)
-    #v(2.5pt)
-    #text(size: 10pt, fill: sub)[#data.headline #h(0.4em)·#h(0.4em) #data.location]
-    #v(5.5pt)
-    #contact-block
-  ]
+  align(center, stack(
+    spacing: 5pt,
+    text(size: 20.5pt, weight: "bold", tracking: 0.01em, data.author),
+    text(size: 10pt, fill: sub)[#data.headline #h(0.4em)·#h(0.4em) #data.location],
+    8pt,
+    contact-block,
+  ))
 }
 
-#v(7.5pt)
+#v(11pt, weak: true)
 #text(size: 9.5pt, fill: ink, data.summary)
 
 // ── Experience ─────────────────────────────────────────────────────────────────
@@ -238,62 +256,66 @@
   )
 }
 
+// Balance page density: keep Experience, Education, and Teaching airy on page 1,
+// and group Publications, Open-Source Software, and Skills cleanly on page 2.
+#pagebreak(weak: true)
+
 // ── Publications ───────────────────────────────────────────────────────────────
 = Publications
 #let pub-count = data.publications.len()
 #for (i, pub) in data.publications.enumerate() {
   let num = pub-count - i
-  block(breakable: false, below: 7pt)[
+  block(breakable: false, below: 9.5pt)[
     #grid(
       columns: (1.8em, 1fr, auto),
       column-gutter: (4pt, 12pt),
       align: (left + top, left + top, right + top),
       text(size: 8.9pt, fill: mute)[[#num]],
-      [
-        #link(pub.url, text(size: 9.8pt, weight: "bold", fill: ink, pub.title))
-        #linebreak()
-        #text(size: 9.3pt)[
+      stack(
+        spacing: 5.5pt,
+        {
+          set par(leading: 0.48em)
+          link(pub.url, text(size: 9.6pt, weight: "bold", fill: ink, pub.title))
+        },
+        text(size: 9.2pt)[
           #format-authors(pub.authors).
           #emph(pub.venue).#if pub.talk != none [ #text(fill: sub)[#pub.talk.]]
           #h(0.35em)#text(size: 8.7pt)[[#accent-link(pub.url, pub.linkLabel)]]
-        ]
-      ],
+        ],
+      ),
       text(size: 8.9pt, fill: mute, str(pub.year)),
     )
   ]
 }
 
-// Keep Open-Source Software intact at the top of page 2 rather than splitting 1 + 3 across pages.
-#pagebreak(weak: true)
-
-// ── Software ───────────────────────────────────────────────────────────────────
-= Open-Source Software
+// ── Projects ───────────────────────────────────────────────────────────────────
+= Projects
 #for proj in data.software {
-  block(breakable: false, below: 7.5pt)[
-    #grid(
-      columns: (1fr, auto),
-      column-gutter: 12pt,
-      align: (left + top, right + top),
-      [
-        #link(proj.url, text(size: 9.8pt, weight: "bold", fill: ink, proj.name))#if proj.stack != none and proj.stack != "" [#text(size: 9.8pt, fill: sub)[, ]#text(size: 9.3pt, style: "italic", fill: sub, proj.stack)]
-      ],
-      text(size: 8.8pt)[
-        #for (i, l) in proj.links.enumerate() {
-          if i > 0 { text(fill: mute)[ · ] }
-          accent-link(l.href, l.label)
-        }
-      ],
+  let header = grid(
+    columns: (1fr, auto),
+    column-gutter: 12pt,
+    align: (left + top, right + top),
+    [
+      #link(proj.url, text(size: 9.8pt, weight: "bold", fill: ink, proj.name))#if proj.stack != none and proj.stack != "" [#text(size: 9.8pt, fill: sub)[, ]#text(size: 9.3pt, style: "italic", fill: sub, proj.stack)]
+    ],
+    if proj.year != none { text(size: 8.9pt, fill: mute, number-width: "tabular", str(proj.year)) },
+  )
+  block(breakable: false, below: 11pt)[
+    #stack(
+      spacing: 5pt,
+      header,
+      {
+        set text(size: 9.3pt)
+        bullets(proj.bullets)
+      },
     )
-    #v(2pt)
-    #set text(size: 9.3pt)
-    #bullets(proj.bullets)
   ]
 }
 
 // ── Skills ─────────────────────────────────────────────────────────────────────
 = Skills
 #for skill in data.skills {
-  block(breakable: false, below: 4.5pt)[
+  block(breakable: false, below: 7pt)[
     #text(size: 9.3pt)[
       #strong(skill.area + ":") #skill.items.join(", ")
     ]
