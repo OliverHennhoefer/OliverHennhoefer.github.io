@@ -6,7 +6,7 @@ export type Skill = { area: string; methods: string[]; tools: Pill[] };
 export const skills: Skill[] = [
   {
     area: "Statistics & Uncertainty",
-    methods: ["Uncertainty Quantification", "Conformal Prediction", "Sequential Testing", "Multiple Testing"],
+    methods: ["Uncertainty Quantification", "Conformal Inference", "Hypothesis Testing"],
     tools: [],
   },
   {
