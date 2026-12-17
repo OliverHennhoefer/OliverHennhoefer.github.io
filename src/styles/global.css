@@ -126,7 +126,7 @@ html.js .open > .det, html.js .closing > .det, html:not(.js) .det { display: gri
 .it.open > h3 .pm::after { transform: rotate(0deg); }
 
 /* Level 2: detail */
-.det > div { grid-column: 3; padding: 4px 0 28px; max-width: 52em; }
+.det > div { grid-column: 3; padding: 4px 0 28px; }
 .det p { text-wrap: pretty; }
 .det .links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 12px; }
 .det .facts { margin-top: 12px; }
@@ -194,11 +194,11 @@ html.js .open > .det, html.js .closing > .det, html:not(.js) .det { display: gri
   .row { padding: 17px 0 18px; }
   .row .lede { display: block; margin: 2px 0 0; font-size: 15px; line-height: 22px; letter-spacing: 0; }
   .index .row, .index .erow, .index .det { grid-template-columns: var(--key) minmax(0, 1fr) 16px; }
-  .erow .t { padding-right: 12px; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .erow .t { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
   .it.open > h3 .t, .it.closing > h3 .t { -webkit-line-clamp: unset; }
   .it.flat .key.nm { grid-column: 1 / -1; }
-  .it.flat .t.note { grid-column: 1 / -1; margin-top: 2px; padding-right: 0; display: block; -webkit-line-clamp: unset; }
-  .det > div { grid-column: 2 / 3; padding-right: 12px; padding-bottom: 24px; }
+  .it.flat .t.note { grid-column: 1 / -1; margin-top: 2px; display: block; -webkit-line-clamp: unset; }
+  .det > div { grid-column: 2 / 3; padding-bottom: 24px; }
   .det .facts li { grid-template-columns: 1fr; }
   .list { padding-bottom: 32px; }
   .index-row { padding: 16px 0 24px; }
