@@ -91,11 +91,14 @@ for (const sitemap of files.filter((file) => /sitemap.*\.xml$/.test(file))) {
   }
 }
 assert(sitemapUrls.includes('/') && sitemapUrls.includes('/cv/'), 'Sitemap must list home and CV');
-// The CV's Download button points at a PDF printed from the page itself (npm run cv).
+// The CV viewer at /cv/ renders and links the Typst-compiled PDF (npm run cv).
+assert(home.includes('href="/cv/"'), 'Home header must link to the CV viewer');
 const cv = documents.get(join(root, 'cv', 'index.html'));
 assert(cv?.includes('href="/cv/oliver-hennhoefer-cv.pdf"'), 'CV page must link its PDF');
-const cvPdf = await readFile(join(root, 'cv', 'oliver-hennhoefer-cv.pdf')).catch(() => assert.fail('CV PDF is missing: run `npm run cv` after the build'));
-assert.equal(cvPdf.subarray(0, 5).toString(), '%PDF-', 'CV PDF is not a PDF');
+for (const pdfFile of ['oliver-hennhoefer-cv.pdf', 'oliver-hennhoefer-cv-photo.pdf']) {
+  const cvPdf = await readFile(join(root, 'cv', pdfFile)).catch(() => assert.fail(`CV PDF (${pdfFile}) is missing: run \`npm run cv\` after the build`));
+  assert.equal(cvPdf.subarray(0, 5).toString(), '%PDF-', `CV PDF (${pdfFile}) is not a PDF`);
+}
 const robots = await readFile(join(root, 'robots.txt'), 'utf8');
 assert.match(robots, /^Sitemap: https:\/\/oliverhennhoefer\.github\.io\/sitemap-index\.xml$/m, 'robots.txt must point to the sitemap');
 assert(!/^Disallow: \/\s*$/m.test(robots), 'robots.txt must not block the site');
