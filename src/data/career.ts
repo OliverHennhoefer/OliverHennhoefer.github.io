@@ -119,7 +119,6 @@ export const stations: Station[] = [
       { title: "M.Sc. Geomatics", lane: "Education", start: 2018, end: 2020 + 8 / 12, period: "2018 – 20", dates: "2018 – 2020",
         points: [
           "Thesis: Anomaly Detection in Precision Farming with R.",
-          "Coursework in programming, software engineering, spatial databases, geostatistics, web services and open-source GIS.",
         ] },
     ],
   },
