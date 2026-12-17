@@ -42,9 +42,9 @@ const structuredData = {
     } : isProfile ? { mainEntity: { "@id": person["@id"] }, about: { "@id": person["@id"] }, dateModified: lastModified } : {}),
   }, ...(isProfile ? researchGraph : [])],
 };
-// The top line: CV download first, then the profiles, then email.
+// The top line: CV viewer first, then the profiles, then email.
 const profiles = [
-  { href: "/cv/", label: "Download CV", icon: "download" },
+  { href: "/cv/", label: "CV", icon: "download" },
   { href: site.socials.github, label: "GitHub", icon: "github" },
   { href: site.socials.kaggle, label: "Kaggle", icon: "kaggle" },
   { href: site.socials.scholar, label: "Google Scholar", icon: "scholar" },
