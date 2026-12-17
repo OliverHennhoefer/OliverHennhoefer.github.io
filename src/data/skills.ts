@@ -16,7 +16,7 @@ export const skills: Skill[] = [
   },
   {
     area: "AI Engineering",
-    methods: ["LoRA", "MCP Servers"],
+    methods: ["LLM Agent Evaluation", "LoRA", "MCP Servers"],
     tools: [{ name: "PyTorch", icon: "pytorch" }, { name: "Hugging Face", icon: "huggingface" }],
   },
   {
