@@ -55,13 +55,13 @@ export const stations: Station[] = [
         points: ["Unsupervised Learning (M.Sc.)", "Data Science (M.Sc.)", "Software Engineering (B.Sc.)", "Environmental Monitoring (B.Sc.)"] },
       { title: "Research Associate", lane: "Research", start: 2023 + 8 / 12, period: "2023 – now", dates: "Sep 2023 – present",
         points: [
-          "Research on uncertainty quantification for anomaly detection in data streams, with a focus on conformal inference and statistical error control.",
-          "Lead developer of aberration.app within BiFlex-Industrie: set technical direction and priorities, write most of the code, and supervise student contributors.",
+          "Research on uncertainty quantification for anomaly detection.",
+          "Lead developer of aberration.app, an agent-first, real-time anomaly detection platform for telemetry, developed within BiFlex-Industrie.",
           "Author of the open-source Python packages nonconform and aberrant.",
         ],
         cv: [
-          "Research on uncertainty quantification for anomaly detection in data streams: conformal inference and statistical error control.",
-          "Lead developer of aberration.app, the agent-first, online anomaly detection platform of the funded BiFlex-Industrie project: technical direction, most of the code, and student supervision.",
+          "Research on uncertainty quantification for anomaly detection.",
+          "Lead developer of aberration.app, an agent-first, real-time anomaly detection platform for telemetry, developed within the funded BiFlex-Industrie project.",
           "Author of the open-source Python packages nonconform and aberrant.",
         ] },
     ],
@@ -88,10 +88,9 @@ export const stations: Station[] = [
     roles: [
       { title: "Master’s Thesis Research", lane: "Research", start: 2020 + 2 / 12, end: 2020 + 8 / 12, period: "2020", dates: "Mar 2020 – Sep 2020",
         points: [
-          "Applied geostatistics and spatial econometrics to anomaly detection in environmental data.",
-          "Deployed the methods through an API and improved the project’s data preprocessing.",
+          "Applied geostatistics and spatial econometrics to anomaly detection in agricultural data.",
         ],
-        cv: ["Geostatistics and spatial econometrics for anomaly detection in environmental data, deployed through an API."] },
+        cv: ["Geostatistics and spatial econometrics for anomaly detection in agricultural data."] },
     ],
   },
   {
@@ -111,7 +110,6 @@ export const stations: Station[] = [
       { title: "M.Sc. Geomatics", lane: "Education", start: 2018, end: 2020 + 8 / 12, period: "2018 – 20", dates: "2018 – 2020",
         points: [
           "Thesis: Anomaly Detection in Precision Farming with R.",
-          "Coursework in programming, software engineering, spatial databases, geostatistics, web services and open-source GIS.",
         ] },
     ],
   },
