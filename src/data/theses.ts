@@ -19,7 +19,7 @@ export const theses: DegreeThesis[] = [
     level: "Master",
     degree: "M.Sc. Geomatics",
     year: 2020,
-    summary: "Geostatistics and spatial econometrics for anomaly detection in environmental data.",
+    summary: "Geostatistics and spatial econometrics for anomaly detection in agricultural data.",
     host: "Disy Informationssysteme",
   },
   {
