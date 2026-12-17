@@ -1,7 +1,8 @@
 import type { IconName } from "./icons";
 
 export type Pill = { name: string; icon?: IconName };
-export type Skill = { area: string; methods: string[]; tools: Pill[] };
+/** spoken: natural languages as "Name · level", shown on their own line after the methods. */
+export type Skill = { area: string; methods: string[]; tools: Pill[]; spoken?: string[] };
 
 export const skills: Skill[] = [
   {
@@ -25,11 +26,6 @@ export const skills: Skill[] = [
     tools: [{ name: "ArcGIS", icon: "arcgis" }],
   },
   {
-    area: "Programming",
-    methods: [],
-    tools: [{ name: "Python", icon: "python" }, { name: "R", icon: "r" }, { name: "TypeScript", icon: "typescript" }, { name: "SQL", icon: "database" }],
-  },
-  {
     area: "Data Engineering",
     methods: ["Data & ML Pipelines", "Stream Processing", "Event-Driven Architecture", "Time-Series Databases"],
     tools: [{ name: "PostgreSQL", icon: "postgresql" }, { name: "FastAPI", icon: "fastapi" }, { name: "MQTT", icon: "mqtt" }],
@@ -41,7 +37,8 @@ export const skills: Skill[] = [
   },
   {
     area: "Languages",
-    methods: ["German · native", "English · C2", "Chinese · basic"],
+    methods: ["Python", "R", "TypeScript", "SQL"],
     tools: [],
+    spoken: ["German · native", "English · C2", "Chinese · basic"],
   },
 ];
