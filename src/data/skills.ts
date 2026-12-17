@@ -30,9 +30,9 @@ export const skills: Skill[] = [
     tools: [{ name: "Python", icon: "python" }, { name: "R", icon: "r" }, { name: "TypeScript", icon: "typescript" }, { name: "SQL", icon: "database" }],
   },
   {
-    area: "Data & Web",
-    methods: ["Event-Driven Architecture", "Stream Processing", "Time-Series Databases"],
-    tools: [{ name: "PostgreSQL", icon: "postgresql" }, { name: "MQTT", icon: "mqtt" }, { name: "FastAPI", icon: "fastapi" }, { name: "React", icon: "react" }, { name: "SvelteKit", icon: "svelte" }, { name: "Astro", icon: "astro" }],
+    area: "Data Engineering",
+    methods: ["Stream Processing", "Event-Driven Architecture", "Time-Series Databases", "Data & ML Pipelines"],
+    tools: [{ name: "PostgreSQL", icon: "postgresql" }, { name: "MQTT", icon: "mqtt" }, { name: "FastAPI", icon: "fastapi" }],
   },
   {
     area: "Software & Platform Engineering",
