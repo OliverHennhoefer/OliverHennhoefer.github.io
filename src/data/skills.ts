@@ -12,12 +12,12 @@ export const skills: Skill[] = [
   },
   {
     area: "Machine Learning",
-    methods: ["Anomaly Detection", "Change-Point Detection", "Continual Learning", "Time Series Analysis & Forecasting", "Time Series Foundation Models"],
+    methods: ["Anomaly Detection", "Change-Point Detection", "Continual Learning", "Time Series Analysis & Forecasting"],
     tools: [],
   },
   {
     area: "AI Engineering",
-    methods: ["LLM Agent Evaluation", "Fine-Tuning / LoRA", "MCP Servers"],
+    methods: ["LLM Agent Evaluation", "Fine-Tuning / LoRA", "Time Series Foundation Models", "MCP Servers"],
     tools: [{ name: "PyTorch", icon: "pytorch" }, { name: "Hugging Face", icon: "huggingface" }],
   },
   {
