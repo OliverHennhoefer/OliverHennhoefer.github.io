@@ -29,7 +29,7 @@ const research = [...publications.map((publication) => ({ kind: "paper" as const
   ...theses.map((thesis) => ({ kind: "thesis" as const, year: thesis.year, thesis }))]
   .sort((a, b) => b.year - a.year);
 
-// 03 Career: every role on the CV, newest first.
+// 02 Career: every role on the CV, newest first.
 const roles = stations.flatMap((station) => station.roles.map((role) => ({ ...role, org: station.org })))
   .sort((a, b) => b.start - a.start);
 const school = timelineRoles.filter((role) => !role.id);
@@ -84,15 +84,7 @@ const span = (entries: { start: number; end?: number }[]) => {
       ))}
     </FoldSection>
 
-    <FoldSection id="software" no="02" title="Software" lede="Research Software & Data Platforms">
-      {projects.map((project) => (
-        <li class="it flat" id={`software-${slug(project.name)}`}>
-          <div class="erow grid"><a class="key nm" href={project.links[0].href}>{project.name}<span class="arrow ne" aria-hidden="true"></span></a>{" "}<p class="t note">{project.summary}</p></div>
-        </li>
-      ))}
-    </FoldSection>
-
-    <FoldSection id="career" no="03" title="Career" lede="Machine Learning Researcher & Engineer" ordered>
+    <FoldSection id="career" no="02" title="Career" lede="Machine Learning Researcher & Engineer" ordered>
       {roles.map((role) => (
         <FoldEntry id={`role-${role.org}-${slug(role.title)}`} label={role.end === undefined ? `${Math.floor(role.start)} – now` : role.period} title={role.title} {...roleNote(role)}>
           <p>{organisations[role.org]}</p>
@@ -104,6 +96,14 @@ const span = (entries: { start: number; end?: number }[]) => {
         <p>Gymnasium (G8)</p>
         <p class="mute">2005 – 2013</p>
       </FoldEntry>
+    </FoldSection>
+
+    <FoldSection id="software" no="03" title="Software" lede="Research Software & Data Platforms">
+      {projects.map((project) => (
+        <li class="it flat" id={`software-${slug(project.name)}`}>
+          <div class="erow grid"><a class="key nm" href={project.links[0].href}>{project.name}<span class="arrow ne" aria-hidden="true"></span></a>{" "}<p class="t note">{project.summary}</p></div>
+        </li>
+      ))}
     </FoldSection>
 
     <FoldSection id="skills" no="04" title="Skills" lede="Statistics, Machine Learning & Software Engineering">
