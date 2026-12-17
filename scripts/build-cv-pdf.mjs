@@ -62,48 +62,57 @@ const cvRoleOverrides = {
     ],
   },
   'Student Research Assistant: Statistics with R': {
-    title: 'Student Research Assistant: Statistics with R',
-    lines: [],
+    title: 'Student Research Assistant',
+    courses: [
+      {
+        title: 'Statistics with R',
+        content: 'Taught R programming and the fundamentals of statistics, data analysis, and visualization.',
+      },
+    ],
   },
 };
 
 const cvSoftwareDetails = {
-  'aberration.app': {
-    stack: 'Lead Developer · Python, TypeScript, FastAPI, React, TimescaleDB',
+  'mietkartei.de': {
+    year: 2026,
+    stack: 'TypeScript, Svelte, MCP, Cloudflare Workers, Docker',
     bullets: [
-      'Agent-first anomaly detection platform for streaming telemetry (MQTT, HTTP, OTLP), built within BiFlex-Industrie.',
-      'Integrates sensor ingestion, streaming detection pipelines, foundation-model forecasting, and evidence inspection UI.',
-      'Ships as a Docker Compose multi-container appliance with automated daily backups, CI/CD, and published GHCR images.',
+      'AI-native property management platform (AGPL-3.0) with an in-app assistant and OAuth/API-key HTTP MCP server.',
+      'Implements scoped agent permissions, human-in-the-loop write approvals, audit logs, and live statutory-law grounding.',
+      'Runs on Cloudflare Workers and self-hosted Docker with BYOK LLM routing (Anthropic, OpenAI, Google) and migration CI.',
     ],
   },
-  nonconform: {
-    stack: 'Author · Python, PyPI',
+  'aberration.app': {
+    year: 2025,
+    stack: 'Python, TypeScript, FastAPI, React, TimescaleDB',
     bullets: [
-      'Conformal anomaly detection library wrapping scikit-learn, PyOD, and custom detectors with target FDR/FPR control.',
-      'Implements score calibration, sequential change-point monitoring, reproducible benchmarks, and full API documentation.',
-      'Accompanying peer-reviewed paper published at COPA 2026 (PMLR 329), with automated test coverage for Python 3.11+.',
+      'Agent-first real-time anomaly detection platform for MQTT, HTTP, and OTLP telemetry streams, built in BiFlex-Industrie.',
+      'Connects live sensor ingestion, streaming detection pipelines, foundation-model forecasting, and an evidence review UI.',
+      'Shipped as a 4-container Docker Compose appliance (TimescaleDB, FastAPI, supervised workers, React) with daily backups.',
     ],
   },
   aberrant: {
-    stack: 'Author · Python, PyPI',
+    year: 2025,
+    stack: 'Python, PyPI',
     bullets: [
-      'Online, label-free anomaly detection library where models score and adapt one event at a time without a fit step.',
-      'Composes streaming detectors, incremental transformers, adaptive thresholds, drift detectors, and prequential evaluation.',
-      'Lightweight core depending solely on NumPy, backed by automated testing, benchmarks, and modular documentation.',
+      'Fit-free online anomaly detection library built for unbounded streams where models score and adapt per incoming event.',
+      'Composable architecture combining detectors, incremental transformers, adaptive thresholds, drift monitors, and evaluation.',
+      'Lightweight NumPy-only core with automated CI tests, reproducible streaming benchmarks, and full documentation.',
     ],
   },
-  'mietkartei.de': {
-    stack: 'Author · Python, TypeScript, Svelte, Docker, Cloudflare Workers',
+  nonconform: {
+    year: 2024,
+    stack: 'Python, PyPI',
     bullets: [
-      'Open-source property management platform (AGPL-3.0) for tenant ledgers, bank matching, utility billing, and tax exports.',
-      'Includes a native MCP server enabling direct natural-language bookkeeping and reporting through Claude and ChatGPT.',
-      'Deployed both as a Cloudflare Workers service and a self-hosted Docker image with automated migration-safety checks.',
+      'Conformal anomaly detection library wrapping scikit-learn, PyOD, and custom models with provable FDR/FPR error control.',
+      'Implements score calibration, sequential change-point monitoring, reproducible evaluation benchmarks, and full API docs.',
+      'Peer-reviewed companion paper at COPA 2026 (PMLR 329); published on PyPI with automated CI across Python 3.11+.',
     ],
   },
 };
 
 const cvSkillOverrides = {
-  'AI Engineering': ['Agent Evaluation', 'LoRA Fine-Tuning', 'Time-Series Foundation Models', 'MCP', 'PyTorch', 'Hugging\u00a0Face'],
+  'AI Engineering': ['Agent Evaluation', 'Fine-Tuning / LoRA', 'Time-Series Foundation Models', 'MCP', 'PyTorch', 'Hugging\u00a0Face'],
   'Data Engineering': ['ML Pipelines', 'Stream Processing', 'Event-Driven Systems', 'Time-Series DBs', 'PostgreSQL', 'FastAPI', 'MQTT'],
 };
 
@@ -172,16 +181,18 @@ const cvData = {
     year: pub.year,
     linkLabel: linkLabel(pub.url),
   })),
-  software: projects.map((project) => {
-    const details = cvSoftwareDetails[project.name];
-    return {
-      name: project.name,
-      url: project.links[0].href,
-      stack: details?.stack ?? project.role,
-      bullets: details?.bullets ?? [project.description],
-      links: project.links.filter(({ label }) => ['Website', 'Code', 'PyPI', 'Documentation', 'Paper'].includes(label)).slice(0, 4),
-    };
-  }),
+  software: projects
+    .map((project) => {
+      const details = cvSoftwareDetails[project.name];
+      return {
+        name: project.name,
+        url: project.links[0].href,
+        year: details?.year ?? null,
+        stack: details?.stack ?? project.role,
+        bullets: details?.bullets ?? [project.description],
+      };
+    })
+    .sort((a, b) => (b.year ?? 0) - (a.year ?? 0)),
   skills: skills.flatMap((skill) => {
     const items = cvSkillOverrides[skill.area] ?? [...skill.methods, ...skill.tools];
     if (skill.spoken) {
