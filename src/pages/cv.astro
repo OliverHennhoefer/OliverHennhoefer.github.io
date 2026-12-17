@@ -44,7 +44,7 @@ const contact = [
 ];
 const updated = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(lastModified));
 ---
-<BaseLayout title="Oliver Hennhöfer — CV" description="CV of Oliver Hennhöfer (Hennhoefer): PhD candidate in unsupervised learning at HKA Karlsruhe. Research, teaching, software and publications." canonical="/cv/">
+<BaseLayout title={site.title} description="CV of Oliver Hennhöfer (Hennhoefer): PhD candidate in unsupervised learning at HKA Karlsruhe. Research, teaching, software and publications." canonical="/cv/">
   <article class="doc cv">
     <style is:inline set:html={`@media print { @page { @bottom-left { content: "${site.author} · Curriculum vitae · ${updated}"; font: 400 7.5pt Geist, Helvetica, Arial, sans-serif; color: #9a9ca2; } @bottom-right { content: counter(page) " / " counter(pages); font: 400 7.5pt Geist, Helvetica, Arial, sans-serif; color: #9a9ca2; } } }`}></style>
     <header class="cv-sec cv-head">
