@@ -73,7 +73,7 @@ const span = (entries: { start: number; end?: number }[]) => {
         <FoldEntry id={item.thesis.id} label={String(item.year)} title={item.thesis.title} note={`${item.thesis.level}’s Thesis`}>
           {item.thesis.summary && <p>{item.thesis.summary}</p>}
           {item.thesis.original && <p>Original title: <em lang={item.thesis.original.lang}>{item.thesis.original.title}</em></p>}
-          <p class="mute">{item.thesis.degree}, {site.affiliation}{item.thesis.host && `. Written at ${item.thesis.host}`}. {item.thesis.year}.</p>
+          <p class="mute">{item.thesis.degree}, {site.affiliation}{item.thesis.host && `. Written at ${item.thesis.host}`}.</p>
         </FoldEntry>
       ) : (
         <FoldEntry id={`report-${item.report.id}`} label={String(item.year)} title={item.report.title}>
