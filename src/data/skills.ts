@@ -6,17 +6,17 @@ export type Skill = { area: string; methods: string[]; tools: Pill[] };
 export const skills: Skill[] = [
   {
     area: "Statistics & Uncertainty",
-    methods: ["Uncertainty Quantification", "Conformal Prediction", "Conformal Martingales", "Multiple Testing", "Distribution-Free Inference"],
+    methods: ["Uncertainty Quantification", "Conformal Prediction", "Sequential Testing", "Multiple Testing"],
     tools: [],
   },
   {
     area: "Machine Learning",
-    methods: ["Anomaly Detection", "Change-Point Detection", "Continual Learning", "Time Series Analysis", "Forecasting"],
+    methods: ["Anomaly Detection", "Change-Point Detection", "Continual Learning", "Time Series Analysis & Forecasting"],
     tools: [],
   },
   {
     area: "AI Engineering",
-    methods: ["LoRA", "MCP Servers"],
+    methods: ["LLM Agent Evaluation", "Fine-Tuning / LoRA", "MCP Servers"],
     tools: [{ name: "PyTorch", icon: "pytorch" }, { name: "Hugging Face", icon: "huggingface" }],
   },
   {
@@ -27,27 +27,17 @@ export const skills: Skill[] = [
   {
     area: "Programming",
     methods: [],
-    tools: [{ name: "Python", icon: "python" }, { name: "R", icon: "r" }, { name: "TypeScript", icon: "typescript" }, { name: "SQL", icon: "database" }, { name: "Swift", icon: "swift" }, { name: "Java", icon: "java" }],
+    tools: [{ name: "Python", icon: "python" }, { name: "R", icon: "r" }, { name: "TypeScript", icon: "typescript" }, { name: "SQL", icon: "database" }],
   },
   {
-    area: "Data Engineering",
-    methods: ["Event-Driven Architecture", "Stream Processing"],
-    tools: [{ name: "PostgreSQL", icon: "postgresql" }, { name: "TimescaleDB", icon: "timescale" }, { name: "SQLite", icon: "sqlite" }, { name: "MQTT", icon: "mqtt" }, { name: "EMQX", icon: "emqx" }],
+    area: "Data & Web",
+    methods: ["Event-Driven Architecture", "Stream Processing", "Time-Series Databases"],
+    tools: [{ name: "PostgreSQL", icon: "postgresql" }, { name: "MQTT", icon: "mqtt" }, { name: "FastAPI", icon: "fastapi" }, { name: "React", icon: "react" }, { name: "SvelteKit", icon: "svelte" }, { name: "Astro", icon: "astro" }],
   },
   {
-    area: "Web Development",
-    methods: [],
-    tools: [{ name: "FastAPI", icon: "fastapi" }, { name: "React", icon: "react" }, { name: "SvelteKit", icon: "svelte" }, { name: "Astro", icon: "astro" }, { name: "OAuth", icon: "key" }],
-  },
-  {
-    area: "Platform Engineering",
-    methods: ["Infrastructure as Code"],
-    tools: [{ name: "Cloudflare", icon: "cloudflare" }, { name: "Docker", icon: "docker" }, { name: "Ansible", icon: "ansible" }, { name: "Traefik", icon: "traefik" }, { name: "Tailscale", icon: "tailscale" }, { name: "Linux", icon: "linux" }, { name: "Prometheus" }, { name: "Grafana", icon: "grafana" }, { name: "Loki", icon: "loki" }],
-  },
-  {
-    area: "Software Engineering",
-    methods: ["CI/CD", "Package Development"],
-    tools: [{ name: "Git", icon: "git" }, { name: "GitHub Actions", icon: "githubactions" }, { name: "pytest", icon: "pytest" }, { name: "Vitest", icon: "vitest" }, { name: "Playwright" }, { name: "uv", icon: "uv" }, { name: "PyPI", icon: "pypi" }],
+    area: "Software & Platform Engineering",
+    methods: ["CI/CD", "Package Development", "Infrastructure as Code", "Observability"],
+    tools: [{ name: "Git", icon: "git" }, { name: "GitHub Actions", icon: "githubactions" }, { name: "pytest", icon: "pytest" }, { name: "Playwright" }, { name: "Docker", icon: "docker" }, { name: "Ansible", icon: "ansible" }, { name: "Cloudflare", icon: "cloudflare" }, { name: "Tailscale", icon: "tailscale" }],
   },
   {
     area: "Languages",
