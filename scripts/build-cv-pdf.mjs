@@ -159,15 +159,9 @@ const cvData = {
   keywords: site.knowsAbout,
   summary:
     'Machine learning researcher and software engineer building data-driven systems end to end across anomaly detection, time-series and streaming data, production ML pipelines, open-source Python tooling, and real-time cloud platforms.',
-  contactRow1: [
+  contact: [
     { icon: 'email', text: site.email, href: `mailto:${site.email}` },
-    { icon: 'web', text: bare(site.url), href: `${site.url}/` },
-    { icon: 'github', text: bare(site.socials.github), href: site.socials.github },
-  ],
-  contactRow2: [
-    { icon: 'linkedin', text: bare(site.socials.linkedin), href: site.socials.linkedin },
-    { icon: 'orcid', text: bare(site.socials.orcid), href: site.socials.orcid },
-    { icon: 'scholar', text: 'Google Scholar', href: site.socials.scholar },
+    { icon: 'web', text: bare(site.domain), href: `${site.domain}/` },
   ],
   education,
   experience: byLane('Research', 'Industry').map(({ title, place, dates, lines }) => ({ title, place, dates, lines })),
