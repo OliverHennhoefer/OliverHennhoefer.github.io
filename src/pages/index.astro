@@ -91,7 +91,7 @@ const roleNote = (role: (typeof roles)[number]) => {
       </FoldEntry>
     </FoldSection>
 
-    <FoldSection id="software" no="03" title="Software" lede="Research Software & Data Platforms">
+    <FoldSection id="software" no="03" title="Projects" lede="Research Software & Data Platforms">
       {projects.map((project) => (
         <li class="it flat" id={`software-${slug(project.name)}`}>
           <div class="erow grid"><a class="key nm" href={project.links[0].href}>{project.name}<span class="arrow ne" aria-hidden="true"></span></a>{" "}<p class="t note">{project.summary}</p></div>
