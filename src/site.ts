@@ -5,6 +5,8 @@ export const site = {
   description:
     "Oliver Hennhöfer (Hennhoefer) is a PhD candidate at HKA Karlsruhe working on unsupervised learning and uncertainty quantification.",
   url: "https://oliverhennhoefer.github.io",
+  /** Personal domain shown as the web link in the PDF CV. */
+  domain: "https://oliver-hennhoefer.com",
   author: "Oliver Hennhöfer",
   givenName: "Oliver",
   familyName: "Hennhöfer",
