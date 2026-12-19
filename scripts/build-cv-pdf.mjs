@@ -180,7 +180,7 @@ const cvData = {
   updated,
   keywords: site.knowsAbout,
   summary:
-    'Machine learning researcher and software engineer building data-driven systems end to end across anomaly detection, time-series and streaming data, production ML pipelines, open-source Python tooling, and real-time cloud platforms. PhD research on conformal anomaly detection, peer-reviewed at COPA and IEEE ICKG, plus teaching in ML and software engineering.',
+    'Machine learning researcher and software engineer building data-driven systems end to end across anomaly detection, time-series and streaming data, production ML pipelines, open-source Python tooling, and real-time cloud platforms.',
   contact: [
     { icon: 'email', text: site.email, href: `mailto:${site.email}` },
     { icon: 'web', text: bare(site.domain), href: `${site.domain}/` },
