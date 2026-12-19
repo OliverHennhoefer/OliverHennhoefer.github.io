@@ -130,6 +130,13 @@ const cvPublicationTitles = {
     'Interdisciplinary Harmonies: A Story-Driven Course on AI and Music to Increase Interest in Comp. Science',
 };
 
+// Print-only venue shortening: "Proc." for proceedings, plus per-venue trims so the reference line fits.
+const cvVenueOverrides = {
+  'Proceedings of the 6th European Conference on Software Engineering Education (ECSEE), 145–153':
+    'Proc. 6th European Conf. on Software Eng. Education, 145–153',
+};
+const cvVenue = (venue) => cvVenueOverrides[venue] ?? venue.replace(/^Proceedings of the /, 'Proc. ');
+
 const roles = stations
   .flatMap((station) =>
     station.roles.map((role) => {
@@ -184,7 +191,7 @@ const cvData = {
     title: cvPublicationTitles[pub.title] ?? pub.title,
     url: pub.url,
     authors: pub.authors,
-    venue: pub.venue,
+    venue: cvVenue(pub.venue),
     talk: pub.talk ?? null,
     year: pub.year,
     linkLabel: linkLabel(pub.url),
