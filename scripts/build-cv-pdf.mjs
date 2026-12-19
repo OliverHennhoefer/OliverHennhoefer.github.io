@@ -182,7 +182,7 @@ const cvData = {
   updated,
   keywords: site.knowsAbout,
   summary:
-    'Machine learning researcher and software engineer building data-driven systems end to end across anomaly detection, time-series and streaming data, production ML pipelines, open-source Python tooling, and real-time cloud platforms.',
+    'Machine learning researcher and engineer across the full lifecycle: statistical methodology and uncertainty quantification, ML and deep learning for anomaly detection and time series, and deploying and maintaining these models in production.',
   contact: [
     { icon: 'email', text: site.email, href: `mailto:${site.email}` },
     { icon: 'web', text: bare(site.domain), href: `${site.domain}/` },
