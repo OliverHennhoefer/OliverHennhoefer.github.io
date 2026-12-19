@@ -31,10 +31,12 @@ const cvRoleOverrides = {
   'Research Associate': {
     lines: [
       'Research on conformal inference, uncertainty quantification, and statistical error control for streaming anomaly detection.',
-      'Lead developer of aberration.app within the funded BiFlex-Industrie project: technical direction, core implementation, and student supervision for an agent-first real-time anomaly detection platform.',
+      'Funded BiFlex-Industrie project: predictive maintenance on real-time data from electric vehicle charging infrastructure.',
+      'Created and maintain aberration.app for it, an agent-first anomaly detection platform, and supervise the student team.',
       'Author and maintainer of the open-source Python packages nonconform and aberrant (published on PyPI).',
     ],
   },
+
   'Software Engineer (Machine Learning)': {
     lines: [
       'Built a cloud-based, real-time application for public transport.',

@@ -51,7 +51,7 @@ const roleNote = (role: (typeof roles)[number]) => {
         <FoldEntry id={`project-${slug(project.title)}`} label="Project" title={project.title} note={project.topic}>
           <p class="mute">Funded research project on {project.topic.toLowerCase()}, {project.period}.</p>
           {project.title === "BiFlex-Industrie" && <>
-            <p>Lead developer of aberration.app, a real-time anomaly detection platform built within the project and first applied to bidirectional electric vehicle charging at company sites.</p>
+            <p>Creator and maintainer of aberration.app, a real-time anomaly detection platform built within the project and first applied to bidirectional electric vehicle charging at company sites.</p>
             <p class="links"><a class="u" href="https://www.biflexindustrie.de/">BiFlex-Industrie <span class="arrow ne" aria-hidden="true"></span></a></p>
           </>}
         </FoldEntry>

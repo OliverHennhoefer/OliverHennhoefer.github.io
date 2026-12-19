@@ -56,12 +56,14 @@ export const stations: Station[] = [
       { title: "Research Associate", lane: "Research", start: 2023 + 8 / 12, period: "2023 – now", dates: "Sep 2023 – present",
         points: [
           "Research on uncertainty quantification for anomaly detection.",
-          "Lead developer of aberration.app, an agent-first, real-time anomaly detection platform for telemetry, developed within BiFlex-Industrie.",
+          "Predictive maintenance on real-time data from electric vehicle charging infrastructure in the funded BiFlex-Industrie project.",
+          "Created and maintains aberration.app for it, an agent-first, real-time anomaly detection platform, and supervises the student team.",
           "Author of the open-source Python packages nonconform and aberrant.",
         ],
         cv: [
           "Research on uncertainty quantification for anomaly detection.",
-          "Lead developer of aberration.app, an agent-first, real-time anomaly detection platform for telemetry, developed within the funded BiFlex-Industrie project.",
+          "Funded BiFlex-Industrie project: predictive maintenance on real-time data from electric vehicle charging infrastructure.",
+          "Created and maintain aberration.app for it, an agent-first anomaly detection platform, and supervise the student team.",
           "Author of the open-source Python packages nonconform and aberrant.",
         ] },
     ],

@@ -20,7 +20,7 @@ export const projects: Project[] = [
     alias: "off-key",
     summary: "Agent-first, real-time anomaly detection platform for telemetry.",
     description: "A platform for online anomaly detection, connecting sensor data, conformal inference, and monitoring interfaces. Developed within BiFlex-Industrie for charging infrastructure, with broader applications in mind.",
-    role: "Lead developer · Platform",
+    role: "Creator & maintainer · Platform",
     kind: "research software",
     languages: ["Python", "TypeScript"],
     links: [
