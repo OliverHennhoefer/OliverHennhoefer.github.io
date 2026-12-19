@@ -124,6 +124,12 @@ const cvSkills = [
   { area: 'Languages', items: spoken },
 ];
 
+// Print-only title abbreviations so a publication title fits on one line; the website keeps the full title.
+const cvPublicationTitles = {
+  'Interdisciplinary Harmonies: A Story-Driven Course on AI and Music to Increase Interest in Computer Science':
+    'Interdisciplinary Harmonies: A Story-Driven Course on AI and Music to Increase Interest in Comp. Science',
+};
+
 const roles = stations
   .flatMap((station) =>
     station.roles.map((role) => {
@@ -175,7 +181,7 @@ const cvData = {
   experience: byLane('Research', 'Industry').map(({ title, place, dates, lines }) => ({ title, place, dates, lines })),
   teaching: byLane('Teaching').map(({ title, place, dates, lines, courses }) => ({ title, place, dates, lines, courses })),
   publications: publications.map((pub) => ({
-    title: pub.title,
+    title: cvPublicationTitles[pub.title] ?? pub.title,
     url: pub.url,
     authors: pub.authors,
     venue: pub.venue,
