@@ -37,7 +37,8 @@ const cvRoleOverrides = {
   },
   'Software Engineer (Machine Learning)': {
     lines: [
-      'Built a cloud-based, real-time public transport application and owned its end-to-end passenger demand ML pipeline.',
+      'Built a cloud-based, real-time application for public transport.',
+      'Sole owner of its end-to-end machine-learning pipeline forecasting passenger demand.',
     ],
   },
   Lecturer: {
@@ -179,7 +180,7 @@ const cvData = {
   updated,
   keywords: site.knowsAbout,
   summary:
-    'Machine learning researcher and software engineer building data-driven systems end to end across anomaly detection, time-series and streaming data, production ML pipelines, open-source Python tooling, and real-time cloud platforms.',
+    'Machine learning researcher and software engineer building data-driven systems end to end across anomaly detection, time-series and streaming data, production ML pipelines, open-source Python tooling, and real-time cloud platforms. PhD research on conformal anomaly detection, peer-reviewed at COPA and IEEE ICKG, plus teaching in ML and software engineering.',
   contact: [
     { icon: 'email', text: site.email, href: `mailto:${site.email}` },
     { icon: 'web', text: bare(site.domain), href: `${site.domain}/` },
