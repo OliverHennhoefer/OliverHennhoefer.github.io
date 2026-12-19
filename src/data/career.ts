@@ -83,7 +83,7 @@ export const stations: Station[] = [
         ] },
       { title: "Business Analyst", lane: "Industry", start: 2021, end: 2022 + 4 / 12, period: "2021 – 22", dates: "Jan 2021 – May 2022",
         points: [
-          "Requirements engineering and L3 support for the sibling statistical analysis and data management product.",
+          "Requirements engineering and L3 support for MOBILEstatistics, a web-based KPI and analytics platform for transit operators.",
         ] },
     ],
   },
