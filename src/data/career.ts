@@ -79,7 +79,10 @@ export const stations: Station[] = [
           "Built a cloud-based, real-time application for public transport.",
           "Sole owner of the machine-learning pipeline predicting passenger numbers.",
         ] },
-      { title: "Business Analyst", lane: "Industry", start: 2021, end: 2022 + 4 / 12, period: "2021 – 22", dates: "Jan 2021 – May 2022" },
+      { title: "Business Analyst", lane: "Industry", start: 2021, end: 2022 + 4 / 12, period: "2021 – 22", dates: "Jan 2021 – May 2022",
+        points: [
+          "Requirements engineering and L3 support for the sibling statistical analysis and data management product.",
+        ] },
     ],
   },
   {
@@ -97,7 +100,8 @@ export const stations: Station[] = [
     org: "ionos",
     period: "2018 – 2020",
     roles: [
-      { title: "Working Student: Data Analysis", lane: "Industry", start: 2019 + 5 / 12, end: 2020 + 1 / 12, period: "2019 – 20", dates: "Jun 2019 – Feb 2020" },
+      { title: "Working Student: Data Analysis", lane: "Industry", start: 2019 + 5 / 12, end: 2020 + 1 / 12, period: "2019 – 20", dates: "Jun 2019 – Feb 2020",
+        points: ["Customer segmentation analyses and automation tooling for internal data workflows."] },
       { title: "Working Student: Quality Assurance", lane: "Industry", start: 2018 + 2 / 12, end: 2019 + 5 / 12, period: "2018 – 19", dates: "Mar 2018 – Jun 2019" },
     ],
   },

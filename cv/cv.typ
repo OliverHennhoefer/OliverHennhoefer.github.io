@@ -181,6 +181,8 @@
       text(size: 10pt, fill: sub)[#data.headline #h(0.4em)·#h(0.4em) #data.location],
       8pt,
       contact-block,
+      11pt,
+      text(size: 9.5pt, fill: ink, data.summary),
     ),
     box(
       radius: 50%,
@@ -199,8 +201,11 @@
   ))
 }
 
-#v(11pt, weak: true)
-#text(size: 9.5pt, fill: ink, data.summary)
+// With the photo, the summary sits beside the portrait so the header stays as compact as the centered one.
+#if not show-photo {
+  v(11pt, weak: true)
+  text(size: 9.5pt, fill: ink, data.summary)
+}
 
 // ── Experience ─────────────────────────────────────────────────────────────────
 = Experience
