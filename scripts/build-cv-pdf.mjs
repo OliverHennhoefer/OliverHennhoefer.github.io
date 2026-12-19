@@ -111,18 +111,16 @@ const cvSoftwareDetails = {
   },
 };
 
-// The PDF keeps skills to a short closing block: depth that is hard to pick up quickly and tools
-// the projects and experience above do not already show. Generic programming languages are left out.
+// The PDF groups skills by area, methods first, so the closing block reads as a profile rather than a
+// keyword list. Tools the projects above already name (Docker, FastAPI, PostgreSQL, ...) are left out.
 const spoken = skills.flatMap((skill) => skill.spoken ?? []).map((entry) => entry.replace(/ · (.+)$/, ' ($1)'));
 const cvSkills = [
-  {
-    area: 'Methods',
-    items: ['Conformal Inference', 'Uncertainty Quantification', 'Time-Series Foundation Models', 'Geostatistics'],
-  },
-  {
-    area: 'Tooling',
-    items: ['PyTorch', 'Hugging\u00a0Face', 'Fine-Tuning / LoRA', 'GitHub Actions CI/CD', 'Ansible (IaC)', 'Observability', 'Playwright'],
-  },
+  { area: 'Statistics & Uncertainty', items: ['Conformal Inference', 'Uncertainty Quantification', 'Hypothesis Testing', 'Econometrics'] },
+  { area: 'Machine Learning', items: ['Anomaly & Change-Point Detection', 'Continual Learning', 'Time-Series Forecasting & Foundation Models'] },
+  { area: 'AI Engineering', items: ['LLM Agent Evaluation', 'Fine-Tuning / LoRA', 'MCP Servers', 'PyTorch', 'Hugging\u00a0Face'] },
+  { area: 'Data & Platform Engineering', items: ['Stream Processing', 'Event-Driven Architecture', 'Time-Series DBs', 'CI/CD', 'IaC', 'Observability'] },
+  { area: 'Geospatial Analysis', items: ['GIS', 'Geostatistics', 'Spatial Econometrics'] },
+  { area: 'Programming', items: ['Python', 'R', 'SQL', 'TypeScript', 'Java'] },
   { area: 'Languages', items: spoken },
 ];
 
