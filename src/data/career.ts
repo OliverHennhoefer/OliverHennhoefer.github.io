@@ -74,11 +74,11 @@ export const stations: Station[] = [
     roles: [
       { title: "Software Engineer (Machine Learning)", lane: "Industry", start: 2022 + 4 / 12, end: 2023 + 8 / 12, period: "2022 – 23", dates: "May 2022 – Sep 2023",
         points: [
-          "Built a cloud-based, real-time application for public transport.",
+          "Part of the team building a cloud-based, real-time application for public transport.",
           "Sole responsibility for the machine-learning pipeline predicting passenger numbers.",
         ],
         cv: [
-          "Built a cloud-based, real-time application for public transport.",
+          "Part of the team building a cloud-based, real-time application for public transport.",
           "Sole owner of the machine-learning pipeline predicting passenger numbers.",
         ] },
       { title: "Business Analyst", lane: "Industry", start: 2021, end: 2022 + 4 / 12, period: "2021 – 22", dates: "Jan 2021 – May 2022",

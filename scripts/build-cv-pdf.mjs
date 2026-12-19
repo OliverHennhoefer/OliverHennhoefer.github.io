@@ -39,7 +39,7 @@ const cvRoleOverrides = {
 
   'Software Engineer (Machine Learning)': {
     lines: [
-      'Built a real-time public transport application, deployed as containerized services on Docker and Kubernetes.',
+      'Part of the team building a real-time public transport application, run as containerized services on Kubernetes.',
       'Sole owner of passenger demand forecasting for Ingolstadt: LightGBM, preprocessing, automated retraining, model storage.',
     ],
   },
