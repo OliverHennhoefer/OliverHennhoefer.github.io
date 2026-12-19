@@ -238,23 +238,37 @@
   let num = pub-count - i
   block(breakable: false, below: 9.5pt)[
     #grid(
-      columns: (1.8em, 1fr, auto),
-      column-gutter: (4pt, 12pt),
-      align: (left + top, left + top, right + top),
+      columns: (1.8em, 1fr),
+      column-gutter: 4pt,
+      align: (left + top, left + top),
       text(size: 8.9pt, fill: mute)[[#num]],
       stack(
         spacing: 5.5pt,
-        {
+        // A title too long for one line breaks after its colon (title / subtitle),
+        // so it never wraps with only one or two words spilling onto the second line.
+        layout(size => {
           set par(leading: 0.48em)
-          link(pub.url, text(size: 9.6pt, weight: "bold", fill: ink, pub.title))
-        },
-        text(size: 9.2pt)[
-          #format-authors(pub.authors).
-          #emph(pub.venue).#if pub.talk != none [ #text(fill: sub)[#pub.talk.]]
-          #h(0.35em)#text(size: 8.7pt)[[#accent-link(pub.url, pub.linkLabel)]]
-        ],
+          let style = (size: 9.6pt, weight: "bold", fill: ink)
+          let title = pub.title
+          if measure(text(..style, title)).width > size.width and title.contains(": ") {
+            let parts = title.split(": ")
+            title = [#parts.first():#linebreak()#parts.slice(1).join(": ")]
+          }
+          link(pub.url, text(..style, title))
+        }),
+        // Year sits right-aligned on the author/venue line so titles can use the full width.
+        grid(
+          columns: (1fr, auto),
+          column-gutter: 12pt,
+          align: (left + top, right + top),
+          text(size: 9.2pt)[
+            #format-authors(pub.authors).
+            #emph(pub.venue).#if pub.talk != none [ #text(fill: sub)[#pub.talk.]]
+            #h(0.35em)#text(size: 8.7pt)[[#accent-link(pub.url, pub.linkLabel)]]
+          ],
+          text(size: 8.9pt, fill: mute, str(pub.year)),
+        ),
       ),
-      text(size: 8.9pt, fill: mute, str(pub.year)),
     )
   ]
 }
