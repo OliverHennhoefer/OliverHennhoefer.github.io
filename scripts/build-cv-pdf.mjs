@@ -182,7 +182,7 @@ const cvData = {
   updated,
   keywords: site.knowsAbout,
   summary:
-    'Machine learning researcher and engineer across the full lifecycle: statistical methodology and uncertainty quantification, ML and deep learning for anomaly detection and time series, and deploying and maintaining these models in production.',
+    'Develops new statistical methods with formal error guarantees, turns open-ended problems into sound ML and deep learning approaches for anomaly detection and time series, and owns the resulting models through deployment and maintenance.',
   contact: [
     { icon: 'email', text: site.email, href: `mailto:${site.email}` },
     { icon: 'web', text: bare(site.domain), href: `${site.domain}/` },
