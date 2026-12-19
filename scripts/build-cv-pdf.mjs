@@ -111,10 +111,20 @@ const cvSoftwareDetails = {
   },
 };
 
-const cvSkillOverrides = {
-  'AI Engineering': ['Agent Evaluation', 'Fine-Tuning / LoRA', 'Time-Series Foundation Models', 'MCP', 'PyTorch', 'Hugging\u00a0Face'],
-  'Data Engineering': ['ML Pipelines', 'Stream Processing', 'Event-Driven Systems', 'Time-Series DBs', 'PostgreSQL', 'FastAPI', 'MQTT'],
-};
+// The PDF keeps skills to a short closing block: depth that is hard to pick up quickly and tools
+// the projects and experience above do not already show. Generic programming languages are left out.
+const spoken = skills.flatMap((skill) => skill.spoken ?? []).map((entry) => entry.replace(/ · (.+)$/, ' ($1)'));
+const cvSkills = [
+  {
+    area: 'Methods',
+    items: ['Conformal Inference', 'Uncertainty Quantification', 'Time-Series Foundation Models', 'Geostatistics'],
+  },
+  {
+    area: 'Tooling',
+    items: ['PyTorch', 'Hugging\u00a0Face', 'Fine-Tuning / LoRA', 'GitHub Actions CI/CD', 'Ansible (IaC)', 'Observability', 'Playwright'],
+  },
+  { area: 'Languages', items: spoken },
+];
 
 const roles = stations
   .flatMap((station) =>
@@ -187,16 +197,7 @@ const cvData = {
       };
     })
     .sort((a, b) => (b.year ?? 0) - (a.year ?? 0)),
-  skills: skills.flatMap((skill) => {
-    const items = cvSkillOverrides[skill.area] ?? [...skill.methods, ...skill.tools];
-    if (skill.spoken) {
-      return [
-        { area: 'Programming', items },
-        { area: 'Languages', items: skill.spoken.map((entry) => entry.replace(/ · (.+)$/, ' ($1)')) },
-      ];
-    }
-    return [{ area: skill.area, items }];
-  }),
+  skills: cvSkills,
 };
 
 const typstBin = process.env.TYPST_PATH || 'typst';

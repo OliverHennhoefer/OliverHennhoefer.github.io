@@ -231,26 +231,6 @@
   )
 }
 
-// ── Teaching ───────────────────────────────────────────────────────────────────
-= Teaching
-#for item in data.teaching {
-  entry(
-    item.title,
-    place: item.place,
-    dates: item.dates,
-    body: if item.courses.len() > 0 {
-      set text(size: 9.3pt)
-      bullets(item.courses.map(c => [#strong(c.title + ":") #c.content]))
-    } else if item.lines.len() > 0 {
-      text(size: 9.3pt, item.lines.join(" · "))
-    },
-  )
-}
-
-// Balance page density: keep Experience, Education, and Teaching airy on page 1,
-// and group Publications, Open-Source Software, and Skills cleanly on page 2.
-#pagebreak(weak: true)
-
 // ── Publications ───────────────────────────────────────────────────────────────
 = Publications
 #let pub-count = data.publications.len()
@@ -277,6 +257,22 @@
       text(size: 8.9pt, fill: mute, str(pub.year)),
     )
   ]
+}
+
+// ── Teaching ───────────────────────────────────────────────────────────────────
+= Teaching
+#for item in data.teaching {
+  entry(
+    item.title,
+    place: item.place,
+    dates: item.dates,
+    body: if item.courses.len() > 0 {
+      set text(size: 9.3pt)
+      bullets(item.courses.map(c => [#strong(c.title + ":") #c.content]))
+    } else if item.lines.len() > 0 {
+      text(size: 9.3pt, item.lines.join(" · "))
+    },
+  )
 }
 
 // ── Projects ───────────────────────────────────────────────────────────────────
