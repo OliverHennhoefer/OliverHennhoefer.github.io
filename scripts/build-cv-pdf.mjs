@@ -39,8 +39,8 @@ const cvRoleOverrides = {
 
   'Software Engineer (Machine Learning)': {
     lines: [
-      'Built a cloud-based, real-time application for public transport.',
-      'Sole owner of its end-to-end machine-learning pipeline forecasting passenger demand.',
+      'Built a real-time public transport application, deployed as containerized services on Docker and Kubernetes.',
+      'Sole owner of passenger demand forecasting for Ingolstadt: LightGBM, preprocessing, automated retraining, model storage.',
     ],
   },
   Lecturer: {
