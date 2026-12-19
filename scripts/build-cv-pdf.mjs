@@ -119,7 +119,7 @@ const cvSkills = [
   { area: 'Machine Learning', items: ['Anomaly & Change-Point Detection', 'Continual Learning', 'Time-Series Forecasting & Foundation Models'] },
   { area: 'AI Engineering', items: ['LLM Agent Evaluation', 'Fine-Tuning / LoRA', 'MCP Servers', 'PyTorch', 'Hugging\u00a0Face'] },
   { area: 'Data & Platform Engineering', items: ['Stream Processing', 'Event-Driven Architecture', 'Time-Series DBs', 'CI/CD', 'IaC', 'Observability'] },
-  { area: 'Geospatial Analysis', items: ['GIS', 'Geostatistics', 'Spatial Econometrics'] },
+  { area: 'Geospatial Analysis', items: ['GIS', 'Remote Sensing & Satellite Imagery', 'Geostatistics', 'Spatial Econometrics'] },
   { area: 'Programming', items: ['Python', 'R', 'SQL', 'TypeScript', 'Java'] },
   { area: 'Languages', items: spoken },
 ];

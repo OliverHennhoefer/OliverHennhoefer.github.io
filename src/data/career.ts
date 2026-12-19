@@ -88,9 +88,9 @@ export const stations: Station[] = [
     roles: [
       { title: "Master’s Thesis Research", lane: "Research", start: 2020 + 2 / 12, end: 2020 + 8 / 12, period: "2020", dates: "Mar 2020 – Sep 2020",
         points: [
-          "Applied geostatistics and spatial econometrics to anomaly detection in agricultural data.",
+          "Applied geostatistics, spatial econometrics, and satellite remote sensing to anomaly detection in agricultural data.",
         ],
-        cv: ["Geostatistics and spatial econometrics for anomaly detection in agricultural data."] },
+        cv: ["Geostatistics, spatial econometrics, and satellite remote sensing for anomaly detection in agricultural data."] },
     ],
   },
   {
