@@ -31,13 +31,16 @@ const cvRoleOverrides = {
   'Research Associate': {
     lines: [
       'Research on conformal inference, uncertainty quantification, and statistical error control for streaming anomaly detection.',
-      'Lead developer of aberration.app within the funded BiFlex-Industrie project: technical direction, core implementation, and student supervision for an agent-first real-time anomaly detection platform.',
-      'Author and maintainer of the open-source Python packages nonconform and aberrant (published on PyPI).',
+      'Funded BiFlex-Industrie project: predictive maintenance on real-time data from electric vehicle charging infrastructure.',
+      'Created and maintain aberration.app for it, an agent-first anomaly detection platform, and supervise the student team.',
+      'Author and maintainer of the PyPI packages nonconform (flagship, conformal anomaly detection), aberrant, and online-fdr.',
     ],
   },
+
   'Software Engineer (Machine Learning)': {
     lines: [
-      'Built a cloud-based, real-time public transport application and owned its end-to-end passenger demand ML pipeline.',
+      'Part of the team building a real-time public transport application, run as containerized services on Kubernetes.',
+      'Sole owner of passenger demand forecasting for Ingolstadt: LightGBM, preprocessing, automated retraining, model storage.',
     ],
   },
   Lecturer: {
@@ -111,10 +114,31 @@ const cvSoftwareDetails = {
   },
 };
 
-const cvSkillOverrides = {
-  'AI Engineering': ['Agent Evaluation', 'Fine-Tuning / LoRA', 'Time-Series Foundation Models', 'MCP', 'PyTorch', 'Hugging\u00a0Face'],
-  'Data Engineering': ['ML Pipelines', 'Stream Processing', 'Event-Driven Systems', 'Time-Series DBs', 'PostgreSQL', 'FastAPI', 'MQTT'],
+// The PDF groups skills by area, methods first, so the closing block reads as a profile rather than a
+// keyword list. Tools the projects above already name (Docker, FastAPI, PostgreSQL, ...) are left out.
+const spoken = skills.flatMap((skill) => skill.spoken ?? []).map((entry) => entry.replace(/ · (.+)$/, ' ($1)'));
+const cvSkills = [
+  { area: 'Statistics & Uncertainty', items: ['Conformal Inference', 'Uncertainty Quantification', 'Hypothesis Testing', 'Econometrics'] },
+  { area: 'Machine Learning', items: ['Anomaly & Change-Point Detection', 'Continual Learning', 'Time-Series Forecasting & Foundation Models'] },
+  { area: 'AI Engineering', items: ['LLM Agent Evaluation', 'Fine-Tuning / LoRA', 'MCP Servers', 'PyTorch', 'Hugging\u00a0Face'] },
+  { area: 'Data & Platform Engineering', items: ['Stream Processing', 'Event-Driven Architecture', 'Time-Series DBs', 'CI/CD', 'IaC', 'Observability'] },
+  { area: 'Geospatial Analysis', items: ['GIS', 'Remote Sensing & Satellite Imagery', 'Geostatistics', 'Spatial Econometrics'] },
+  { area: 'Programming', items: ['Python', 'R', 'SQL', 'TypeScript', 'Java'] },
+  { area: 'Languages', items: spoken },
+];
+
+// Print-only title abbreviations so a publication title fits on one line; the website keeps the full title.
+const cvPublicationTitles = {
+  'Interdisciplinary Harmonies: A Story-Driven Course on AI and Music to Increase Interest in Computer Science':
+    'Interdisciplinary Harmonies: A Story-Driven Course on AI and Music to Increase Interest in Comp. Science',
 };
+
+// Print-only venue shortening: "Proc." for proceedings, plus per-venue trims so the reference line fits.
+const cvVenueOverrides = {
+  'Proceedings of the 6th European Conference on Software Engineering Education (ECSEE), 145–153':
+    'Proc. 6th European Conf. on Software Eng. Education, 145–153',
+};
+const cvVenue = (venue) => cvVenueOverrides[venue] ?? venue.replace(/^Proceedings of the /, 'Proc. ');
 
 const roles = stations
   .flatMap((station) =>
@@ -158,7 +182,7 @@ const cvData = {
   updated,
   keywords: site.knowsAbout,
   summary:
-    'Machine learning researcher and software engineer building data-driven systems end to end across anomaly detection, time-series and streaming data, production ML pipelines, open-source Python tooling, and real-time cloud platforms.',
+    'Turns open-ended problems into reliable AI solutions, from researching and adapting machine learning methods to model design, deployment, and long-term maintenance, with a focus on anomaly detection, time series, and real-time data streams.',
   contact: [
     { icon: 'email', text: site.email, href: `mailto:${site.email}` },
     { icon: 'web', text: bare(site.domain), href: `${site.domain}/` },
@@ -167,10 +191,10 @@ const cvData = {
   experience: byLane('Research', 'Industry').map(({ title, place, dates, lines }) => ({ title, place, dates, lines })),
   teaching: byLane('Teaching').map(({ title, place, dates, lines, courses }) => ({ title, place, dates, lines, courses })),
   publications: publications.map((pub) => ({
-    title: pub.title,
+    title: cvPublicationTitles[pub.title] ?? pub.title,
     url: pub.url,
     authors: pub.authors,
-    venue: pub.venue,
+    venue: cvVenue(pub.venue),
     talk: pub.talk ?? null,
     year: pub.year,
     linkLabel: linkLabel(pub.url),
@@ -187,16 +211,7 @@ const cvData = {
       };
     })
     .sort((a, b) => (b.year ?? 0) - (a.year ?? 0)),
-  skills: skills.flatMap((skill) => {
-    const items = cvSkillOverrides[skill.area] ?? [...skill.methods, ...skill.tools];
-    if (skill.spoken) {
-      return [
-        { area: 'Programming', items },
-        { area: 'Languages', items: skill.spoken.map((entry) => entry.replace(/ · (.+)$/, ' ($1)')) },
-      ];
-    }
-    return [{ area: skill.area, items }];
-  }),
+  skills: cvSkills,
 };
 
 const typstBin = process.env.TYPST_PATH || 'typst';

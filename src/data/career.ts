@@ -56,13 +56,15 @@ export const stations: Station[] = [
       { title: "Research Associate", lane: "Research", start: 2023 + 8 / 12, period: "2023 – now", dates: "Sep 2023 – present",
         points: [
           "Research on uncertainty quantification for anomaly detection.",
-          "Lead developer of aberration.app, an agent-first, real-time anomaly detection platform for telemetry, developed within BiFlex-Industrie.",
-          "Author of the open-source Python packages nonconform and aberrant.",
+          "Predictive maintenance on real-time data from electric vehicle charging infrastructure in the funded BiFlex-Industrie project.",
+          "Created and maintains aberration.app for it, an agent-first, real-time anomaly detection platform, and supervises the student team.",
+          "Author of the open-source Python packages nonconform, aberrant, and online-fdr.",
         ],
         cv: [
           "Research on uncertainty quantification for anomaly detection.",
-          "Lead developer of aberration.app, an agent-first, real-time anomaly detection platform for telemetry, developed within the funded BiFlex-Industrie project.",
-          "Author of the open-source Python packages nonconform and aberrant.",
+          "Funded BiFlex-Industrie project: predictive maintenance on real-time data from electric vehicle charging infrastructure.",
+          "Created and maintain aberration.app for it, an agent-first anomaly detection platform, and supervise the student team.",
+          "Author of the open-source Python packages nonconform, aberrant, and online-fdr.",
         ] },
     ],
   },
@@ -72,14 +74,17 @@ export const stations: Station[] = [
     roles: [
       { title: "Software Engineer (Machine Learning)", lane: "Industry", start: 2022 + 4 / 12, end: 2023 + 8 / 12, period: "2022 – 23", dates: "May 2022 – Sep 2023",
         points: [
-          "Built a cloud-based, real-time application for public transport.",
+          "Part of the team building a cloud-based, real-time application for public transport.",
           "Sole responsibility for the machine-learning pipeline predicting passenger numbers.",
         ],
         cv: [
-          "Built a cloud-based, real-time application for public transport.",
+          "Part of the team building a cloud-based, real-time application for public transport.",
           "Sole owner of the machine-learning pipeline predicting passenger numbers.",
         ] },
-      { title: "Business Analyst", lane: "Industry", start: 2021, end: 2022 + 4 / 12, period: "2021 – 22", dates: "Jan 2021 – May 2022" },
+      { title: "Business Analyst", lane: "Industry", start: 2021, end: 2022 + 4 / 12, period: "2021 – 22", dates: "Jan 2021 – May 2022",
+        points: [
+          "Requirements engineering and L3 support for MOBILEstatistics, a web-based KPI and analytics platform for transit operators.",
+        ] },
     ],
   },
   {
@@ -88,16 +93,18 @@ export const stations: Station[] = [
     roles: [
       { title: "Master’s Thesis Research", lane: "Research", start: 2020 + 2 / 12, end: 2020 + 8 / 12, period: "2020", dates: "Mar 2020 – Sep 2020",
         points: [
-          "Applied geostatistics and spatial econometrics to anomaly detection in agricultural data.",
+          "Applied geostatistics, spatial econometrics, and satellite remote sensing to anomaly detection in agricultural data.",
+          "Optimized the project's internal data preprocessing and implemented services with API interfaces.",
         ],
-        cv: ["Geostatistics and spatial econometrics for anomaly detection in agricultural data."] },
+        cv: ["Satellite remote sensing and geostatistics for agricultural anomaly detection; optimized data preprocessing, built API services."] },
     ],
   },
   {
     org: "ionos",
     period: "2018 – 2020",
     roles: [
-      { title: "Working Student: Data Analysis", lane: "Industry", start: 2019 + 5 / 12, end: 2020 + 1 / 12, period: "2019 – 20", dates: "Jun 2019 – Feb 2020" },
+      { title: "Working Student: Data Analysis", lane: "Industry", start: 2019 + 5 / 12, end: 2020 + 1 / 12, period: "2019 – 20", dates: "Jun 2019 – Feb 2020",
+        points: ["Customer segmentation analyses and automation tooling for internal data workflows."] },
       { title: "Working Student: Quality Assurance", lane: "Industry", start: 2018 + 2 / 12, end: 2019 + 5 / 12, period: "2018 – 19", dates: "Mar 2018 – Jun 2019" },
     ],
   },

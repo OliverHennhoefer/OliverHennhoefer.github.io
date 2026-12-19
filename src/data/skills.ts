@@ -29,7 +29,7 @@ export const skills: Skill[] = [
   },
   {
     area: "Geospatial Analysis",
-    methods: ["GIS", "Geostatistics", "Spatial Econometrics"],
+    methods: ["GIS", "Remote Sensing & Satellite Imagery", "Geostatistics", "Spatial Econometrics"],
     tools: ["ArcGIS"],
   },
   {
