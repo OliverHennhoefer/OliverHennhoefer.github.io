@@ -182,7 +182,7 @@ const cvData = {
   updated,
   keywords: site.knowsAbout,
   summary:
-    'Develops new machine learning methods and turns open-ended problems into reliable AI solutions, from research and model design to deployment and long-term maintenance, with a focus on anomaly detection and time series.',
+    'Turns open-ended problems into reliable AI solutions, from researching and adapting machine learning methods to model design, deployment, and long-term maintenance, with a focus on anomaly detection and time series.',
   contact: [
     { icon: 'email', text: site.email, href: `mailto:${site.email}` },
     { icon: 'web', text: bare(site.domain), href: `${site.domain}/` },
