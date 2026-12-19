@@ -256,18 +256,12 @@
           }
           link(pub.url, text(..style, title))
         }),
-        // Year sits right-aligned on the author/venue line so titles can use the full width.
-        grid(
-          columns: (1fr, auto),
-          column-gutter: 12pt,
-          align: (left + top, right + top),
-          text(size: 9.2pt)[
-            #format-authors(pub.authors).
-            #emph(pub.venue).#if pub.talk != none [ #text(fill: sub)[#pub.talk.]]
-            #h(0.35em)#text(size: 8.7pt)[[#accent-link(pub.url, pub.linkLabel)]]
-          ],
-          text(size: 8.9pt, fill: mute, str(pub.year)),
-        ),
+        // The year follows the venue inline, citation style, so titles can use the full width.
+        text(size: 9.2pt)[
+          #format-authors(pub.authors).
+          #emph(pub.venue), #str(pub.year).#if pub.talk != none [ #text(fill: sub)[#pub.talk.]]
+          #h(0.35em)#text(size: 8.7pt)[[#accent-link(pub.url, pub.linkLabel)]]
+        ],
       ),
     )
   ]
