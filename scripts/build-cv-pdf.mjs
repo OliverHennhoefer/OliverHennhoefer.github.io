@@ -182,7 +182,7 @@ const cvData = {
   updated,
   keywords: site.knowsAbout,
   summary:
-    'Engineers, secures, and validates intelligent systems where failure has real consequences—from ML research and model design to deployment and maintenance, focusing on uncertainty, anomaly detection, time series, and real-time data streams.',
+    'Engineers, secures, and validates intelligent systems where failure has real consequences—from ML research and model design to production deployment and maintenance, focusing on uncertainty, anomaly detection, time series, and real-time streams.',
   contact: [
     { icon: 'email', text: site.email, href: `mailto:${site.email}` },
     { icon: 'web', text: bare(site.domain), href: `${site.domain}/` },
