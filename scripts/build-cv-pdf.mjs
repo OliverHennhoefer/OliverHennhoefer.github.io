@@ -182,7 +182,7 @@ const cvData = {
   updated,
   keywords: site.knowsAbout,
   summary:
-    'Turns open-ended problems into reliable AI solutions, from researching and adapting machine learning methods to model design, deployment, and long-term maintenance, with a focus on anomaly detection, time series, and real-time data streams.',
+    'Engineers, secures, and validates intelligent systems where failure has real consequences—from ML research and model design to deployment and maintenance, focusing on uncertainty, anomaly detection, time series, and real-time data streams.',
   contact: [
     { icon: 'email', text: site.email, href: `mailto:${site.email}` },
     { icon: 'web', text: bare(site.domain), href: `${site.domain}/` },
