@@ -152,6 +152,7 @@ const roles = stations
         place: override?.place ?? [role.note, organisations[station.org]].filter(Boolean).join(', '),
         lines: override?.lines ?? role.cv ?? role.points ?? [],
         courses: override?.courses ?? [],
+        grade: role.grade ?? null,
       };
     }),
   )
@@ -165,9 +166,10 @@ const education = byLane('Education').map((role) => {
     title: role.title,
     place: role.place,
     dates: role.dates.replace(/\b[A-Z][a-z]{2}\s+/g, ''),
+    grade: role.grade,
     thesis: thesis
-      ? { label: 'Thesis', title: thesis.title }
-      : { label: 'Working title', title: site.thesis },
+      ? { label: 'Thesis', title: thesis.title, grade: thesis.grade ?? null }
+      : { label: 'Working title', title: site.thesis, grade: null },
   };
 });
 

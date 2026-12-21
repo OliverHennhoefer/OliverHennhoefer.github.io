@@ -10,6 +10,8 @@ export type DegreeThesis = {
   summary?: string;
   /** Where it was written, when that wasn't the university. */
   host?: string;
+  /** Final grade on the German scale (1.0 best). */
+  grade?: string;
 };
 
 export const theses: DegreeThesis[] = [
@@ -21,6 +23,7 @@ export const theses: DegreeThesis[] = [
     year: 2020,
     summary: "Geostatistics, spatial econometrics, and satellite remote sensing for anomaly detection in agricultural data.",
     host: "Disy Informationssysteme",
+    grade: "1.0",
   },
   {
     id: "bsc-thesis",
@@ -29,5 +32,6 @@ export const theses: DegreeThesis[] = [
     level: "Bachelor",
     degree: "B.Sc. Spatial Information Management",
     year: 2017,
+    grade: "1.7",
   },
 ];

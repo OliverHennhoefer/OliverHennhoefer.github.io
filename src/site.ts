@@ -13,7 +13,7 @@ export const site = {
   /** Spellings people and search engines use for the same name. */
   alternateNames: ["Oliver Hennhoefer", "Oliver Hennhofer", "O. Hennhöfer"],
   jobTitles: ["PhD Candidate", "Research Associate"],
-  email: "oliver.hennhoefer@h-ka.de",
+  email: "oliver.hennhoefer@mail.de",
   affiliation: "Karlsruhe University of Applied Sciences",
   affiliationShort: "HKA",
   affiliationUrl: "https://www.h-ka.de/",

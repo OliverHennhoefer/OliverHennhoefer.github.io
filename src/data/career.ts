@@ -39,6 +39,8 @@ export type Role = {
   cv?: string[];
   /** A shorter title for the CV, where the full one would push the grey note onto its own line. */
   cvTitle?: string;
+  /** Final grade on the German scale (1.0 best), shown for degree entries. */
+  grade?: string;
 };
 
 export type Station = { org: OrgKey; period: string; roles: Role[] };
@@ -114,9 +116,9 @@ export const stations: Station[] = [
     roles: [
       { title: "Student Research Assistant: Statistics with R", lane: "Teaching", start: 2018 + 9 / 12, end: 2021, period: "2018 – 21", dates: "Oct 2018 – Jan 2021",
         cvTitle: "Student Research Assistant", cv: ["Statistics with R"] },
-      { title: "M.Sc. Geomatics", lane: "Education", start: 2018, end: 2020 + 8 / 12, period: "2018 – 20", dates: "2018 – 2020",
+      { title: "M.Sc. Geomatics", lane: "Education", start: 2018, end: 2020 + 8 / 12, period: "2018 – 20", dates: "2018 – 2020", grade: "1.9",
         points: [
-          "Thesis: Anomaly Detection in Precision Farming with R.",
+          "Thesis: Anomaly Detection in Precision Farming with R (grade 1.0).",
         ] },
     ],
   },
@@ -129,8 +131,8 @@ export const stations: Station[] = [
     org: "hka",
     period: "2013 – 2017",
     roles: [
-      { title: "B.Sc. Spatial Information Management", lane: "Education", start: 2013 + 9 / 12, end: 2017, period: "2013 – 17", dates: "2013 – 2017",
-        points: ["Thesis: Statistik und Geoanalyse mit R im hochschulischen Kontext."] },
+      { title: "B.Sc. Spatial Information Management", lane: "Education", start: 2013 + 9 / 12, end: 2017, period: "2013 – 17", dates: "2013 – 2017", grade: "1.8",
+        points: ["Thesis: Statistik und Geoanalyse mit R im hochschulischen Kontext (grade 1.7)."] },
     ],
   },
 ];
