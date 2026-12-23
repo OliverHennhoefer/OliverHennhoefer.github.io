@@ -29,9 +29,9 @@ const research = [...publications.map((publication) => ({ kind: "paper" as const
   ...theses.map((thesis) => ({ kind: "thesis" as const, year: thesis.year, thesis }))]
   .sort((a, b) => b.year - a.year);
 
-// 02 Career: every role on the CV, newest first.
+// 02 Career: newest start first, with ongoing roles first when start dates tie.
 const roles = stations.flatMap((station) => station.roles.map((role) => ({ ...role, org: station.org })))
-  .sort((a, b) => b.start - a.start);
+  .sort((a, b) => b.start - a.start || Number(a.end !== undefined) - Number(b.end !== undefined));
 
 // The grey text beside a role: its own note, and a link to the group or organisation it was at.
 const roleNote = (role: (typeof roles)[number]) => {
