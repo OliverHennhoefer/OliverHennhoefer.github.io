@@ -114,13 +114,19 @@
 /* Spread view only makes sense on wide screens */
 @media (max-width: 1099px) {
   .cv-seg-mode { display: none; }
+  /* Auto margins center a page that fits and leave its left edge reachable when zoomed. */
+  .cv-sheet { margin-inline: auto; }
 }
 @media (max-width: 600px) {
   .cv-viewer { margin-top: 32px; }
-  .cv-bar { gap: 12px; padding-bottom: 14px; }
-  .cv-controls { width: 100%; justify-content: space-between; gap: 8px; }
-  .cv-seg-zoom { display: none; }
-  .cv-stage { padding: 14px 10px; min-height: 360px; }
+  .cv-bar { display: grid; grid-template-columns: auto 1fr auto; gap: 14px 8px; padding-bottom: 14px; }
+  .cv-title { grid-column: 1 / 3; display: block; }
+  .cv-meta { font-size: 13px; }
+  .cv-controls { display: contents; }
+  .cv-seg-zoom { grid-column: 3; grid-row: 1; justify-self: end; }
+  .cv-open { justify-self: center; }
+  .cv-download { padding-inline: 6px; gap: 4px; }
+  .cv-stage { margin-inline: calc(-1 * var(--pad)); padding: 14px 10px; min-height: 360px; }
 }
 @media print {
   .cv-bar { display: none !important; }
