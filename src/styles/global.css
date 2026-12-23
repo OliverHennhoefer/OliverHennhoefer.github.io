@@ -61,7 +61,7 @@ main:focus { outline: none; }
 .icons svg { display: block; width: 15px; height: 15px; }
 
 /* ── Index ────────────────────────────────────────────── */
-.index { margin-top: clamp(96px, 25vh, 248px); border-bottom: 1px solid var(--line); }
+.index { --mark-inset: 8px; margin-top: clamp(96px, 25vh, 248px); border-bottom: 1px solid var(--line); }
 .sec { border-top: 1px solid var(--line); transition: border-color .3s; scroll-margin-top: 24px; }
 .sec.open { border-top-color: var(--ink); }
 .row { width: 100%; padding: 19px 0 20px; align-items: baseline; position: relative; }
@@ -70,8 +70,8 @@ main:focus { outline: none; }
 .row .t { grid-column: 2 / 4; font-size: 20px; line-height: 28px; letter-spacing: -.014em; }
 .row .lede { margin-left: .55em; color: var(--hint); transition: color .2s; }
 .row:hover .lede, .sec.open > h2 .lede { color: var(--faint); }
-.row .ct { grid-column: 4; justify-self: end; align-self: center; position: relative; width: 13px; height: 13px; color: var(--mute); transition: color .2s; }
-.row:hover .no, .row:hover .ct, .erow:hover .pm, .sec.open > h2 .ct { color: var(--ink); }
+.row .ct { grid-column: 4; justify-self: end; align-self: center; position: relative; width: 13px; height: 13px; margin-right: var(--mark-inset); color: var(--mute); }
+.row:hover .no { color: var(--ink); }
 .ct .x { position: absolute; right: 0; top: 50%; width: 13px; height: 13px; margin-top: -6px; opacity: 0; transition: opacity .25s, transform var(--dur) var(--ease); }
 .x::before, .x::after, .pm::before, .pm::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; margin-top: -.5px; background: currentColor; }
 .x::after, .pm::after { transform: rotate(90deg); }
@@ -121,7 +121,8 @@ html.js .open > .det, html.js .closing > .det, html:not(.js) .det { display: gri
 .it.flat .t.note { margin-left: 0; color: var(--faint); white-space: normal; text-wrap: pretty; }
 .it.flat .nm:hover, .it.flat .nm:focus-visible { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .it.flat .nm:hover .arrow, .it.flat .nm:focus-visible .arrow { color: var(--ink); }
-.pm { position: absolute; right: 1px; top: 18px; width: 11px; height: 11px; color: var(--faint); transition: color .2s; }
+.pm { position: absolute; right: calc(var(--mark-inset) + 1px); top: 18px; width: 11px; height: 11px; color: var(--faint); transition: color .2s; }
+.erow:is(:hover, :focus-visible) .pm { color: var(--mute); }
 .pm::after { transition: transform var(--dur) var(--ease); }
 .it.open > h3 .pm { color: var(--ink); }
 .it.open > h3 .pm::after { transform: rotate(0deg); }
@@ -193,13 +194,13 @@ html.js .open > .det, html.js .closing > .det, html:not(.js) .det { display: gri
     --gut: 12px; --key: clamp(30px, 10vw, 50px);
     margin-top: clamp(72px, 12vh, 112px);
   }
-  .index .row { grid-template-columns: var(--key) minmax(0, 1fr) 13px; }
+  .index .row { grid-template-columns: var(--key) minmax(0, 1fr) calc(13px + var(--mark-inset)); }
   .row { padding: 17px 0 18px; }
   .row .ct { align-self: start; margin-top: 8px; }
   .row .lede { display: block; margin: 2px 0 0; font-size: 15px; line-height: 22px; letter-spacing: 0; text-wrap: balance; }
 
   /* Stack dates above titles and keep organisation links outside the tap area of the button. */
-  .index .erow { grid-template-columns: minmax(0, 1fr) 13px; }
+  .index .erow { grid-template-columns: minmax(0, 1fr) calc(13px + var(--mark-inset)); }
   .it h3 .erow { padding: 13px 0 15px; }
   .it h3 .key { font-size: 13px; line-height: 20px; margin-bottom: 2px; }
   .it h3 .key:empty, .erow .ph, .ov .ghost, .ov .gap { display: none; }
