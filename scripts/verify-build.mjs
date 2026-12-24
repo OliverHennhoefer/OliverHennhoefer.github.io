@@ -3,7 +3,7 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { resolve, join, extname, relative } from 'node:path';
 
 const root = resolve('dist');
-const origin = 'https://oliverhennhoefer.github.io';
+const origin = 'https://oliver-hennhoefer.com';
 // These documentation sites are deployed by their own repositories.
 const siblingSites = new Set(['/nonconform/', '/online-fdr/', '/aberrant/']);
 // Pages kept out of search results: no canonical, not in the sitemap.
@@ -100,7 +100,7 @@ for (const pdfFile of ['oliver-hennhoefer-cv.pdf', 'oliver-hennhoefer-cv-photo.p
   assert.equal(cvPdf.subarray(0, 5).toString(), '%PDF-', `CV PDF (${pdfFile}) is not a PDF`);
 }
 const robots = await readFile(join(root, 'robots.txt'), 'utf8');
-assert.match(robots, /^Sitemap: https:\/\/oliverhennhoefer\.github\.io\/sitemap-index\.xml$/m, 'robots.txt must point to the sitemap');
+assert.match(robots, /^Sitemap: https:\/\/oliver-hennhoefer\.com\/sitemap-index\.xml$/m, 'robots.txt must point to the sitemap');
 assert(!/^Disallow: \/\s*$/m.test(robots), 'robots.txt must not block the site');
 const llms = await readFile(join(root, 'llms.txt'), 'utf8');
 assert.match(llms, /^# Oliver Hennhöfer\n\n> /, 'llms.txt must start with a title and summary');

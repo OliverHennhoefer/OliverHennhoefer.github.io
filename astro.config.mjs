@@ -3,7 +3,7 @@ import { defineConfig } from "astro/config";
 import { lastModified } from "./src/lastmod.ts";
 
 export default defineConfig({
-  site: "https://oliverhennhoefer.github.io",
+  site: "https://oliver-hennhoefer.com",
   integrations: [sitemap({
     // noindex pages (404, Impressum) stay out of the sitemap.
     filter: (page) => !["/404", "/impressum"].some((path) => new URL(page).pathname.startsWith(path)),
