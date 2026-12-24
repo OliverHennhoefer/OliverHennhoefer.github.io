@@ -230,7 +230,7 @@
     dates: item.dates,
     body: if item.thesis != none {
       text(size: 9.3pt)[
-        #if item.grade != none [#text(fill: mute)[Grade:] #item.grade (German scale) #text(fill: mute)[·] ]#text(fill: mute)[#item.thesis.label:] #item.thesis.title#if item.thesis.grade != none [ (#item.thesis.grade)]
+        #if item.grade != none [#text(fill: mute)[Grade:] #item.grade (1.0 = best) #text(fill: mute)[·] ]#text(fill: mute)[#item.thesis.label:] #item.thesis.title#if item.thesis.grade != none [ (#item.thesis.grade)]
       ]
     },
   )

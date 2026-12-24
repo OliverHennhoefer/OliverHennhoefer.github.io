@@ -36,6 +36,6 @@ export const skills: Skill[] = [
     area: "Languages",
     methods: ["Python", "R", "SQL", "Java", "TypeScript"],
     tools: [],
-    spoken: ["German · native", "English · C2", "Chinese · basic"],
+    spoken: ["German · native", "English · C2", "Chinese · A1"],
   },
 ];

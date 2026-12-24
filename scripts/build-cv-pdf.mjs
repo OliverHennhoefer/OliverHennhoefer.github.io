@@ -44,6 +44,7 @@ const cvRoleOverrides = {
     ],
   },
   Lecturer: {
+    title: 'Adjunct Lecturer',
     place: 'Faculty of Computer Science & Business Information Systems, HKA',
     courses: [
       {
@@ -51,7 +52,7 @@ const cvRoleOverrides = {
         content: 'Clustering, dimensionality reduction, density estimation, and anomaly detection.',
       },
       {
-        title: 'Data Science (M.Sc.)',
+        title: 'Data Science (M.Sc., 2×)',
         content: 'Exploratory analysis, statistical modeling, feature engineering, ML pipelines, and evaluation.',
       },
       {
@@ -59,8 +60,8 @@ const cvRoleOverrides = {
         content: 'Software architecture, version control, automated testing, CI/CD, and agile team workflows.',
       },
       {
-        title: 'Environmental Monitoring (B.Sc.)',
-        content: 'Sensor data processing, spatial and time-series analysis, quality control, and reporting.',
+        title: 'Environmental Monitoring (B.Sc., 3×)',
+        content: 'Sensor data processing, spatial and time-series analysis, live dashboards, forecasts.',
       },
     ],
   },
@@ -96,7 +97,7 @@ const cvSoftwareDetails = {
   },
   aberrant: {
     year: 2025,
-    stack: 'Python, PyPI',
+    stack: 'Python, Rust (in progress), PyPI',
     bullets: [
       'Fit-free online anomaly detection library built for unbounded streams where models score and adapt per incoming event.',
       'Composable architecture combining detectors, incremental transformers, adaptive thresholds, drift monitors, and evaluation.',
@@ -120,7 +121,7 @@ const spoken = skills.flatMap((skill) => skill.spoken ?? []).map((entry) => entr
 const cvSkills = [
   { area: 'Statistics & Uncertainty', items: ['Conformal Inference', 'Uncertainty Quantification', 'Hypothesis Testing', 'Econometrics'] },
   { area: 'Machine Learning', items: ['Anomaly & Change-Point Detection', 'Continual Learning', 'Time-Series Forecasting & Foundation Models'] },
-  { area: 'AI Engineering', items: ['LLM Agent Evaluation', 'Fine-Tuning / LoRA', 'MCP Servers', 'PyTorch', 'Hugging\u00a0Face'] },
+  { area: 'AI Engineering', items: ['LLM Agent Evaluation', 'Fine-Tuning/LoRA', 'MCP', 'Tool Permissions/Agentic Workflows', 'PyTorch', 'Hugging\u00a0Face'] },
   { area: 'Data & Platform Engineering', items: ['Stream Processing', 'Event-Driven Architecture', 'Time-Series DBs', 'CI/CD', 'IaC', 'Observability'] },
   { area: 'Geospatial Analysis', items: ['GIS', 'Remote Sensing & Satellite Imagery', 'Geostatistics', 'Spatial Econometrics'] },
   { area: 'Programming', items: ['Python', 'R', 'SQL', 'TypeScript', 'Java'] },
@@ -179,7 +180,7 @@ const updated = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', 
 
 const cvData = {
   author: site.author,
-  headline: 'Machine Learning Researcher & Engineer',
+  headline: 'AI/ML Engineer & Applied Researcher',
   location: site.location,
   updated,
   keywords: site.knowsAbout,
