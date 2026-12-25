@@ -77,7 +77,7 @@ const roleNote = (role: (typeof roles)[number]) => {
       ))}
     </FoldSection>
 
-    <FoldSection id="career" no="02" title="Career" lede="AI/ML Engineer & Researcher" ordered>
+    <FoldSection id="career" no="02" title="Career" lede="AI/ML Engineer & Applied Researcher" ordered>
       {roles.map((role) => (
         <FoldEntry id={`role-${role.org}-${slug(role.title)}`} label={role.end === undefined ? `${Math.floor(role.start)} – now` : role.period} title={role.title} {...roleNote(role)}>
           <p>{organisations[role.org]}</p>
