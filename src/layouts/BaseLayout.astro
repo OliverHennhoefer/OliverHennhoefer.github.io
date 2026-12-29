@@ -21,7 +21,8 @@ const { title = site.title, description = site.description, canonical = Astro.ur
   type = "website", publishDate, updatedDate, noindex = false, home = false } = Astro.props;
 const pageTitle = title === site.homeTitle || title.startsWith(site.title) ? title : `${title} — ${site.title}`;
 const canonicalUrl = new URL(canonical, site.url).toString();
-const isProfile = canonical === "/" || canonical === "/cv/";
+const isCv = canonical === "/cv/";
+const isProfile = canonical === "/" || isCv;
 // Profile pages preview with the portrait; everything else with the frontispiece drawing.
 const image = isProfile
   ? { path: site.portrait.path, width: site.portrait.width, height: site.portrait.height, alt: `Portrait of ${site.author}` }
@@ -112,7 +113,7 @@ const profiles = [
       </header>
       <main id="main" tabindex="-1"><slot /></main>
       <footer class="site-footer"><a href={site.impressumPath}>Impressum</a></footer>
-      <Tortoise />
+      {!isCv && <Tortoise />}
     </div>
   </body>
 </html>
