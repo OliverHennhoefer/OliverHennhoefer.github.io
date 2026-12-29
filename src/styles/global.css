@@ -149,7 +149,8 @@ html.js .open > .det, html.js .closing > .det, html:not(.js) .det { display: gri
 /* ── Footer ───────────────────────────────────────────── */
 /* Impressum sits right under the last rule of the content, not in a footer band of its own. */
 .site-footer { display: flex; justify-content: flex-end; padding-top: 12px; color: var(--soft); }
-.site-footer a { transition: color .2s; }
+/* Keep the link visible and clickable above the rotating canvas's white corners. */
+.site-footer a { z-index: 1; transition: color .2s; }
 .site-footer a:hover, .site-footer a:focus-visible { color: var(--ink); }
 
 /* ── Tablet: number and key share the first column ───── */
