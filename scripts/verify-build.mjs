@@ -116,6 +116,7 @@ for (const section of ['research', 'career', 'software', 'skills']) {
 const entries = [...home.matchAll(/<li class="it" id="([^"]+)"/g)].map(([, id]) => id);
 assert(entries.length > 25, 'Home page index looks incomplete');
 for (const id of ['phd-thesis', 'school']) assert(entries.includes(id), `Home page needs the ${id} entry`);
-for (const layer of ['far', 'mid', 'near']) await destination(`/img/alps-${layer}.webp`);
+await destination('/img/tortoise-walk.webp');
+assert(home.includes('/img/tortoise.webp'), 'Home page needs the still tortoise');
 assert(home.length < 400_000, 'Home page must stay light');
 console.log(`Verified ${htmlFiles.length} pages: headings, internal links, anchors, metadata, structured data, sitemap, redirects, robots, llms.txt, and home index.`);
