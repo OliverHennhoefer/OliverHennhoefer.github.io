@@ -95,6 +95,7 @@ assert(sitemapUrls.includes('/') && sitemapUrls.includes('/cv/'), 'Sitemap must 
 assert(home.includes('href="/cv/"'), 'Home header must link to the CV viewer');
 const cv = documents.get(join(root, 'cv', 'index.html'));
 assert(cv?.includes('href="/cv/oliver-hennhoefer-cv.pdf"'), 'CV page must link its PDF');
+assert(!cv.includes('/img/tortoise'), 'CV page must omit the footer tortoise');
 for (const pdfFile of ['oliver-hennhoefer-cv.pdf', 'oliver-hennhoefer-cv-photo.pdf']) {
   const cvPdf = await readFile(join(root, 'cv', pdfFile)).catch(() => assert.fail(`CV PDF (${pdfFile}) is missing: run \`npm run cv\` after the build`));
   assert.equal(cvPdf.subarray(0, 5).toString(), '%PDF-', `CV PDF (${pdfFile}) is not a PDF`);
