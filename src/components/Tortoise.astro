@@ -10,11 +10,15 @@
 <style>
   .tortoise {
     --size: clamp(112px, min(10vw + 48px, 32svh - 104px), 208px);
+    /* Only the entrance uses the space left of Impressum and its top padding. */
+    --entry-space: calc(1lh + 12px);
     flex: 1 0 auto;
     position: relative;
-    min-height: calc(1.25 * var(--size));
-    margin: 0 calc(-.09 * var(--size)) calc(.12 * var(--size));
-    overflow: clip;
+    min-height: calc(1.25 * var(--size) + var(--entry-space));
+    margin: calc(-1 * var(--entry-space)) calc(-.09 * var(--size)) calc(.12 * var(--size));
+    padding-top: var(--entry-space);
+    pointer-events: none;
+    overflow-y: clip;
   }
   .walker {
     position: absolute;
@@ -22,10 +26,14 @@
     left: 0;
     width: var(--size);
     aspect-ratio: 1;
-    transform: rotate(65deg);
   }
   img, button, canvas { width: 100%; height: 100%; vertical-align: top; }
-  button { border-radius: 50%; }
+  img { transform: rotate(65deg); }
+  /* Keep the fallback from flashing on screen while the walk decodes. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) img:not(.fallback) { display: none; }
+  }
+  button { border-radius: 50%; pointer-events: auto; }
 </style>
 
 <script>
@@ -46,7 +54,7 @@
 
   // A crossing follows gentle curves, then a semicircle at the edge.
   // Keep the fraction travelled when the table unfolds or the window resizes.
-  let size = 0, width = 0, height = 0;
+  let size = 0, width = 0, height = 0, entranceX = 0, entranceY = 0;
   let progress = 0, forward = 1, pace = 1, first = true, returning = false;
   const chooseBends = () => [.08 + Math.random() * .22, .65 + Math.random() * .3, .1 + Math.random() * .25];
   let bends = chooseBends();
@@ -54,7 +62,7 @@
   function move(strides: number): void {
     if (width <= 0 || height <= 0) return;
     const radius = Math.min(height / 2, width / 5, size / 2);
-    const start = first ? 0 : radius;
+    const start = first ? entranceX : radius;
     const run = width - radius - start;
     const length = run + Math.PI * radius;
 
@@ -86,13 +94,15 @@
       const low = height / 2 + radius;
       // Short crossings need shallower bends to avoid turning on the spot.
       const rise = Math.min(low, span * span / (2 * size));
-      const bend = (index: number) => low - rise * (1 - bends[index]);
-      const from = i ? bend(i - 1) : first ? height : low;
+      const bend = (index: number) => {
+        const target = low - rise * (1 - bends[index]);
+        return first && index === 0 ? Math.min(target, entranceY + span / 2) : target;
+      };
+      const from = i ? bend(i - 1) : first ? entranceY : low;
       const to = i < count - 1 ? bend(i) : low;
-      const entering = first && i === 0;
-      // The slope gives both the heading and the forward speed along x.
-      const ease = entering ? t * (1.5 - .5 * t * t) : t * t * (3 - 2 * t);
-      const slope = entering ? 1.5 * (1 - t * t) : 6 * t * (1 - t);
+      // Enter facing right, then gradually turn into the first bend.
+      const ease = t * t * (3 - 2 * t);
+      const slope = 6 * t * (1 - t);
       angle = Math.atan2((to - from) * slope, span);
       x = start + distance;
       y = from + (to - from) * ease;
@@ -108,7 +118,7 @@
       y = height - y;
       angle += Math.PI;
     }
-    walker.style.transform = `translate3d(${x}px, ${y - height}px, 0) rotate(${angle + Math.PI / 2}rad)`;
+    button.style.transform = `translate3d(${x}px, ${y - height}px, 0) rotate(${angle + Math.PI / 2}rad)`;
   }
 
   // The sheet starts with 16 × 12 full poses. During a rest only the
@@ -150,7 +160,7 @@
     const active = visible && !document.hidden && !reduced.matches;
     if (active && !sheet.src) {
       sheet.src = "/img/tortoise-walk.webp";
-      sheet.decode().then(() => { draw(0); update(); }).catch(() => { /* Keep the still. */ });
+      sheet.decode().then(() => { draw(0); update(); }).catch(() => still.classList.add("fallback"));
     }
     button.hidden = lastFrame < 0 || reduced.matches;
     still.hidden = !button.hidden;
@@ -162,21 +172,33 @@
     }
   }
 
-  if (context) {
+  if (context && "ResizeObserver" in window && "IntersectionObserver" in window) {
     button.addEventListener("click", () => {
       paused = !paused;
       button.setAttribute("aria-label", paused ? "Resume tortoise" : "Pause tortoise");
       update();
     });
-    new ResizeObserver(() => {
+    const resize = new ResizeObserver(() => {
       if (!field.clientWidth) return;
       size = parseFloat(getComputedStyle(walker).width);
       width = field.clientWidth - size;
-      height = field.clientHeight - size;
+      entranceY = -parseFloat(getComputedStyle(field).paddingTop);
+      height = field.clientHeight - size + entranceY;
+      // The nose is 90% across the first pose when the animal faces right.
+      entranceX = -field.getBoundingClientRect().left - .92 * size;
       move(0);
-    }).observe(field);
-    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }).observe(field);
+    });
+    resize.observe(field);
+    resize.observe(document.documentElement); // The centred page can move without changing width.
+    // On short screens, wait until enough of the footer is visible to see the head.
+    const threshold = .4;
+    new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= threshold;
+      update();
+    }, { threshold }).observe(field);
     reduced.addEventListener("change", update);
     document.addEventListener("visibilitychange", update);
+  } else {
+    still.classList.add("fallback");
   }
 </script>

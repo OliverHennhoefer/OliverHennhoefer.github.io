@@ -13,9 +13,18 @@ function distanceAt(time: number, strides: number) {
   return time < duration / 2 ? distance : strides - distance;
 }
 
+// Choose whole half-strides so each rest still begins with four feet down.
+function halfStridesToNextRest() {
+  const roll = Math.random();
+  if (roll < .15) return 2; // Sometimes stop again after a single stride.
+  if (roll < .90) return 5 + Math.floor(Math.random() * 6);
+  return 15 + Math.floor(Math.random() * 8); // Occasionally walk much farther.
+}
+
 export function createGait() {
   let foot = Math.random() < .5 ? 0 : 1;
-  let start = 0, strides = (foot === 0 ? 2 : 1) + planted[foot] / strideFrames;
+  // Walk fully into view before the first rest.
+  let start = 0, strides = 5 + Math.floor(Math.random() * 2) + planted[foot] / strideFrames;
   let time = 0, travelled = 0, strideMs = 3300;
   let rest = 0, remaining = 0;
 
@@ -25,7 +34,7 @@ export function createGait() {
       const frame = planted[foot];
       const glance = foot * glanceFrames + Math.round((1 - remaining / rest) * (glanceFrames - 1));
       if (!remaining) {
-        const halfStrides = 4 + Math.floor(Math.random() * 6);
+        const halfStrides = halfStridesToNextRest();
         start = frame / strideFrames;
         foot = (foot + halfStrides) % 2;
         strides = halfStrides / 2;
