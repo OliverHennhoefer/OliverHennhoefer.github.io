@@ -162,9 +162,9 @@ html.js .open > .det, html.js .closing > .det, html:not(.js) .det { display: gri
   transform: translate3d(0, calc((1 - var(--p)) * var(--d, 0%)), 0); will-change: transform;
 }
 .alps-l.far { background-image: url(/img/alps-far.webp); }
-.alps-l.mid { background-image: url(/img/alps-mid.webp); --d: 11%; }
+.alps-l.mid { background-image: url(/img/alps-mid.webp); --d: 22%; }
 /* On narrow screens crop the valley around its center, keeping the framing trees at both edges. */
-.alps-l.near { background-image: url(/img/alps-near.webp); background-size: 100% auto; --d: 24.2%; }
+.alps-l.near { background-image: url(/img/alps-near.webp); background-size: 100% auto; --d: 48%; }
 
 /* ── Tablet: number and key share the first column ───── */
 @media (max-width: 1040px) {

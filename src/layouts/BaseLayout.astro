@@ -122,8 +122,10 @@ const profiles = [
         let frame = 0;
         const update = () => {
           frame = 0;
-          const { top, height } = alps.getBoundingClientRect();
-          const p = height > 0 ? Math.min(1, Math.max(0, (innerHeight - top) / height)) : 1;
+          const { bottom, height } = alps.getBoundingClientRect();
+          // A fractional footer height can leave less than a pixel below the viewport at the end of the scroll.
+          const remaining = bottom - innerHeight;
+          const p = height > 0 && remaining >= 1 ? Math.max(0, 1 - remaining / height) : 1;
           alps.style.setProperty("--p", p.toFixed(4));
         };
         const queue = () => { if (!frame) frame = requestAnimationFrame(update); };
